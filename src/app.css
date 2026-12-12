@@ -3800,6 +3800,66 @@ s {
   flex: none;
   margin-left: -4px;
 }
+.pop button em.mv {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 13px;
+  color: #8a929b;
+  white-space: nowrap;
+}
+.mvs {
+  left: 16px;
+  right: 16px;
+  top: 58px;
+}
+.mvs h5 {
+  font-size: 13px;
+  font-weight: 500;
+  color: #8a929b;
+  margin: 14px 0 8px;
+}
+.mvg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.mvg.g3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.mvg button {
+  height: 54px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1.5px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 15px;
+  color: #15171a;
+}
+.mvg button b {
+  font-weight: 600;
+}
+.mvg button span {
+  font-size: 11px;
+  line-height: 14px;
+  color: #8a929b;
+}
+.mvg button.on {
+  border-color: #ff7a1a;
+  background: #fff6ee;
+}
+.mvg button.on b {
+  color: #ff7a1a;
+}
+.mvs p {
+  font-size: 12px;
+  line-height: 18px;
+  color: #8a929b;
+  margin-top: 14px;
+}
 .rinfo em {
   right: 16px;
   top: 19px;
