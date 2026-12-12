@@ -4878,6 +4878,9 @@
       一分: "bid_1",
       两分: "bid_2",
       三分: "bid_3",
+      二分: "bid_2",
+      四分: "bid_4",
+      五分: "bid_5",
       加倍: "double",
       不要: "pass",
       要不起: "cant",
@@ -4893,7 +4896,7 @@
       炸弹: "bomb",
       王炸: "rocket",
     },
-    Zs = { bid_1: 1, bid_2: 1, bid_3: 1, pair_sj: 1, pair_bj: 1 },
+    Zs = { pair_sj: 1, pair_bj: 1 },
     Ks = {
       ok: !0,
       base:
@@ -4941,6 +4944,7 @@
                 Js[e];
         })(s);
     if ("vo_mj_hu" === l && "cantonese" === __mjlang()) return;
+    if (/^vo_ddz_bid_/.test(l) && !Ks.ok) return;
     if (
       Ks.ok &&
       l &&
@@ -4949,79 +4953,7 @@
           ? !Zs[s.slice(7)]
           : 0 === s.indexOf("vo_mj_"))(n, l)
     )
-      return (function (t, s, e) {
-        const a =
-          Ks.base +
-          (0 === s.indexOf("vo_mj_")
-            ? "mj/" + ("f" === t ? "female" : "male") + "/" + __mjlang() + "/"
-            : "f" === t
-              ? "female/"
-              : "male/") +
-          s +
-          ".mp3";
-        if (!e) {
-          Ks.gen++;
-          try {
-            Ks.cur && Ks.cur.pause();
-          } catch (t) {}
-          Ks.q = Promise.resolve();
-        }
-        const n = Ks.gen,
-          __k = /^vo_ddz_left/.test(s);
-        Ks.q = Ks.q.then(
-          () =>
-            new Promise((t) => {
-              if ((!__k && n !== Ks.gen) || !f.sound) return t();
-              const _el = () => {
-                try {
-                  const s = new Audio(a);
-                  (__k || (Ks.cur = s), (s.onended = s.onerror = () => t()));
-                  const e = s.play();
-                  e && e.catch && e.catch(() => t());
-                } catch (s) {
-                  t();
-                }
-              };
-              setTimeout(t, 2600);
-              let _c = null;
-              try {
-                _c = ks();
-              } catch (s) {}
-              if (!_c || "undefined" == typeof fetch) return _el();
-              Ks.buf = Ks.buf || {};
-              (
-                Ks.buf[a] ||
-                (Ks.buf[a] = fetch(a)
-                  .then((s) => {
-                    if (!s.ok) throw 0;
-                    return s.arrayBuffer();
-                  })
-                  .then(
-                    (s) => new Promise((e, r) => _c.decodeAudioData(s, e, r)),
-                  ))
-              )
-                .then((s) => {
-                  if ((!__k && n !== Ks.gen) || !f.sound) return t();
-                  const e = _c.createBufferSource();
-                  ((e.buffer = s),
-                    e.connect(_c.destination),
-                    __k ||
-                      (Ks.cur = {
-                        pause() {
-                          try {
-                            e.stop();
-                          } catch (s) {}
-                        },
-                      }),
-                    (e.onended = () => t()),
-                    e.start());
-                })
-                .catch(() => {
-                  (delete Ks.buf[a], _el());
-                });
-            }),
-        );
-      })(n, l, e);
+      return __dv(n, l, e);
     if ("undefined" != typeof speechSynthesis)
       try {
         const a = f.room,
@@ -5044,22 +4976,20 @@
           (o.pitch =
             ("f" === n ? 1.3 : 0.8) +
             0.06 * (("number" == typeof l ? l % 3 : 0) - 1)),
-          e ||
-            (!speechSynthesis.speaking && !speechSynthesis.pending) ||
-            speechSynthesis.cancel(),
           speechSynthesis.speak(o));
       } catch (t) {}
   }
   const __r3 = () => Math.floor(3 * Math.random()),
     __bidv = (g, b) => {
-      const h = g.bestSeat >= 0;
-      return b
-        ? h
-          ? ["抢地主", !1, "vo_ddz_rob_" + (1 + __r3())]
-          : ["叫地主", !1, "vo_ddz_call"]
-        : h
-          ? ["不抢", !1, "vo_ddz_norob"]
-          : ["不叫", !1, "vo_ddz_bid_0"];
+      /* ddz-number-audio-v1 */ const v =
+        typeof b === "string" && /^[0-5]$/.test(b) ? Number(b) : b;
+      if (!Number.isInteger(v) || v < 0 || v > 5 || (v > 0 && v <= g.best))
+        return ["", false, ""];
+      return [
+        ["不叫", "一分", "二分", "三分", "四分", "五分"][v],
+        true,
+        "vo_ddz_bid_" + v,
+      ];
     },
     __playv = (g, o, x) => {
       if (g.last && /^(t1|t2|st|ps|pl\d|f2|f4)$/.test(o.t)) {
@@ -5175,21 +5105,14 @@
         const lv = __lv[path] || [0, 0.7],
           now = ctx.currentTime,
           off = Math.min(lv[0] / 1e3, buf.duration / 2);
+        if (now - due > 2.5) return;
         __mjq.cur = __mjq.cur.filter((item) => item.end > now);
-        keep ||
-          __mjq.cur.forEach((item) => {
-            if (!item.keep) {
-              try {
-                item.src.stop();
-              } catch (t) {}
-              item.end = 0;
-            }
-          });
         const hold = __mjq.cur.reduce(
             (acc, item) => (item.keep ? Math.max(acc, item.end) : acc),
             0,
           ),
-          start = Math.max(now + 0.002, due, hold),
+          tail = __mjq.cur.reduce((acc, item) => Math.max(acc, item.end), 0),
+          start = Math.max(now + 0.002, due, hold, tail - now > 1.6 ? 0 : tail),
           src = ctx.createBufferSource(),
           gn = ctx.createGain();
         gn.gain.value = lv[1];
@@ -5245,6 +5168,93 @@
       room && "mj" === room.game
         ? `<button data-a="mjVoice"><svg class="mi" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-6l-4 3v-3H5A1.5 1.5 0 0 1 3.5 15V8A1.5 1.5 0 0 1 5 6.5z"/><path d="M8.5 10.5v2M12 9.5v4M15.5 10.5v2"/></svg>报牌语音<em class="mv">${{ sichuan: "四川话", cantonese: "粤语", mandarin: "普通话" }[f.mjLang] || "跟随玩法"}</em></button>`
         : "";
+  const __dq = { chain: Promise.resolve() },
+    __sx0 = (seat) => {
+      const room = f.room,
+        st = room && room.seats[seat];
+      return !st || st.me || (0 === seat && !room.spec)
+        ? "f" === f.sex
+          ? "f"
+          : "m"
+        : st.sex || "mfffmmmm"["number" == typeof st.ava ? st.ava % 8 : 0];
+    },
+    __DK = (() => {
+      const ranks = "3 4 5 6 7 8 9 10 j q k a 2".split(" "),
+        keys =
+          "bid_0 bid_1 bid_2 bid_3 double pass cant pass_2 pass_3 beat_1 beat_2 beat_3 left1 left2 t1 t2 straight pairs plane f2 f4 bomb rocket single_sj single_bj".split(
+            " ",
+          );
+      ranks.forEach((rk) =>
+        keys.push("single_" + rk, "pair_" + rk, "triple_" + rk),
+      );
+      return keys;
+    })(),
+    __dpre = (room) => {
+      if (!Ks.ok || "undefined" == typeof fetch || !room) return;
+      let ctx = null;
+      try {
+        ctx = ks();
+      } catch (t) {}
+      if (!ctx) return;
+      const sexes = {};
+      room.seats.forEach((st, seat) => {
+        sexes[__sx0(seat)] = 1;
+      });
+      Object.keys(sexes).forEach((sex) => {
+        __DK.forEach((key) => {
+          const task = __ld(
+            Ks.base +
+              ("f" === sex ? "female/" : "male/") +
+              "vo_ddz_" +
+              key +
+              ".mp3",
+            ctx,
+          );
+          task && task.catch(() => {});
+        });
+      });
+    };
+  function __dv(sex, key, queued) {
+    const url =
+      Ks.base +
+      (0 === key.indexOf("vo_mj_")
+        ? "mj/" + ("f" === sex ? "female" : "male") + "/" + __mjlang() + "/"
+        : "f" === sex
+          ? "female/"
+          : "male/") +
+      key +
+      ".mp3";
+    let ctx = null;
+    try {
+      ctx = ks();
+    } catch (t) {}
+    if (!ctx || "undefined" == typeof fetch) {
+      try {
+        const el = new Audio(url),
+          pr = el.play();
+        pr && pr.catch && pr.catch(() => {});
+      } catch (t) {}
+      return;
+    }
+    const load = __ld(url, ctx),
+      asked = Date.now(),
+      run = () =>
+        load
+          .then(
+            (buf) =>
+              new Promise((done) => {
+                if (!f.sound || Date.now() - asked > 3e3) return done();
+                const src = ctx.createBufferSource();
+                src.buffer = buf;
+                src.connect(ctx.destination);
+                src.onended = () => done();
+                src.start();
+                setTimeout(done, 1e3 * buf.duration + 250);
+              }),
+          )
+          .catch(() => {});
+    __dq.chain = queued ? __dq.chain.then(run) : run();
+  }
   function __sx(name, at, gain) {
     if (!ys() || !Ks.ok || !f.sound) return !1;
     const url = Ks.base + (name.indexOf("/") < 0 ? "sfx/" : "") + name + ".mp3",
@@ -5541,7 +5551,8 @@
   (Fs(x.ddz, "start", function (t, s) {
     return (
       ys() &&
-        (Object.keys(Bt).forEach((t) => delete Bt[t]),
+        (__dpre(s),
+        Object.keys(Bt).forEach((t) => delete Bt[t]),
         jt("deal"),
         Bs.deal(4 === s.rules.players ? 25 : 17)),
       t(s)
@@ -5550,7 +5561,7 @@
     Fs(x.ddz, "bid", function (t, s, e, a) {
       const n = s.g,
         l = ys() && "bid" === n.ph && n.turn === e;
-      l && (jt("b" + e), a ? Bs.bid(a) : Bs.pass(), Ws(e, ...__bidv(n, a)));
+      l && (jt("b" + e), Ws(e, ...__bidv(n, a)));
       const o = t(s, e, a);
       return (
         l &&
@@ -7700,13 +7711,11 @@
       f.mjLang = "auto" === arg.v ? "" : arg.v;
       Dt();
       __mjpre();
-      __mjv(0, "vo_mj_pung");
     }),
     (Jt.mjSex = (arg) => {
       f.mjSex = "auto" === arg.v ? "" : arg.v;
       Dt();
       __mjpre();
-      __mjv(0, "vo_mj_pung");
     }),
     (gs.mjVoice = () => {
       const room = f.room,

@@ -25,7 +25,7 @@
 | `index.html`、`motion/index.html` | 线上演示和动效试播（单文件，内嵌全部资源） |
 | `assets/images/` | 25 张图片：扑克 `pk`、`pks`，麻将 `mjh`、`mjr`，头像 `ava`，牌桌背景 `bg`，图标 `icons`，首页插画 `home_*`、`hm_*`，特效 `fx_*` 等（多数是雪碧图） |
 | `assets/fonts/` | Inter 字体子集，400、500、600、700 四个字重 |
-| `audio/male/`、`audio/female/` | 报牌语音。斗地主男女各 66 句：报牌 56 句，另有叫地主 `vo_ddz_call`、抢地主 `vo_ddz_rob_1~3`、不抢 `vo_ddz_norob`、不出变体 `vo_ddz_pass_2~3`、压牌回应「大你」「管上」「压死」`vo_ddz_beat_1~3`。|
+| `audio/male/`、`audio/female/` | 斗地主报牌语音，男女各 71 句：报牌 56 句，叫分「一分」至「五分」`vo_ddz_bid_1~5`（现行规则最高 3 分，4、5 分预留）、不叫 `vo_ddz_bid_0`，不出变体 `vo_ddz_pass_2~3`、压牌回应「大你」「管上」「压死」`vo_ddz_beat_1~3`；叫地主 `vo_ddz_call`、抢地主 `vo_ddz_rob_1~3`、不抢 `vo_ddz_norob` 这 5 句保留但未接入（玩法是叫分制） |
 | `audio/result/` | 斗地主结算音效：胜利 `win`、失败 `lose`、本局结束 `end` |
 | `audio/mj/` | 麻将声音 263 个。报牌人声六组：`male/`、`female/` 下各有 `sichuan/` 四川话 31 句、`cantonese/` 粤语 37 句、`mandarin/` 普通话 38 句，默认跟随玩法和出牌玩家性别，可在菜单「报牌语音」里切换；`sfx/` 是摸牌、落牌、碰、杠、胡、结算等牌桌音效 47 个；`desk/` 是换三张、定缺、翻马、流局 4 个提示音 |
 | `audio/sfx/` | 大老二、十三支实录牌桌音效 46 个：发牌 `deal_*`、选牌 `pick_*`、提示 `hint`、无效 `invalid`、倒计时 `tick`、胜负结算 `round_win`、`round_lose`（两款共用）；大老二出牌、不出、报单、轮到我等 `dle_*`；十三支摆牌、开牌、每道输赢、打枪、全垒打、打和等 `sss_*` |

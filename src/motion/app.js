@@ -4876,6 +4876,9 @@
       一分: "bid_1",
       两分: "bid_2",
       三分: "bid_3",
+      二分: "bid_2",
+      四分: "bid_4",
+      五分: "bid_5",
       加倍: "double",
       不要: "pass",
       要不起: "cant",
@@ -4891,7 +4894,7 @@
       炸弹: "bomb",
       王炸: "rocket",
     },
-    Gs = { bid_1: 1, bid_2: 1, bid_3: 1, pair_sj: 1, pair_bj: 1 },
+    Gs = { pair_sj: 1, pair_bj: 1 },
     Ws = {
       ok: !0,
       base:
@@ -4939,6 +4942,7 @@
                 qs[e];
         })(s);
     if ("vo_mj_hu" === l && "cantonese" === __mjlang()) return;
+    if (/^vo_ddz_bid_/.test(l) && !Ws.ok) return;
     if (
       Ws.ok &&
       l &&
@@ -4947,79 +4951,7 @@
           ? !Gs[s.slice(7)]
           : 0 === s.indexOf("vo_mj_"))(a, l)
     )
-      return (function (t, s, e) {
-        const n =
-          Ws.base +
-          (0 === s.indexOf("vo_mj_")
-            ? "mj/" + ("f" === t ? "female" : "male") + "/" + __mjlang() + "/"
-            : "f" === t
-              ? "female/"
-              : "male/") +
-          s +
-          ".mp3";
-        if (!e) {
-          Ws.gen++;
-          try {
-            Ws.cur && Ws.cur.pause();
-          } catch (t) {}
-          Ws.q = Promise.resolve();
-        }
-        const a = Ws.gen,
-          __k = /^vo_ddz_left/.test(s);
-        Ws.q = Ws.q.then(
-          () =>
-            new Promise((t) => {
-              if ((!__k && a !== Ws.gen) || !u.sound) return t();
-              const _el = () => {
-                try {
-                  const s = new Audio(n);
-                  (__k || (Ws.cur = s), (s.onended = s.onerror = () => t()));
-                  const e = s.play();
-                  e && e.catch && e.catch(() => t());
-                } catch (s) {
-                  t();
-                }
-              };
-              setTimeout(t, 2600);
-              let _c = null;
-              try {
-                _c = Bs();
-              } catch (s) {}
-              if (!_c || "undefined" == typeof fetch) return _el();
-              Ws.buf = Ws.buf || {};
-              (
-                Ws.buf[n] ||
-                (Ws.buf[n] = fetch(n)
-                  .then((s) => {
-                    if (!s.ok) throw 0;
-                    return s.arrayBuffer();
-                  })
-                  .then(
-                    (s) => new Promise((e, r) => _c.decodeAudioData(s, e, r)),
-                  ))
-              )
-                .then((s) => {
-                  if ((!__k && a !== Ws.gen) || !u.sound) return t();
-                  const e = _c.createBufferSource();
-                  ((e.buffer = s),
-                    e.connect(_c.destination),
-                    __k ||
-                      (Ws.cur = {
-                        pause() {
-                          try {
-                            e.stop();
-                          } catch (s) {}
-                        },
-                      }),
-                    (e.onended = () => t()),
-                    e.start());
-                })
-                .catch(() => {
-                  (delete Ws.buf[n], _el());
-                });
-            }),
-        );
-      })(a, l, e);
+      return __dv(a, l, e);
     if ("undefined" != typeof speechSynthesis)
       try {
         const n = u.room,
@@ -5042,22 +4974,20 @@
           (o.pitch =
             ("f" === a ? 1.3 : 0.8) +
             0.06 * (("number" == typeof l ? l % 3 : 0) - 1)),
-          e ||
-            (!speechSynthesis.speaking && !speechSynthesis.pending) ||
-            speechSynthesis.cancel(),
           speechSynthesis.speak(o));
       } catch (t) {}
   }
   const __r3 = () => Math.floor(3 * Math.random()),
     __bidv = (g, b) => {
-      const h = g.bestSeat >= 0;
-      return b
-        ? h
-          ? ["抢地主", !1, "vo_ddz_rob_" + (1 + __r3())]
-          : ["叫地主", !1, "vo_ddz_call"]
-        : h
-          ? ["不抢", !1, "vo_ddz_norob"]
-          : ["不叫", !1, "vo_ddz_bid_0"];
+      /* ddz-number-audio-v1 */ const v =
+        typeof b === "string" && /^[0-5]$/.test(b) ? Number(b) : b;
+      if (!Number.isInteger(v) || v < 0 || v > 5 || (v > 0 && v <= g.best))
+        return ["", false, ""];
+      return [
+        ["不叫", "一分", "二分", "三分", "四分", "五分"][v],
+        true,
+        "vo_ddz_bid_" + v,
+      ];
     },
     __playv = (g, o, x) => {
       if (g.last && /^(t1|t2|st|ps|pl\d|f2|f4)$/.test(o.t)) {
@@ -5173,21 +5103,14 @@
         const lv = __lv[path] || [0, 0.7],
           now = ctx.currentTime,
           off = Math.min(lv[0] / 1e3, buf.duration / 2);
+        if (now - due > 2.5) return;
         __mjq.cur = __mjq.cur.filter((item) => item.end > now);
-        keep ||
-          __mjq.cur.forEach((item) => {
-            if (!item.keep) {
-              try {
-                item.src.stop();
-              } catch (t) {}
-              item.end = 0;
-            }
-          });
         const hold = __mjq.cur.reduce(
             (acc, item) => (item.keep ? Math.max(acc, item.end) : acc),
             0,
           ),
-          start = Math.max(now + 0.002, due, hold),
+          tail = __mjq.cur.reduce((acc, item) => Math.max(acc, item.end), 0),
+          start = Math.max(now + 0.002, due, hold, tail - now > 1.6 ? 0 : tail),
           src = ctx.createBufferSource(),
           gn = ctx.createGain();
         gn.gain.value = lv[1];
@@ -5243,6 +5166,93 @@
       room && "mj" === room.game
         ? `<button data-a="mjVoice"><svg class="mi" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-6l-4 3v-3H5A1.5 1.5 0 0 1 3.5 15V8A1.5 1.5 0 0 1 5 6.5z"/><path d="M8.5 10.5v2M12 9.5v4M15.5 10.5v2"/></svg>报牌语音<em class="mv">${{ sichuan: "四川话", cantonese: "粤语", mandarin: "普通话" }[u.mjLang] || "跟随玩法"}</em></button>`
         : "";
+  const __dq = { chain: Promise.resolve() },
+    __sx0 = (seat) => {
+      const room = u.room,
+        st = room && room.seats[seat];
+      return !st || st.me || (0 === seat && !room.spec)
+        ? "f" === u.sex
+          ? "f"
+          : "m"
+        : st.sex || "mfffmmmm"["number" == typeof st.ava ? st.ava % 8 : 0];
+    },
+    __DK = (() => {
+      const ranks = "3 4 5 6 7 8 9 10 j q k a 2".split(" "),
+        keys =
+          "bid_0 bid_1 bid_2 bid_3 double pass cant pass_2 pass_3 beat_1 beat_2 beat_3 left1 left2 t1 t2 straight pairs plane f2 f4 bomb rocket single_sj single_bj".split(
+            " ",
+          );
+      ranks.forEach((rk) =>
+        keys.push("single_" + rk, "pair_" + rk, "triple_" + rk),
+      );
+      return keys;
+    })(),
+    __dpre = (room) => {
+      if (!Ws.ok || "undefined" == typeof fetch || !room) return;
+      let ctx = null;
+      try {
+        ctx = Bs();
+      } catch (t) {}
+      if (!ctx) return;
+      const sexes = {};
+      room.seats.forEach((st, seat) => {
+        sexes[__sx0(seat)] = 1;
+      });
+      Object.keys(sexes).forEach((sex) => {
+        __DK.forEach((key) => {
+          const task = __ld(
+            Ws.base +
+              ("f" === sex ? "female/" : "male/") +
+              "vo_ddz_" +
+              key +
+              ".mp3",
+            ctx,
+          );
+          task && task.catch(() => {});
+        });
+      });
+    };
+  function __dv(sex, key, queued) {
+    const url =
+      Ws.base +
+      (0 === key.indexOf("vo_mj_")
+        ? "mj/" + ("f" === sex ? "female" : "male") + "/" + __mjlang() + "/"
+        : "f" === sex
+          ? "female/"
+          : "male/") +
+      key +
+      ".mp3";
+    let ctx = null;
+    try {
+      ctx = Bs();
+    } catch (t) {}
+    if (!ctx || "undefined" == typeof fetch) {
+      try {
+        const el = new Audio(url),
+          pr = el.play();
+        pr && pr.catch && pr.catch(() => {});
+      } catch (t) {}
+      return;
+    }
+    const load = __ld(url, ctx),
+      asked = Date.now(),
+      run = () =>
+        load
+          .then(
+            (buf) =>
+              new Promise((done) => {
+                if (!u.sound || Date.now() - asked > 3e3) return done();
+                const src = ctx.createBufferSource();
+                src.buffer = buf;
+                src.connect(ctx.destination);
+                src.onended = () => done();
+                src.start();
+                setTimeout(done, 1e3 * buf.duration + 250);
+              }),
+          )
+          .catch(() => {});
+    __dq.chain = queued ? __dq.chain.then(run) : run();
+  }
   function __sx(name, at, gain) {
     if (!zs() || !Ws.ok || !u.sound) return !1;
     const url = Ws.base + (name.indexOf("/") < 0 ? "sfx/" : "") + name + ".mp3",
@@ -5539,7 +5549,8 @@
   (te(k.ddz, "start", function (t, s) {
     return (
       zs() &&
-        (Object.keys(Xt).forEach((t) => delete Xt[t]),
+        (__dpre(s),
+        Object.keys(Xt).forEach((t) => delete Xt[t]),
         Dt("deal"),
         Xs.deal(4 === s.rules.players ? 25 : 17)),
       t(s)
@@ -5548,7 +5559,7 @@
     te(k.ddz, "bid", function (t, s, e, n) {
       const a = s.g,
         l = zs() && "bid" === a.ph && a.turn === e;
-      l && (Dt("b" + e), n ? Xs.bid(n) : Xs.pass(), _s(e, ...__bidv(a, n)));
+      l && (Dt("b" + e), _s(e, ...__bidv(a, n)));
       const o = t(s, e, n);
       return (
         l &&
@@ -7699,13 +7710,11 @@
       u.mjLang = "auto" === arg.v ? "" : arg.v;
       Vt();
       __mjpre();
-      __mjv(0, "vo_mj_pung");
     }),
     (qt.mjSex = (arg) => {
       u.mjSex = "auto" === arg.v ? "" : arg.v;
       Vt();
       __mjpre();
-      __mjv(0, "vo_mj_pung");
     }),
     (ks.mjVoice = () => {
       const room = u.room,
@@ -8212,8 +8221,8 @@
               ease: Z,
               trig: "收到叫分消息、定地主消息",
               desc: "叫分结果在各自头像旁弹出。定地主后「地主」标从上方砸到头像上，顶部三张底牌依次翻开并提亮；0.64s 后底牌落进手牌相应位置，带一次高亮。轮到我时底部出现叫分按钮和 10 秒倒计时。",
-              snd: "叫几分响几个上行音，不叫是一声下行音；定地主三声翻牌 + 提示音",
-              vo: "「叫地主」「抢地主」「不抢」「不叫」；气泡仍显示所叫的分数",
+              snd: "叫分只播人声，不再叠电子音；定地主三声翻牌 + 提示音",
+              vo: "「一分」「二分」「三分」「不叫」，按所叫的分数念（录音）",
               run() {
                 const t = P("ddz", "classic", { rounds: 8, double: !1 }, j),
                   s = B(t, 3);
@@ -8279,7 +8288,7 @@
               trig: "癞子玩法定地主后；出的牌里带癞子且有多种解释时",
               desc: "定地主 0.5s 后轻提示「本局癞子：8」，顶部信息条出现癞子标，手里的癞子牌带「癞」角标并排到最左。选了带癞子的牌点出牌时，如果有多种解释，底部弹出「选择打法」，点哪种就按哪种出；软炸、硬炸、纯癞子炸的倍数不同。",
               snd: "定癞子一声金币音；选牌轻「嗒」；顺子有上行琶音",
-              vo: "「叫地主」「顺子」",
+              vo: "「三分」「顺子」",
               run() {
                 const t = B(P("ddz", "laizi", { rounds: 8, double: !1 }, j), 3);
                 ((t.ph = "bid"),
@@ -8533,7 +8542,7 @@
               trig: "某家出完牌后剩 2 张或 1 张",
               desc: "出牌后 0.2s，那一家的张数角标变红并放大闪烁 3 次。剩 1 张时另一家有三成半概率回一句「有点慌」。",
               snd: "三声短促警报",
-              vo: "「我就剩两张牌了」「我就剩一张牌了」，排在报牌型后面说；不会被后面的语音打断，可以和下一句重叠",
+              vo: "「我就剩两张牌了」「我就剩一张牌了」，排在报牌型后面说；所有语音都完整播完，可以和下一句重叠",
               run() {
                 const [t, s] = M(T, "K♦ K♣ 7♦ 4♦", "A♦ Q♥ 10♣ 9♣ 6♥ 5♣ 4♣");
                 ((s.turn = 1),
