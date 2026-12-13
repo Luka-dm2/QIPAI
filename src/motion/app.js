@@ -34,6 +34,10 @@
       jkh: "../../assets/images/jkh.webp",
       jks: "../../assets/images/jks.webp",
     }));
+  Object.assign(t, {
+    rec_empty: "../../assets/images/rec_empty.webp",
+    rec_off: "../../assets/images/rec_off.webp",
+  });
   const s = "undefined" != typeof document,
     e = (t) => Math.floor(Math.random() * t),
     n = (t) => {
@@ -438,7 +442,7 @@
       if (!l) return "牌型不合法";
       if (n.first && !e.includes(n.must)) return `首出须包含${K(n.must)}`;
       if (n.last && !J(l, n.last))
-        return n.last.n !== l.n ? "张数须与上家一致" : "无法压过上家";
+        return n.last.n !== l.n ? "张数须与上家一致" : "这手牌无法压过上家";
       if (1 === l.n && this.nextOne(t, s) && e[0] !== Math.max(...o)) {
         const t = Math.max(...o);
         if (!n.last || J(U([t], a), n.last))
@@ -3084,7 +3088,7 @@
             [16, 422],
             [199, 422],
           ];
-        return `<div class="page">${jt()}<button class="dpill" data-a="recharge">${It(18)}<b>${a(u.dia)}</b><em></em></button>\n    ${t && t.leaving ? `<div class="broom lv"><h4>已退出房间 ${t.code}</h4><p>本局系统代打中，结束后计入战绩</p></div>` : t ? `<button class="broom" data-a="backRoom"><h4>房间 ${t.code} ${t.started ? "对局中" : "等待中"}</h4><p>${P(t).replace(" · ", " ")}${t.started ? `　第 ${t.round}/${t.rules.rounds} 局` : ""}</p><b>返回房间</b></button>` : s ? `<button class="broom" data-a="backAsk"><h4>房间 ${s.code} 进行中</h4><p>当前有空位，返回后继续累计原分</p><b>返回牌局</b></button>` : ""}\n    <h2 class="h-create" style="top:${190 + e}px">创建房间</h2><span class="h-note" style="top:${194 + e}px">四种玩法都支持 2–4 人</span>\n    ${["ddz", "mj", "dle", "sss"].map((t, s) => `<button class="gcard" data-a="toCreate" data-g="${t}" style="left:${n[s][0]}px;top:${n[s][1] + e}px;background:linear-gradient(165deg,${ss[t][2]})"><u></u><i class="hart" style="background-image:var(--hm_${t})"></i><h3>${ss[t][0]}</h3><p>${ss[t][1]}</p><span class="plus" style="color:${ss[t][3]}"></span></button>`).join("")}\n    <button class="joinc" data-a="join" style="top:${622 + e}px"><b>123</b><h3>加入房间</h3><p>输入好友分享的 6 位房号</p>${Pt("arrow", 20)}</button>\n    ${t ? "" : '<p class="dnote" style="top:636px">演示版：对手由电脑扮演 · 点击右侧「演示」查看可触发的状态</p>'}${_t("home")}${ts(1)}</div>`;
+        return `<div class="page">${jt()}<button class="dpill" data-a="recharge">${It(18)}<b>${a(u.dia)}</b><em></em></button>\n    ${t && t.leaving ? `<div class="broom lv"><h4>已退出房间 ${t.code}</h4><p>本局系统代打，整场结束后计入战绩</p></div>` : t ? `<button class="broom" data-a="backRoom"><h4>房间 ${t.code} ${t.started ? "对局中" : "等待中"}</h4><p>${P(t).replace(" · ", " ")}${t.started ? `　第 ${t.round}/${t.rules.rounds} 局` : ""}</p><b>返回房间</b></button>` : s ? `<button class="broom" data-a="backAsk"><h4>房间 ${s.code} 进行中</h4><p>有空位可返回继续累计</p><b>返回牌局</b></button>` : ""}\n    <h2 class="h-create" style="top:${190 + e}px">创建房间</h2><span class="h-note" style="top:${194 + e}px">四种玩法都支持 2–4 人</span>\n    ${["ddz", "mj", "dle", "sss"].map((t, s) => `<button class="gcard" data-a="toCreate" data-g="${t}" style="left:${n[s][0]}px;top:${n[s][1] + e}px;background:linear-gradient(165deg,${ss[t][2]})"><u></u><i class="hart" style="background-image:var(--hm_${t})"></i><h3>${ss[t][0]}</h3><p>${ss[t][1]}</p><span class="plus" style="color:${ss[t][3]}"></span></button>`).join("")}\n    <button class="joinc" data-a="join" style="top:${622 + e}px"><b>123</b><h3>加入房间</h3><p>输入好友分享的 6 位房号</p>${Pt("arrow", 20)}</button>\n    ${t ? "" : '<p class="dnote" style="top:636px">演示版：对手由电脑扮演 · 点击右侧「演示」查看可触发的状态</p>'}${_t("home")}${ts(1)}</div>`;
       },
       create() {
         const t = Gt(h.game, h.tpl),
@@ -3137,7 +3141,7 @@
               ns(32, 268, 154, 2, 50) +
               ns(7, 304, 162, 10, 50),
           }[t.game](),
-          `<div class="page"><div class="hero" style="background:linear-gradient(165deg,${ss[t.game][2]})"><button class="back" data-a="home">${Pt("back", 20)}</button><div class="inv">${kt(s.ava, 40)}<div><h3>${s.name} 邀请您加入牌局</h3><p>房号 ${t.code} · ${t.rules.players} 人 · ${t.rules.rounds} 局 · 房主付 ${t.fee} 钻石</p></div></div><h1 class="gname">${"mj" === t.game ? "麻将" : b[t.game]}</h1><i class="hart2" style="background-image:var(--hm_${t.game})"></i></div>${jt(1)}\n    <div class="card pcard" style="left:16px;top:262px;width:358px;height:158px"><h4>座位<em>${t.seats.filter((t) => t.in && !t.me).length}/${t.rules.players}</em></h4><div class="pseats">${t.seats
+          `<div class="page"><div class="hero" style="background:linear-gradient(165deg,${ss[t.game][2]})"><button class="back" data-a="home">${Pt("back", 20)}</button><div class="inv">${kt(s.ava, 40)}<div><h3>${s.name} 邀请你加入牌局</h3><p class="invc">房号  ${t.code}</p></div></div><h1 class="gname">${"mj" === t.game ? "麻将" : b[t.game]}</h1><p class="gsub">${t.rules.players} 人  ·  ${t.rules.rounds} 局  ·  房主付 ${t.fee} 钻石</p><i class="hart2" style="background-image:var(--hm_${t.game})"></i></div>${jt(1)}\n    <div class="card pcard" style="left:16px;top:262px;width:358px;height:158px"><h4>座位<em>${t.seats.filter((t) => t.in && !t.me).length}/${t.rules.players}</em></h4><div class="pseats">${t.seats
             .slice(1)
             .map(
               (s, e) =>
@@ -3183,9 +3187,9 @@
           d = t.seats.find((t) => t.in && t.off),
           c =
             t.mid && !d
-              ? `<h2>${o.ready ? "已准备，即将开始第 " + (t.round + 1) + " 局" : "准备后开始第 " + (t.round + 1) + " 局"}</h2><p>${t.backIn ? "已返回牌局，当前 " + l(o.score) + " 分" : "本场从 0 分起计"} · 还剩 <span id="rcd">${Ot()}</span></p>`
+              ? `<h2>${o.ready ? "已准备，即将开始第 " + (t.round + 1) + " 局" : "准备后开始第 " + (t.round + 1) + " 局"}</h2><p>${t.backIn ? "已返回牌局，当前 " + l(o.score) + " 分" : "你从本局起参与，从 0 分起计"} · 准备时间还剩 <span id="rcd">${Ot()}</span></p>`
               : d
-                ? `<h2>${d.name}掉线了</h2><p>60 秒内未重连将释放座位</p>`
+                ? `<h2>${d.name}暂时离线</h2><p>离线满 60 秒仍未重连，将释放座位</p>`
                 : n
                   ? e
                     ? a
@@ -3291,8 +3295,8 @@
                     })
                     .join("")
                 : u.recFail
-                  ? '<div class="empty"><i></i><b>加载失败</b>网络异常，请稍后重试<br><button class="rtry" data-a="recRetry">重新加载</button></div>'
-                  : '<div class="empty"><i></i><b>暂无牌局记录</b>完成一局后在此显示</div>'
+                  ? '<div class="empty"><i class="rec off"></i><b>战绩加载失败</b>请检查网络连接后重试<br><button class="rtry" data-a="recRetry">重新加载</button></div>'
+                  : '<div class="empty"><i class="rec"></i><b>暂无牌局记录</b>和好友完成一场牌局后，战绩会显示在这里</div>'
             }`;
         } else if ("stat" === s) {
           const s = n.reduce((t, s) => t + (s.mineN || s.done), 0),
@@ -3407,7 +3411,7 @@
               : t[e].n - t[s].n || t[e].sc - t[s].sc,
           );
           f =
-            `<div class="card stc"><h3>牌友总览</h3>${__rb(Pt("arrow", 12))}<div class="k4 k3"><div><span>牌友</span><b>${s.length} 人</b></div><div><span>同桌场次</span><b>${n.length} 场</b></div><div><span>最常同桌</span><b>${s[0] || "—"}</b></div></div></div><div class="sect" style="margin:14px 0 9px;justify-content:flex-start"><h2>全部牌友</h2><span style="font-size:12px;color:#8A929B;margin-left:8px;flex:1">得分为同桌时本人输赢</span><button class="mon" data-a="palSort" style="height:30px;font-size:12px;font-family:inherit">${h.ps ? "按我的得分" : "按同桌场次"}${Pt("arrow", 12)}</button></div>` +
+            `<div class="card stc"><h3>牌友总览</h3>${__rb(Pt("arrow", 12))}<div class="k4 k3"><div><span>牌友</span><b>${s.length} 人</b></div><div><span>同桌场次</span><b>${n.length} 场</b></div><div><span>最常同桌</span><b>${s[0] || "—"}</b></div></div></div><div class="sect" style="margin:14px 0 9px;justify-content:flex-start"><h2>全部牌友</h2><span style="font-size:12px;color:#8A929B;margin-left:8px;flex:1">分数为我与该牌友同桌时的输赢</span><button class="mon" data-a="palSort" style="height:30px;font-size:12px;font-family:inherit">${h.ps ? "按我的得分" : "按同桌场次"}${Pt("arrow", 12)}</button></div>` +
             (s.length
               ? `<div class="card" style="padding:0 16px">${s.map((s) => `<div class="frow">${kt(t[s].ava, 40)}<b>${s}<small>同桌 ${t[s].n} 场 · ${t[s].w} 胜 ${t[s].n - t[s].w} 负</small></b><em class="${o(t[s].sc)}">${l(t[s].sc)}</em></div>`).join("")}</div>`
               : '<div class="empty"><i></i><b>暂无牌友</b>与好友同桌完成一局后显示</div>');
@@ -3473,7 +3477,7 @@
       redeem: () =>
         `<div class="page"><button class="back" data-a="redeemBack">${Pt("back", 20)}</button><h1 class="ptitle">储值卡兑换</h1>${jt()}\n    <div class="scard"><h3>钻石储值卡</h3><p>输入 16 位卡密兑换钻石</p><span>XXXX XXXX XXXX XXXX</span>${Pt("diamond", 80)}</div>\n    <b class="abs" style="left:16px;top:274px;font-size:15px;line-height:18px">卡密</b><input class="inp cinp ${h.err ? "err" : ""}" data-m="code" maxlength="19" placeholder="请输入 16 位卡密" value="${h.code || ""}" autocomplete="off"><p class="chint ${h.err ? "err" : ""}">${h.err || "每个卡密限兑换 1 次，钻石按面额即时到账，与充值钻石合并使用。"}</p>\n    <div class="bbar"><button class="btn" data-a="redeemGo" style="left:24px;top:14px;width:342px">兑换</button></div>${ts(1)}</div>`,
       me: () =>
-        `<div class="page">${jt()}<div class="prof"><button class="ring" data-a="profile">${kt(u.ava, 48)}</button><div><h2>${u.name}<button data-a="profile">${Pt("edit", 16)}</button></h2><button class="uid" data-a="copyId">ID ${u.uid.replace(" ", "")} ${Pt("copy", 13)}</button></div></div>\n    <div class="wallet"><span>钻石余额</span><h1>${a(u.dia)}</h1><p>用于房费和快捷语音，不可提现</p><button class="wb1" data-a="recharge">充值</button><button class="wb2" data-a="redeem">储值卡兑换</button></div>\n    <div class="card menu"><button data-a="ledger">${Pt("record", 20)}钻石明细<span>房费、充值和兑换记录</span>${Pt("arrow", 16, "ar")}</button><button data-a="kf">${Pt("service", 20)}联系客服${Pt("arrow", 16, "ar")}</button><button data-a="share">${Pt("share", 20)}分享给好友${Pt("arrow", 16, "ar")}</button><button data-a="agree">${Pt("agreement", 20)}用户协议${Pt("arrow", 16, "ar")}</button><div>${Pt("version", 20)}当前版本<span>v1.0.0</span></div></div>${_t("me")}${ts(1)}</div>`,
+        `<div class="page">${jt()}<div class="prof"><button class="ring" data-a="profile">${kt(u.ava, 48)}</button><div><h2>${u.name}<button data-a="profile">${Pt("edit", 16)}</button></h2><button class="uid" data-a="copyId">ID ${u.uid.replace(" ", "")} ${Pt("copy", 13)}</button></div></div>\n    <div class="wallet"><span>钻石余额</span><h1>${a(u.dia)}</h1><p>用于房费和快捷语音，不可提现</p><button class="wb1" data-a="recharge">充值</button><button class="wb2" data-a="redeem">储值卡兑换</button></div>\n    <div class="card menu"><button data-a="ledger">${Pt("record", 20)}钻石明细<span>查看全部收支</span>${Pt("arrow", 16, "ar")}</button><button data-a="kf">${Pt("service", 20)}联系客服${Pt("arrow", 16, "ar")}</button><button data-a="share">${Pt("share", 20)}分享给好友${Pt("arrow", 16, "ar")}</button><button data-a="agree">${Pt("agreement", 20)}用户协议${Pt("arrow", 16, "ar")}</button><div>${Pt("version", 20)}当前版本<span>v1.0.0</span></div></div>${_t("me")}${ts(1)}</div>`,
       ledger() {
         const t = h.f || "all",
           s = u.ledger.filter(
@@ -3507,7 +3511,7 @@
       o = n.xy || os[e];
     return l.vac
       ? `<div class="seat p-${e} vac" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px"><div class="hole">+</div><b>空位</b></div>`
-      : `<div class="seat p-${e} ${n.on ? "on" : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${kt(l.ava, 52)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${n.tag ? `<em class="role ${n.tagc || ""}" style="${Mt("lord", "dropIn", 320, 0, St)}">${n.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "-" : ""}${a(l.score)}</span>${void 0 !== n.cnt ? `<i class="cnt" style="${Mt("al" + s, "blink", 600, 0, "linear", 3)}">${n.cnt}</i>` : ""}${n.below ? `<div class="wrow">${(n.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (n.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
+      : `<div class="seat p-${e} ${n.on ? "on" : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${kt(l.ava, 52)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${n.tag ? `<em class="role ${n.tagc || ""}" style="${Mt("lord", "dropIn", 320, 0, St)}">${n.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "-" : ""}${a(l.score)}</span>${void 0 !== n.cnt ? `<i class="cnt ${n.cnt <= 1 ? "c1" : 2 === n.cnt ? "c2" : ""}" style="${Mt("al" + s, "blink", 600, 0, "linear", 3)}">${n.cnt}</i>` : ""}${n.below ? `<div class="wrow">${(n.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (n.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
   }
   function is(t, s, e, n, a = 0) {
     if (!t) return "";
@@ -3885,7 +3889,7 @@
               )
               .join(
                 "",
-              )}</div>\n    <h2 class="arr-t">摆牌</h2><span class="arr-s">尾道 ≥ 中道 ≥ 头道</span>${d ? "" : Zt("left:330px;top:156px")}\n    ${c("head", "头道", 3, 216)}${c("mid", "中道", 5, 312)}${c("tail", "尾道", 5, 408)}\n    ${d ? "" : `<div class="recs"><span>推荐 头·中·尾</span>${s.recs ? s.recs.map((t, e) => `<button class="${s.recPick === e ? "on" : ""}" data-a="rec" data-i="${e}">${G[N(t.head)[0]]} ${G[q(t.mid)[0]]} ${G[q(t.tail)[0]]}</button>`).join("") : "<span>计算中…</span>"}</div>`}\n    ${r ? `<div class="tipbar" style="top:604px;height:38px;line-height:38px;border-radius:19px;font-size:14px;font-weight:500;padding:0 20px;background:rgba(0,0,0,.55)">${p[r[0]]}${f(r[0])}小于${p[r[1]]}${f(r[1])}，请调整</div>` : !d && o.length ? `<p class="pool-t">待摆的牌 ${o.length} 张 · 选牌后点击牌槽放入</p>` : ""}\n    <div class="pool">${o.map((t, e) => wt(t, { w: 52, a: "pick", sel: s.pick === t, st: `left:${16 + 50 * (e < u ? e : e - u)}px;top:${e < u ? 0 : 44}px;${Mt("deal", "dealIn", 260, 40 * e)}` })).join("")}</div>\n    ${!d && s.sp && s.sp[0] ? `<button class="tbtn gold" data-a="sssSp" style="left:52px;top:704px;width:286px;height:40px;line-height:40px;font-size:15px">按${s.sp[0].name}提交 · 直接得 ${s.sp[0].pts} 分</button>` : ""}${
+              )}</div>\n    <h2 class="arr-t">摆牌</h2><span class="arr-s">尾道 ≥ 中道 ≥ 头道</span>${d ? "" : Zt("left:330px;top:156px")}\n    ${c("head", "头道", 3, 216)}${c("mid", "中道", 5, 312)}${c("tail", "尾道", 5, 408)}\n    ${d ? "" : `<div class="recs"><span>推荐 头·中·尾</span>${s.recs ? s.recs.map((t, e) => `<button class="${s.recPick === e ? "on" : ""}" data-a="rec" data-i="${e}">${G[N(t.head)[0]]} ${G[q(t.mid)[0]]} ${G[q(t.tail)[0]]}</button>`).join("") : "<span>计算中…</span>"}</div>`}\n    ${r ? `<div class="tipbar" style="top:604px;height:38px;line-height:38px;border-radius:19px;font-size:14px;font-weight:500;padding:0 20px;background:rgba(0,0,0,.55)">${p[r[0]]}${f(r[0])}小于${p[r[1]]}${f(r[1])}，请调整</div>` : !d && o.length ? `<p class="pool-t">待摆 ${o.length} 张 · 点选或拖到牌槽</p>` : ""}\n    <div class="pool">${o.map((t, e) => wt(t, { w: 52, a: "pick", sel: s.pick === t, st: `left:${16 + 50 * (e < u ? e : e - u)}px;top:${e < u ? 0 : 44}px;${Mt("deal", "dealIn", 260, 40 * e)}` })).join("")}</div>\n    ${!d && s.sp && s.sp[0] ? `<button class="tbtn gold" data-a="sssSp" style="left:52px;top:704px;width:286px;height:40px;line-height:40px;font-size:15px">按${s.sp[0].name}提交 · 直接得 ${s.sp[0].pts} 分</button>` : ""}${
               d
                 ? `<button class="tbtn gray" style="left:52px;top:752px;width:286px">已提交，等待${
                     t.seats
@@ -4012,7 +4016,7 @@
             .map((t) => o(+t))
             .join(
               "",
-            )}<h2 class="voidt" style="top:330px">${"swapped" === s.ph ? "换三张 · " + e.dir : n ? "已选定，等待其他玩家" : "请选择 3 张同门牌"}</h2><p class="swn">${"swapped" === s.ph ? "换入的牌已加入手牌" : n ? "全员选定后统一交换" : "已选 " + l + " 张"}</p>${"swap" !== s.ph || n ? "" : Zt("left:175px;top:400px") + `<button class="tbtn ${3 === l ? "or" : "gray"}" data-a="swOk" style="left:115px;top:568px;width:160px">确定</button>`}${cs(t, 652)}${us(t)}`;
+            )}<h2 class="voidt" style="top:330px">${"swapped" === s.ph ? "换三张 · " + e.dir : n ? "已选定，等待其他玩家" : "请选择 3 张同门牌"}</h2><p class="swn">${"swapped" === s.ph ? "换入的牌已加入手牌" : n ? "全员选定后统一交换" : "已选 " + l + " / 3"}</p>${"swap" !== s.ph || n ? "" : Zt("left:175px;top:400px") + `<button class="tbtn ${3 === l ? "or" : "gray"}" data-a="swOk" style="left:115px;top:568px;width:160px">确定</button>`}${cs(t, 652)}${us(t)}`;
         }
         if ("void" === s.ph) {
           const e = k.mj.leastSuit(s.hands[0]);
@@ -4307,7 +4311,7 @@
                 ? "l"
                 : "d"
             : "d";
-        return `<div class="mask ${A.fresh ? "in" : ""}"></div><div class="rpanel ${A.fresh ? "in" : ""} ${"l" === i ? "lose" : ""}"><div class="rhead ${i}"><h1>${"流局" === s.title ? "流局" : r ? (s.win ? "胜利" : s.delta[0] < 0 ? "失败" : "平局") : "本局结算"}</h1><span class="rp">${"mj" === t.game ? ("流局" === s.title ? (s.sub ? "流局 · " + s.sub : "流局") : t.g && t.g.sc ? "血战到底" : t.g && t.g.order.length ? n[t.g.order[0]].name + " 自摸" : s.title) : "sss" === t.game ? "三道比牌" : s.title} · 第 ${t.round}/${t.rules.rounds} 局</span><p>${s.detail
+        return `<div class="mask ${A.fresh ? "in" : ""}"></div><div class="rpanel ${A.fresh ? "in" : ""} ${"l" === i ? "lose" : ""}"><div class="rhead ${i}"><h1>${"流局" === s.title ? "流局" : r ? (s.win ? "胜利" : s.delta[0] < 0 ? "失败" : "平局") : "本局结算"}${"流局" !== s.title && r && s.delta[0] ? '<b class="hsc">' + l(s.delta[0]) + "</b>" : ""}</h1><span class="rp">${"mj" === t.game ? ("流局" === s.title ? (s.sub ? "流局 · " + s.sub : "流局") : t.g && t.g.sc ? "血战到底" : t.g && t.g.order.length ? n[t.g.order[0]].name + " 自摸" : s.title) : "sss" === t.game ? "三道比牌" : s.title} · 第 ${t.round}/${t.rules.rounds} 局${r && n[0] ? "  ·  累计 " + l(n[0].score) : ""}</span><p>${s.detail
           .slice(0, 3)
           .map((t) => t[0].replace(/（.*）/, "") + " " + t[1])
           .join(
@@ -4336,7 +4340,7 @@
           )
           .join(
             "",
-          )}</div>\n    <button class="rent" data-a="detail"><b>计分明细</b><span>${
+          )}</div>\n    <button class="rent" data-a="detail">${__rsum(n, s, l)}<span>${__rsum.p}${
           n
             .map((t, e) =>
               e && s.rows[e] && "—" !== s.rows[e].calc
@@ -4358,7 +4362,7 @@
               return `<div class="${n ? "" : "w"}" style="${Mt("in" + e, "bpop", 260, 0, St)}">${kt(s.ava, 20)}${n ? "已准备" : s.joinT ? "已入座" : "未准备"}</div>`;
             })
             .join(""))
-        }</div>\n    ${t.spec ? `<button class="btn off">${e ? "牌局结束" : a ? "等待补位" : "下一局即将开始"}</button>` : t.endAfter && !e ? '<button class="btn" data-a="ready">查看战绩</button>' : t.meReady ? `<button class="btn off">已准备，等待${((d = Ae(t).map((s) => (t.seats[s].vac ? "新玩家入座" : t.seats[s].name))), d.length > 2 ? d.slice(0, 2).join("、") + " 等" : d.join("、") || "开局")}</button>` : `<button class="btn" data-a="ready">${e ? "查看全场结算" : "准备"}</button>`}<p class="rnote">${t.spec ? (a && !e ? `有空位可入座，<span id="rcd">${Ot()}</span> 内未补齐则本场结束` : "围观中，不参与准备") : t.endAfter && !e ? "已全员同意解散，本场结束" : e ? "已打满 " + t.rules.rounds + " 局" : a ? `缺 ${a} 人，<span id="rcd">${Ot()}</span> 内未补齐则本场结束` : `全员准备后开始第 ${t.round + 1} 局，<span id="rcd">${Ot()}</span> 内未完成则本场结束`}</p></div>${t.spec ? "" : '<div class="dlink abs"><button data-a="askLeave">退出房间</button><i></i><button data-a="askDissolve">申请解散房间</button></div>'}`;
+        }</div>\n    ${t.spec ? `<button class="btn off">${e ? "牌局结束" : a ? "等待补位" : "下一局即将开始"}</button>` : t.endAfter && !e ? '<button class="btn" data-a="ready">查看战绩</button>' : t.meReady ? `<button class="btn off">已准备，等${((d = Ae(t).map((s) => (t.seats[s].vac ? "新玩家入座" : t.seats[s].name))), d.length > 2 ? d.slice(0, 2).join("、") + " 等准备" : d.length ? d.join("、") + "准备" : "开局")}</button>` : `<button class="btn" data-a="ready">${e ? "查看全场结算" : a ? "准备" : '准备<span id="rcd">' + Ot() + "</span>"}</button>`}<p class="rnote">${t.spec ? (a && !e ? `有空位可入座，<span id="rcd">${Ot()}</span> 内未补齐则本场结束` : "围观中 · 确认入座后从下一局参与") : t.endAfter && !e ? "已全员同意解散，本场结束" : e ? "已打满 " + t.rules.rounds + " 局" : a ? `缺 ${a} 人，<span id="rcd">${Ot()}</span> 内未补齐则本场结束` : `${t.meReady ? `<span id="rcd">${Ot()}</span> 内全员准备开第 ${t.round + 1} 局，超时本场结束` : `全员准备后开始第 ${t.round + 1} 局，倒计时结束仍未准备则本场结束`}`}</p></div>${t.spec ? "" : '<div class="dlink abs"><button data-a="askLeave">退出房间</button><i></i><button data-a="askDissolve">申请解散房间</button></div>'}`;
         var d, c;
       },
       detail() {
@@ -4427,7 +4431,7 @@
         const t = A.code || "";
         return As(
           "加入房间",
-          `<div class="codebox ${A.err ? "err" : ""}">${[0, 1, 2, 3, 4, 5].map((s) => `<i class="${s === t.length ? "cur" : ""}">${t[s] || ""}</i>`).join("")}</div><p class="tip abs" style="left:0;right:0;top:144px;color:${A.err ? "#FF4D4F" : "#4E565E"}">${A.err || "输入满 6 位自动进入房间"}</p><div class="keys">${["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "⌫"].map((t) => `<button class="${"C" === t ? "kc" : "⌫" === t ? "kd" : ""}" data-a="key" data-k="${t}">${"⌫" === t ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-10L3.5 12z"/><path d="M11.5 10l4 4M15.5 10l-4 4"/></svg>' : t}</button>`).join("")}</div>`,
+          `<div class="codebox ${A.err ? "err" : ""}">${[0, 1, 2, 3, 4, 5].map((s) => `<i class="${s === t.length ? "cur" : ""}">${t[s] || ""}</i>`).join("")}</div><p class="tip abs" style="left:0;right:0;top:144px;color:${A.err ? "#BD342B;font-weight:700" : "#505E70"}">${A.err || "输满 6 位查看房间"}</p><div class="keys">${["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "⌫"].map((t) => `<button class="${"C" === t ? "kc" : "⌫" === t ? "kd" : ""}" data-a="key" data-k="${t}">${"⌫" === t ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-10L3.5 12z"/><path d="M11.5 10l4 4M15.5 10l-4 4"/></svg>' : "C" === t ? "清空" : t}</button>`).join("")}</div>`,
           456,
         );
       },
@@ -4435,7 +4439,7 @@
         const t = void 0 === A.tier ? 1 : A.tier;
         return As(
           "钻石充值",
-          `<div class="abs" style="left:0;right:0;top:58px;border-top:1px solid #E6ECF2"></div><p class="tip abs" style="left:0;right:0;top:71px;font-size:13px;line-height:17px;color:#4E565E">钻石用于房费和快捷语音，与牌局输赢无关</p><div class="balc">${It(44)}<span>当前余额</span><b>${a(u.dia)}</b></div><b class="pickt">选择档位</b>${ms.map((s, e) => `<button class="tier ${t === e ? "on" : ""}" data-a="tier" data-i="${e}" style="left:${16 + 91.3 * e}px">${e > 1 ? "<em>推荐</em>" : ""}<i class="tg">${It(28)}</i><b>${a(s[1])}</b><span>${s[0]} U</span></button>`).join("")}<p class="tip abs" style="left:0;right:0;top:372px">人工充值：向客服提供玩家 ID 与档位，付款后由客服充入</p><button class="btn" data-a="contact" data-i="${t}" style="left:16px;top:398px;width:358px">联系客服充值</button><button class="link c" data-a="redeem" style="left:0;right:0;top:454px">使用储值卡兑换</button>`,
+          `<div class="abs" style="left:0;right:0;top:58px;border-top:1px solid #E6ECF2"></div><p class="tip abs" style="left:0;right:0;top:71px;font-size:13px;line-height:17px;color:#4E565E">钻石用于房费和快捷语音，与牌局输赢无关</p><div class="balc">${It(44)}<span>当前余额</span><b>${a(u.dia)}</b></div><b class="pickt">选择档位</b>${ms.map((s, e) => `<button class="tier ${t === e ? "on" : ""}" data-a="tier" data-i="${e}" style="left:${16 + 91.3 * e}px">${e > 1 ? "<em>推荐</em>" : ""}<i class="tg">${It(28)}</i><b>${a(s[1])}</b><span>${s[0]} U</span></button>`).join("")}<p class="tip abs" style="left:0;right:0;top:372px">向客服提供玩家 ID 和档位，付款后由客服充值</p><button class="btn" data-a="contact" data-i="${t}" style="left:16px;top:398px;width:358px">联系客服充值</button><button class="link c" data-a="redeem" style="left:0;right:0;top:454px">使用储值卡兑换</button>`,
           534,
           "rch",
         );
@@ -4460,7 +4464,9 @@
         ),
       nodia: () =>
         vs(
-          "钻石余额不足，请先充值",
+          A.voice
+            ? "钻石余额不足，请先充值"
+            : "还差 " + a(A.fee - u.dia) + " 钻石",
           A.voice
             ? `发送快捷语音需 10 钻石，当前余额 ${a(u.dia)} 钻石`
             : `本场房费 ${A.fee} 钻石，当前余额 ${a(u.dia)} 钻石`,
@@ -4477,7 +4483,7 @@
         const t = u.room,
           s = t.started;
         return vs(
-          s ? "申请解散房间?" : 0 === t.host ? "解散房间?" : "离开房间?",
+          s ? "申请解散房间？" : 0 === t.host ? "解散房间？" : "离开房间？",
           s
             ? t.hist.length
               ? (t.res
@@ -4487,9 +4493,9 @@
               : "首局未完成，解散后本场不计分" +
                 (0 === t.host ? "，房费退还" : "")
             : 0 === t.host
-              ? "解散后房间关闭，其他成员将被移出"
+              ? "解散后房间将关闭，所有人都会离开"
               : "离开后座位释放，可凭房号重新加入",
-          `<button class="btn sec" data-a="closeO">取消</button><button class="btn" data-a="dissolve">${s ? "申请" : "确定"}</button>`,
+          `<button class="btn sec" data-a="closeO">取消</button><button class="btn" data-a="dissolve">${s ? "发起投票" : "确认解散"}</button>`,
         );
       },
       profile() {
@@ -6212,7 +6218,9 @@
           const e = k.ddz.options(t, s.sel);
           if (!e.length)
             return Rt(
-              et(s.sel, k.ddz.opt(s)).length ? "无法压过上家" : "牌型不合法",
+              et(s.sel, k.ddz.opt(s)).length
+                ? "这手牌无法压过上家"
+                : "牌型不合法",
             );
           if (s.lz >= 0 && e.length > 1 && s.sel.some((t) => T(t) === s.lz))
             return (
@@ -6950,7 +6958,7 @@
         e = 0 === s.by,
         n = Math.max(0, Math.ceil((s.end - Date.now()) / 1e3)),
         a = !e && !s.votes[0];
-      return `<div class="mask d6 ${s.fresh ? "in" : ""}"></div><div class="dialog vdlg ${s.fresh ? "in" : ""}"><h3>${e ? "您" : t.seats[s.by].name}申请解散房间</h3><p>${t.res ? "全员同意后立即结束，不再发牌" : "全员同意后，打完本局再结束"}</p><div class="vchips">${t.seats.map((t, e) => (e === s.by || t.vac ? "" : `<div class="${s.votes[e]}">${kt(t.ava, 24)}${t.gone ? "已退出" : "yes" === s.votes[e] ? "同意" : "no" === s.votes[e] ? "拒绝" : "未选择"}</div>`)).join("")}</div>${a ? `<div class="dbtns"><button class="btn sec" data-a="voteNo">拒绝</button><button class="btn" data-a="voteYes">同意</button></div><p class="vtip"><span id="vcd">${n}</span> 秒内未选择视为拒绝</p>` : `<p class="vtip">${e ? "等待其他玩家表态" : "已表态，等待其他玩家"}，剩 <span id="vcd">${n}</span> 秒</p>`}</div>`;
+      return `<div class="mask d6 ${s.fresh ? "in" : ""}"></div><div class="dialog vdlg ${s.fresh ? "in" : ""}"><h3>${e ? "您" : t.seats[s.by].name}申请解散房间</h3><p>${t.res ? "需全员同意，通过后立即结束" : "需全员同意，通过后打完本局再结束"}</p><div class="vchips">${t.seats.map((t, e) => (e === s.by || t.vac ? "" : `<div class="${s.votes[e]}">${kt(t.ava, 24)}${t.gone ? "已退出" : "yes" === s.votes[e] ? "同意" : "no" === s.votes[e] ? "拒绝" : "未选择"}</div>`)).join("")}</div>${a ? `<div class="dbtns"><button class="btn sec" data-a="voteNo">拒绝</button><button class="btn" data-a="voteYes">同意解散</button></div><p class="vtip">剩余 <span id="vcd">${n}</span> 秒，超时视为拒绝</p>` : `<p class="vtip">${e ? "等待其他玩家表态" : "已表态，等待其他玩家"}，剩 <span id="vcd">${n}</span> 秒</p>`}</div>`;
     }),
     (ks.askDissolve = () => {
       const t = u.room,
@@ -6959,13 +6967,14 @@
       return vs(
         s ? "申请解散房间？" : e ? "解散房间？" : "离开房间？",
         s
-          ? (t.res
-              ? "需全员同意，通过后立即结束"
-              : "需全员同意，通过后打完本局再结束") + "；每人每局限申请 1 次"
+          ? t.hist.length
+            ? (t.res ? "通过后立即结束，不再发牌" : "通过后打完本局再结束") +
+              "<br>需全员同意，每人每局可申请 1 次"
+            : "通过后取消本副牌，不计局数<br>房费退回付款人"
           : e
-            ? "解散后好友需重新加入"
+            ? "解散后房间将关闭，所有人都会离开"
             : "离开后座位释放，可凭房号重新加入",
-        `<button class="btn sec" data-a="closeO">取消</button><button class="btn" data-a="dissolve">${s ? "申请" : e ? "解散" : "离开"}</button>`,
+        `<button class="btn sec" data-a="closeO">取消</button><button class="btn" data-a="dissolve">${s ? "发起投票" : e ? "确认解散" : "离开"}</button>`,
       );
     }),
     (ks.voidRound = () =>
@@ -7123,19 +7132,19 @@
         full: () =>
           vs(
             "房间已满",
-            "房间已满员，可进入围观",
-            '<button class="btn sec" data-a="closeO">返回</button><button class="btn" data-a="spectate">围观</button>',
+            "可以进入围观，本局不参与计分",
+            '<button class="btn sec" data-a="closeO">返回</button><button class="btn" data-a="spectate">进入围观</button>',
           ),
         ended: () =>
           vs(
             "牌局已结束",
-            "该房间牌局已结束或已解散",
+            "房间已结束或解散，无法再加入",
             '<button class="btn" data-a="closeO">知道了</button>',
           ),
         kicked: () =>
           vs(
-            "无法加入",
-            "您已被房主移出该房间",
+            "无法再次加入",
+            "你已被房主移出这个房间",
             '<button class="btn" data-a="closeO">知道了</button>',
           ),
         out: () =>
@@ -7736,8 +7745,8 @@
     (ks.sit = () =>
       vs(
         "入座该空位？",
-        "下一局起参与，从 0 分起计",
-        '<button class="btn sec" data-a="closeO">取消</button><button class="btn" data-a="sitGo">入座</button>',
+        "下一局开始参与，从 0 分起计",
+        '<button class="btn sec" data-a="closeO">继续围观</button><button class="btn" data-a="sitGo">确认入座</button>',
         "ok",
       )),
     (qt.sitGo = () => {
@@ -7799,12 +7808,12 @@
         "退出房间？",
         s
           ? n
-            ? `本局由系统代打并计分，房主移交给${n}`
-            : "本局由系统代打并计分，结算后空出座位"
+            ? `本局系统代打并计分，房主移交给${n}`
+            : "本局系统代打并计分，结算后空出座位"
           : n
             ? `房主移交给${n}，座位空缺期间可返回`
             : "座位空缺期间可返回，分数继续累计",
-        '<button class="btn sec" data-a="closeO">取消</button><button class="btn" data-a="leaveGo">退出</button>',
+        '<button class="btn sec" data-a="closeO">留在牌局</button><button class="btn" data-a="leaveGo">确认退出</button>',
       );
     }),
     (qt.leaveGo = () => {
@@ -7843,9 +7852,9 @@
     }),
     (ks.jmid = () =>
       vs(
-        "第 2 局已结束，缺 1 人开第 3 局",
-        "入座后从第 3 局起参与，从 0 分起计",
-        '<button class="btn sec" data-a="closeO">取消</button><button class="btn" data-a="joinMid">入座</button>',
+        "第 3 局还差 1 人",
+        "从第 3 局起参与，从 0 分起计",
+        '<button class="btn sec" data-a="closeO">取消</button><button class="btn" data-a="joinMid">确认入座</button>',
         "ok",
       )),
     (qt.joinMid = () => {
@@ -9341,4 +9350,224 @@
           q.find((t) => "bomb" === t.id);
         (pt(ht), a(() => ft(ht), 300));
       })());
+})();
+/*sssdrag-v1*/
+window.__rsum = function (who, res, fmt) {
+  __rsum.p = "";
+  try {
+    if (!who || !who[0] || !who[0].me || !res || !res.delta)
+      return "<b>计分明细</b>";
+    var me = res.delta[0];
+    if (!me) return "<b>计分明细</b>";
+    var t = [],
+      o = [],
+      same = 0,
+      sum = 0;
+    for (var i = 1; i < res.delta.length; i++) {
+      var d = res.delta[i];
+      if (!who[i] || !d) continue;
+      if (me > 0 ? d > 0 : d < 0) {
+        same++;
+        continue;
+      }
+      o.push([who[i].name, Math.abs(d)]);
+      sum += Math.abs(d);
+    }
+    if (!o.length) return "<b>计分明细</b>";
+    if (o.length === 1) o[0][1] = Math.abs(me);
+    else if (same || sum !== Math.abs(me)) return "<b>计分明细</b>";
+    o.forEach(function (x) {
+      t.push(me > 0 ? x[0] + "付 " + x[1] : "付" + x[0] + " " + x[1]);
+    });
+    __rsum.p = "计分明细　";
+    return (
+      '<b class="rsum">' +
+      t.join(" ＋ ") +
+      (t.length > 1 ? " ＝ " + Math.abs(me) : "") +
+      "</b>"
+    );
+  } catch (e) {
+    return "<b>计分明细</b>";
+  }
+};
+(function () {
+  var st = null,
+    block = 0;
+  function fire(el) {
+    el &&
+      el.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true }),
+      );
+  }
+  function q(s) {
+    return document.querySelector("#stage " + s);
+  }
+  function laneAt(x, y) {
+    var els = document.elementsFromPoint(x, y);
+    for (var i = 0; i < els.length; i++) {
+      var l = els[i].closest && els[i].closest(".lane[data-k]");
+      if (l) return l;
+    }
+    return null;
+  }
+  function inPool(x, y) {
+    var p = q(".pool");
+    if (!p) return false;
+    var r = p.getBoundingClientRect();
+    return (
+      x >= r.left - 6 &&
+      x <= r.right + 6 &&
+      y >= r.top - 10 &&
+      y <= r.bottom + 30
+    );
+  }
+  function mark(l) {
+    document.querySelectorAll("#stage .lane.dragover").forEach(function (e) {
+      e !== l && e.classList.remove("dragover");
+    });
+    l && l.classList.add("dragover");
+  }
+  document.addEventListener(
+    "pointerdown",
+    function (e) {
+      if (e.button > 0) return;
+      var c =
+        e.target.closest &&
+        e.target.closest(
+          "#stage .pool .pk[data-a=pick],#stage .lane .pk[data-a=unplace]",
+        );
+      if (!c) return;
+      st = {
+        el: c,
+        c: c.dataset.c,
+        from: c.dataset.a,
+        x: e.clientX,
+        y: e.clientY,
+        id: e.pointerId,
+        on: false,
+      };
+    },
+    true,
+  );
+  document.addEventListener(
+    "pointermove",
+    function (e) {
+      if (!st || e.pointerId !== st.id) return;
+      var dx = e.clientX - st.x,
+        dy = e.clientY - st.y;
+      if (!st.on) {
+        if (dx * dx + dy * dy < 64) return;
+        st.on = true;
+        var r = st.el.getBoundingClientRect(),
+          g = st.el.cloneNode(true);
+        g.className += " sssghost";
+        g.removeAttribute("data-a");
+        g.style.cssText +=
+          ";position:fixed;left:" +
+          r.left +
+          "px;top:" +
+          r.top +
+          "px;width:" +
+          r.width +
+          "px;height:" +
+          r.height +
+          "px;margin:0;z-index:9999;pointer-events:none;transform:scale(1.08);box-shadow:0 10px 22px rgba(0,0,0,.45);transition:none";
+        st.g = g;
+        st.ox = r.left;
+        st.oy = r.top;
+        document.body.appendChild(g);
+        st.el.classList.add("sssdrag");
+        document.body.classList.add("sssdragging");
+        try {
+          getSelection().removeAllRanges();
+        } catch (_) {}
+        try {
+          window.__sx && __sx("tap");
+        } catch (_) {}
+      }
+      e.preventDefault();
+      st.g.style.left = st.ox + dx + "px";
+      st.g.style.top = st.oy + dy + "px";
+      var l = laneAt(e.clientX, e.clientY);
+      mark(l && (st.from !== "unplace" || !l.contains(st.el)) ? l : null);
+    },
+    { passive: false, capture: true },
+  );
+  function end(e) {
+    if (!st || e.pointerId !== st.id) return;
+    var s = st;
+    st = null;
+    if (!s.on) return;
+    block = Date.now() + 350;
+    s.g && s.g.remove();
+    s.el.classList.remove("sssdrag");
+    document.body.classList.remove("sssdragging");
+    mark(null);
+    if (e.type === "pointercancel") return;
+    var l = laneAt(e.clientX, e.clientY),
+      k = l && l.dataset.k,
+      els = document.elementsFromPoint(e.clientX, e.clientY),
+      tc = null;
+    for (var i = 0; i < els.length; i++) {
+      var c = els[i].closest && els[i].closest(".lane .pk[data-a=unplace]");
+      if (c && c !== s.el) {
+        tc = c.dataset.c;
+        break;
+      }
+    }
+    var ka =
+        s.from === "unplace" && s.el.closest(".lane")
+          ? s.el.closest(".lane").dataset.k
+          : null,
+      steps = [];
+    function un(c) {
+      return function () {
+        fire(q('.lane .pk[data-a=unplace][data-c="' + c + '"]'));
+      };
+    }
+    function pk(c) {
+      return function () {
+        var p = q('.pool .pk[data-a=pick][data-c="' + c + '"]');
+        if (!p) return false;
+        if (!p.classList.contains("sel")) fire(p);
+      };
+    }
+    function ln(k) {
+      return function () {
+        fire(q('.lane[data-k="' + k + '"]'));
+      };
+    }
+    if (s.from === "pick") {
+      if (!k) return;
+      if (tc && l.querySelectorAll(".pk").length >= (k === "head" ? 3 : 5))
+        steps.push(un(tc));
+      steps.push(pk(s.c), ln(k));
+    } else {
+      if (k && k === ka) return;
+      if (!k) {
+        if (inPool(e.clientX, e.clientY)) steps.push(un(s.c));
+      } else if (tc) {
+        steps.push(un(s.c), un(tc), pk(s.c), ln(k), pk(tc), ln(ka));
+      } else steps.push(un(s.c), pk(s.c), ln(k));
+    }
+    (function run(i) {
+      if (i >= steps.length) return;
+      if (steps[i]() === false) return;
+      setTimeout(function () {
+        run(i + 1);
+      }, 70);
+    })(0);
+  }
+  document.addEventListener("pointerup", end, true);
+  document.addEventListener("pointercancel", end, true);
+  document.addEventListener(
+    "click",
+    function (e) {
+      if (Date.now() < block && e.isTrusted) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    },
+    true,
+  );
 })();
