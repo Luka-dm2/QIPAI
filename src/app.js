@@ -636,8 +636,8 @@ window.__nS = function (t, r) {
           return !1;
         ((A = null), (a.plays[s] = "pass"));
       }
-      return (
-        (a.sel = []),
+      return /*design-1214af*/ (
+        0 === s && (a.sel = []),
         (a.hint = 0),
         (a.turn = (s + 1) % n),
         a.turn === a.lastSeat
@@ -1641,8 +1641,8 @@ window.__nS = function (t, r) {
         if (!n.last) return !1;
         n.plays[s] = "pass";
       }
-      return (
-        (n.sel = []),
+      return /*design-1214af*/ (
+        0 === s && (n.sel = []),
         (n.hint = 0),
         (n.turn = (s + 1) % l),
         n.turn === n.lastSeat
