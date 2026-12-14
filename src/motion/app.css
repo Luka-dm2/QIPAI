@@ -7813,4 +7813,275 @@ b.dm {
 } /*design-1214ah*/
 .pkc i.jk {
   background-image: var(--jkh);
+} /*design-1214ai*/
+.gcard {
+  box-shadow:
+    0 3px 8px rgba(21, 40, 73, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.13);
+}
+.gcard u {
+  display: none;
+}
+.cmp-t {
+  top: 86px;
+  font: 700 24px/46px "Noto Sans SC";
+  color: #f8f5de;
+  text-shadow: 0 2px 2px rgba(38, 24, 4, 0.5);
+}
+.cmp-t .cmy {
+  margin-left: 14px;
+  font: 700 30px/46px "Noto Sans SC";
+  color: #ffe197;
+  text-shadow: 0 2px 2px rgba(24, 40, 24, 0.4);
+  vertical-align: top;
+}
+.cpanel {
+  border-radius: 16px;
+  background: linear-gradient(rgba(7, 43, 34, 0.84), rgba(6, 31, 25, 0.9));
+  border: 1px solid rgba(177, 215, 197, 0.25);
+}
+.cpanel.w {
+  border: 1px solid rgba(204, 174, 96, 0.6);
+}
+.cpanel.me {
+  background: linear-gradient(rgba(12, 73, 52, 0.96), rgba(8, 58, 43, 0.9));
+  border: 1.6px solid #ffd978;
+}
+.cpanel .ava {
+  box-shadow: 0 0 0 1.3px #fff;
+}
+.cpanel h5 {
+  top: 6px;
+  line-height: 18px;
+  color: #f2faf6;
+}
+.cpanel .tot {
+  top: 24px;
+  font: 700 20px/25px Inter;
+  color: #ffe29c;
+}
+.cpanel.me .tot {
+  font-size: 22px;
+}
+.cpanel .tot.lose {
+  color: #d2eadf;
+}
+.cpanel .shot {
+  right: auto;
+  left: 105px;
+  top: 28px;
+  height: 18px;
+  line-height: 18px;
+  border-radius: 6px;
+  background: #b73830;
+  font-size: 11px;
+  padding: 0 8px;
+}
+.cpanel .cl {
+  left: 9px;
+}
+.cl span {
+  left: 117px;
+  width: 46px;
+  text-align: center;
+  top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #dcede4;
+}
+.cl b {
+  left: 117px;
+  width: 46px;
+  text-align: center;
+  top: 23px;
+  font: 700 15px/21px Inter;
+}
+.cl b.win {
+  color: #ffe49f;
+}
+.cl b.lose {
+  color: #f1f7f4;
+}
+.tingp {
+  top: 644px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: max-content;
+  height: auto;
+  min-height: 44px;
+  max-width: 370px;
+  box-sizing: border-box;
+  transform: translateY(-100%);
+  border-radius: 15px;
+  background: rgba(7, 47, 40, 0.96);
+  border: 1px solid rgba(156, 212, 174, 0.46);
+  gap: 4px 8px;
+  padding: 6px 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #ecf8ef;
+}
+.tingp .tw {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tingp .tw i {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffe49f;
+}
+.tingp em {
+  color: #c1dfd2;
+} /*design-1214aj*/
+.cmp-s {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 132px;
+  margin: 0;
+  text-align: center;
+  font: 500 14px/20px "Noto Sans SC";
+  color: #ccdece;
+  text-shadow: 0 2px 2px rgba(38, 24, 4, 0.5);
+  white-space: pre;
+}
+.cmp-t.sp2 .cmy {
+  font-size: 27px;
+  margin-left: 33px;
+}
+.cpanel.sp2 {
+  width: 358px;
+  height: 222px;
+  box-sizing: border-box;
+  background: rgba(6, 45, 35, 0.93);
+  border: 1px solid rgba(128, 171, 150, 0.55);
+}
+.cpanel.sp2.me {
+  background: rgba(12, 57, 41, 0.93);
+  border: 1.5px solid rgba(245, 206, 124, 0.9);
+}
+.cpanel.sp2.w {
+  border: 1px solid rgba(204, 174, 96, 0.6);
+}
+.cpanel.sp2 .ava {
+  left: 17px;
+  top: 17px;
+  box-shadow: 0 0 0 1px #fff;
+}
+.cpanel.sp2 h5 {
+  left: 64px;
+  top: 12px;
+  max-width: 190px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #f6fbf6;
+}
+.cpanel.sp2 .tot,
+.cpanel.sp2.me .tot {
+  left: 64px;
+  top: 33px;
+  font:
+    700 16px/23px Inter,
+    "Noto Sans SC";
+  color: #ffe29a;
+}
+.cpanel.sp2 .tot.lose {
+  color: #d2eadf;
+}
+.cpanel.sp2 .sptag {
+  right: 18px;
+  top: 22px;
+  height: 23px;
+  border-radius: 6px;
+  background: #b73830;
+  color: #fff;
+  font: 700 12px/23px "Noto Sans SC";
+  font-style: normal;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.cpanel.sp2 .spn {
+  left: 18px;
+  top: 72px;
+  font: 700 20px/28px "Noto Sans SC";
+  color: #f4ebcf;
+}
+.cpanel.sp2 .spp {
+  right: 19px;
+  top: 77px;
+  font: 500 14px/21px "Noto Sans SC";
+  color: #dfefe4;
+}
+.cpanel.sp2 .cl.sp13 {
+  left: 16px;
+  top: 116px;
+  width: 324px;
+  height: 50px;
+}
+.cpanel.sp2 .spf {
+  left: 18px;
+  right: 19px;
+  top: 184px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font: 500 12px/18px "Noto Sans SC";
+  color: #aed2c0;
+}
+.cpanel.sp2 .spf i {
+  flex: 1;
+  height: 1px;
+  background: rgba(188, 225, 203, 0.22);
+}
+.mybar.sp2 {
+  top: 684px;
+  height: 74px;
+  display: block;
+  background: rgba(8, 44, 35, 0.96);
+  border: 1px solid rgba(129, 167, 137, 0.35);
+  cursor: pointer;
+}
+.mybar.sp2 span {
+  position: absolute;
+  left: 18px;
+  top: 10px;
+  padding: 0;
+  font: 500 15px/22px "Noto Sans SC";
+  color: #fff;
+  max-width: 230px;
+}
+.mybar.sp2 em {
+  position: absolute;
+  left: 18px;
+  top: 38px;
+  font: 500 13px/19px "Noto Sans SC";
+  font-style: normal;
+  color: #c7e2d5;
+  white-space: nowrap;
+}
+.mybar.sp2 b {
+  position: absolute;
+  right: 21px;
+  top: 15px;
+  min-width: 51px;
+  margin: 0;
+  text-align: center;
+  font:
+    700 27px/36px Inter,
+    "Noto Sans SC";
+  color: #ffe49c;
+}
+.mybar.sp2 b.l {
+  color: #9be8c0;
+}
+.mybar.sp2 b.z {
+  color: #ffe49c;
 }
