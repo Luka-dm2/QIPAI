@@ -1,3 +1,43 @@
+/*design-1214ae*/ function __pkc(e, n) {
+  var k = n / 68,
+    q = 0.8,
+    L = (n * 94) / 68,
+    c = e % 9,
+    r = Math.floor(e / 9),
+    f = function (x, y, w, h, X, Y) {
+      return (
+        '<i style="left:' +
+        X * k +
+        "px;top:" +
+        Y * k +
+        "px;width:" +
+        (w * q * k).toFixed(2) +
+        "px;height:" +
+        (h * q * k).toFixed(2) +
+        "px;background-size:" +
+        (9 * n * q).toFixed(2) +
+        "px " +
+        (7 * L * q).toFixed(2) +
+        "px;background-position:" +
+        (-(c * n + x * k) * q).toFixed(2) +
+        "px " +
+        (-(r * L + y * k) * q).toFixed(2) +
+        'px"></i>'
+      );
+    };
+  return (
+    '<u class="pkc" style="width:' +
+    24 * k +
+    "px;height:" +
+    57 * k +
+    "px;border-radius:" +
+    9 * k +
+    'px 0 0 0">' +
+    f(2, 6, 24, 31, 1, 1) +
+    f(3, 37, 19, 19, 2, 26) +
+    "</u>"
+  );
+}
 window.__jEnd = 0;
 window.__jLeft = function () {
   var s = Math.max(
@@ -2538,7 +2578,7 @@ window.__nS = function (t, r) {
       n = !!s.sm,
       a = s.w || (n ? 36 : 68),
       l = Math.round(a * (n ? 50 / 36 : 94 / 68) * 100) / 100;
-    return `<div class="pk ${n ? "pks" : "pkh"} ${s.sel ? "sel" : ""} ${s.cls || ""}" ${s.a ? `data-a="${s.a}" data-c="${t}"` : ""}${s.pc ? ` data-pc="${t}"` : ""} style="${e >= 52 ? `background-image:var(--${n ? "jks" : "jkh"});background-size:${2 * a}px ${l}px;background-position:${-(e - 52) * a}px 0;width:${a}px;height:${l}px` : yt(e, a, l, 9, 7)};border-radius:${Math.round(a * (n ? 5 / 36 : 9 / 68))}px;${s.st || ""}">${s.tag ? `<u class="ptag ${n ? "s" : ""}">${s.tag}</u>` : ""}</div>`;
+    return `<div class="pk ${n ? "pks" : "pkh"} ${s.sel ? "sel" : ""} ${s.cls || ""}" ${s.a ? `data-a="${s.a}" data-c="${t}"` : ""}${s.pc ? ` data-pc="${t}"` : ""} style="${e >= 52 ? `background-image:var(--${n ? "jks" : "jkh"});background-size:${2 * a}px ${l}px;background-position:${-(e - 52) * a}px 0;width:${a}px;height:${l}px` : yt(e, a, l, 9, 7)};border-radius:${Math.round(a * (n ? 5 / 36 : 9 / 68))}px;${s.st || ""}">${s.tag ? `<u class="ptag ${n ? "s" : ""}">${s.tag}</u>` : ""}${s.cn && e < 52 && !n ? __pkc(e, a) : ""}</div>`;
   }
   function xt(t, s = {}) {
     const e = !!s.r,
@@ -3700,6 +3740,7 @@ window.__nS = function (t, r) {
               wt(t, {
                 a: e,
                 sel: i,
+                cn: n < 60,
                 tag: h >= 0 && T(t) === h ? "癞" : "",
                 st: `left:${r}px;top:${n}px;${Mt("deal", "dealIn", 260, 45 * f++)}${a && a.includes(t) ? Mt("lord", "cardDrop", 300, 640) : ""}${i ? Mt("shake", "shake", 240, 0, "linear") : ""}`,
               })
@@ -6425,10 +6466,7 @@ window.__nS = function (t, r) {
       dbl: (t) => k.ddz.dbl(u.room, 0, 1 === +t.v),
       auto: () => {
         const t = u.room;
-        ((t.auto = !t.auto),
-          Rt(t.auto ? "已进入托管，由系统代打" : "已取消托管"),
-          Vt(),
-          t.auto && c(oe, 300));
+        ((t.auto = !t.auto), Vt(), t.auto && c(oe, 300));
       },
       chat: () => Ht("chat", { tab: "t" }),
       ctab: (t) => {
@@ -8790,10 +8828,10 @@ window.__nS = function (t, r) {
               g: "斗地主",
               name: "托管",
               len: 5200,
-              dur: "轻提示 180ms；0.3s 后系统开始代打",
+              dur: "遮罩和「托管中」即时出现；0.3s 后系统开始代打",
               ease: K,
               trig: "点右下角托管；再点一次取消",
-              desc: "点托管后轻提示「已进入托管，由系统代打」，手牌区盖上半透明遮罩和「托管中」，0.3s 后系统替我出牌。再点一次取消，提示「已取消托管」。托管只代打牌，不代点下一局的准备。",
+              desc: "点托管后不弹轻提示：手牌区直接盖上半透明遮罩和「托管中」，操作栏显示「系统正在代你出牌」，0.3s 后系统替我出牌。再点一次取消，遮罩和提示收起，同样不弹轻提示。托管只代打牌，不代点下一局的准备。",
               snd: "按钮轻点声",
               vo: "系统代出的牌照常报牌",
               run() {
