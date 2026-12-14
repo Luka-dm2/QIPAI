@@ -30,7 +30,7 @@ JS = r"""
   // CUT: design status-bar band removed from the top; DH: design height left visible (844-44)
   // FLOOR: gaps are never squeezed below this; TOPMIN: first floating row keeps this much air at the top
   var CUT=44,DH=800,BASE=844,FLOOR=8,TOPMIN=8,MAXE=240,SAT=0,SAB=0;
-  var RC=0,W0=390,H0=800,phone=true,S=1,DY=0,map=null,info={};
+  var RC=0,SK=null,W0=390,H0=800,phone=true,S=1,DY=0,map=null,info={};
   var TR=window.CSS&&CSS.supports&&CSS.supports('translate','0 1px');
   function shift(e,d){setT(e,0,d,1)}
   function setT(e,dx,dy,k){
@@ -96,11 +96,19 @@ JS = r"""
       var a=(TR||e.__h5base===undefined?m0[i][0]:e.__h5base)-CUT,h=m0[i][1],b=a+h;
       if(h<=0||b<=0||a>=DH){shift(e,0);return}
       if(h>=0.55*DH){big.push({e:e,a:a,b:b,cs:cs});return}
-      items.push({e:e,a:Math.max(a,0),b:Math.min(b,DH)});
+      var L=e.offsetLeft;
+      items.push({e:e,a:Math.max(a,0),b:Math.min(b,DH),l:L,r:L+e.offsetWidth,sig:String(e.className).split(' ')[0]+':'+Math.round(a)+':'+h});
     });
-    items.sort(function(x,y){return x.a-y.a});
+    // skeleton: elements that have stayed put since this screen opened. Only they decide the spacing, so cards,
+    // bubbles, tips and buttons coming and going during play never move anything else.
+    var pkey=page?page.className:'',sigs=items.map(function(it){return it.sig});
+    if(!SK||SK.key!==pkey)SK={key:pkey,set:new Set(sigs)};
+    else{var keep=new Set(sigs.filter(function(g){return SK.set.has(g)}));
+      SK=keep.size<0.5*SK.set.size?{key:pkey,set:new Set(sigs)}:{key:pkey,set:keep}}
+    var SKL=items.filter(function(it){return SK.set.has(it.sig)}),TRN=items.filter(function(it){return !SK.set.has(it.sig)});
+    SKL.sort(function(x,y){return x.a-y.a});
     var cl=[];
-    items.forEach(function(it){var c=cl[cl.length-1];if(c&&it.a<c.b-0.5){c.b=Math.max(c.b,it.b);c.items.push(it)}else cl.push({a:it.a,b:it.b,items:[it]})});
+    SKL.forEach(function(it){var c=cl[cl.length-1];if(c&&it.a<c.b-0.5){c.b=Math.max(c.b,it.b);c.items.push(it)}else cl.push({a:it.a,b:it.b,items:[it]})});
     var n=cl.length,w=[0],Wg=0;
     for(k=1;k<n;k++){var x=Math.max(0,cl[k].a-cl[k-1].b-FLOOR);w.push(x);Wg+=x}
     var a0=n?cl[0].a:0,bump=(n&&a0>0.5&&a0<TOPMIN)?TOPMIN-a0:0;
@@ -113,7 +121,19 @@ JS = r"""
     var tot=cap||0,r=tot?D/tot:0,sh=[];
     for(k=0;k<n;k++)sh[k]=(k?sh[k-1]+w[k]*r:bump);
     map={c:cl,sh:sh};
-    cl.forEach(function(c,k){c.items.forEach(function(it){shift(it.e,sh[k])})});
+    cl.forEach(function(c,k){c.items.forEach(function(it){it.d=sh[k];shift(it.e,sh[k])})});
+    // everything else follows the spacing at its centre, then keeps clear of whatever it cleared before
+    TRN.sort(function(x,y){return x.a-y.a});
+    TRN.forEach(function(E){E.d=at((E.a+E.b)/2)});
+    var placed=SKL.slice();
+    TRN.forEach(function(E){
+      placed.forEach(function(P){if(P.r>E.l&&P.l<E.r&&P.b<=E.a){var g=Math.min(E.a-P.b,4);if(E.a+E.d<P.b+P.d+g)E.d=P.b+P.d+g-E.a}});
+      placed.push(E);
+    });
+    for(i=TRN.length-1;i>=0;i--){(function(E){
+      placed.forEach(function(P){if(P!==E&&P.r>E.l&&P.l<E.r&&P.a>=E.b){var g=Math.min(P.a-E.b,4);if(E.b+E.d>P.a+P.d-g)E.d=P.a+P.d-g-E.b}});
+    })(TRN[i])}
+    TRN.forEach(function(E){shift(E.e,E.d)});
     big.forEach(function(o){
       var sa=at(o.a),sb=at(o.b);
       if(/auto|scroll/.test(o.cs.overflowY)){o.e.__h5h=o.e.style.height;o.e.style.height=Math.max(80,o.b-o.a+sb-sa)+'px';shift(o.e,sa)}
@@ -121,7 +141,7 @@ JS = r"""
     });
     overlays(ovl,m0,m1,kids.length);
     misc();
-    info={ms:+(performance.now()-T0).toFixed(2),mode:fb?'fallback':'fill',s:s,dyF:Math.round(dyF),dy:DY,cap:Math.round(cap),D:Math.round(D),bump:bump,bcut:bcut,n:n};
+    info={ms:+(performance.now()-T0).toFixed(2),mode:fb?'fallback':'fill',s:s,dyF:Math.round(dyF),dy:DY,cap:Math.round(cap),D:Math.round(D),bump:bump,bcut:bcut,n:n,skel:SKL.length,trn:TRN.length};
   }
   function overlays(ovl,m0,m1,off){
     var Hc=DH+DY,items=[];
@@ -162,6 +182,7 @@ JS = r"""
   }).observe(APP,{childList:true,subtree:true});
   if(FX)new MutationObserver(misc).observe(FX,{childList:true});
   addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300)});
+  window.__h5r=relayout;
   window.__h5={get rc(){return RC},fit:fit,relayout:relayout,at:at,get map(){return map},get info(){return info},get dy(){return DY},get s(){return S}};
   fit();setTimeout(fit,300);
 })();
@@ -169,6 +190,10 @@ JS = r"""
 
 out = src
 out = re.sub(r'<title>[^<]*</title>', '<title>棋牌好友局 · H5 演示</title>', out, count=1)
+# run the H5 relayout right after each render (before the demo's FLIP measurement), so card slide animations start from the shifted positions
+out, nhook = re.subn(r'(\w\.innerHTML=\(\w+\[\w\.n\]\|\|\w+\.home\)\(\)\+\(\w\?\w+\[\w\.n\]\(\):""\)\+\("function"==typeof \w+\?\w+\(\):""\)),', r'\1,window.__h5r&&window.__h5r(),', out, count=1)
+assert nhook == 1, 'render hook not found'
+
 out = out.replace('user-scalable=no">', 'user-scalable=no,viewport-fit=cover">', 1)
 out = out.replace('<title>', '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="棋牌好友局"><title>', 1)
 i = out.find('</style>')
