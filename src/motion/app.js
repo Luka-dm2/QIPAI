@@ -3748,7 +3748,7 @@ window.__nS = function (t, r) {
           })
           .join(""),
       v = (r ? A(t.slice(0, r), 16, c) : "") + A(t.slice(r), 60, c);
-    return `<div class="hand ${u.room && u.room.auto ? "dimh" : ""}">${v}${n && p ? `<span class="lordtag" style="left:${p[0] + 38}px;top:${p[1] + 4}px;${Mt("deal", "fadeIn", 200, 800)}">地主</span>` : ""}</div>`;
+    return `<div class="hand ${u.room && u.room.auto ? "dimh" : ""}">${/*design-1214ag*/ n && p ? v.slice(0, -6) + `<span class="lordtag" style="left:38px;top:4px;${Mt("deal", "fadeIn", 200, 800)}">地主</span></div>` : v}</div>`;
   }
   const cs = (t, s, e = "") =>
       `<div class="mei" style="top:${s}px">${kt(t.seats[0].ava, 28)}<b>${t.seats[0].name}</b>${e}<span class="sc">${t.seats[0].score > 0 ? "+" : t.seats[0].score < 0 ? "-" : ""}${__sc(t.seats[0].score)}</span></div><button class="pill ${t.auto ? "on" : ""}" data-a="auto" style="left:${t.auto ? 258 : 264}px;top:${s}px">${t.auto ? "托管中" : Pt("auto", 16) + "托管"}</button><button class="pill" data-a="chat" style="left:322px;top:${s}px">${Pt("chat", 16)}聊天</button>${t.auto && t.g && "over" !== t.g.ph && "horse" !== t.g.ph && "show" !== t.g.ph ? `<div class="tipbar autot" style="top:${s - 116}px">系统正在代你出牌</div><button class="tbtn or" data-a="auto" style="left:115px;top:${s - 72}px;width:160px">取消托管</button>` : ""}`,
