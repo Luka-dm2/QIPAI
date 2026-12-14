@@ -7586,4 +7586,16 @@ b.dm {
   font-size: 12px;
   font-weight: 500;
   color: #556b88;
+} /*design-1214ad*/ /*design-1214ae*/
+.pkc {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: linear-gradient(#fefefe, #f7f9fa 44px, #f5f7f9);
+  pointer-events: none;
+}
+.pkc i {
+  position: absolute;
+  background-image: var(--pk);
+  background-repeat: no-repeat;
 }

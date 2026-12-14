@@ -1,3 +1,43 @@
+/*design-1214ae*/ function __pkc(e, n) {
+  var k = n / 68,
+    q = 0.8,
+    L = (n * 94) / 68,
+    c = e % 9,
+    r = Math.floor(e / 9),
+    f = function (x, y, w, h, X, Y) {
+      return (
+        '<i style="left:' +
+        X * k +
+        "px;top:" +
+        Y * k +
+        "px;width:" +
+        (w * q * k).toFixed(2) +
+        "px;height:" +
+        (h * q * k).toFixed(2) +
+        "px;background-size:" +
+        (9 * n * q).toFixed(2) +
+        "px " +
+        (7 * L * q).toFixed(2) +
+        "px;background-position:" +
+        (-(c * n + x * k) * q).toFixed(2) +
+        "px " +
+        (-(r * L + y * k) * q).toFixed(2) +
+        'px"></i>'
+      );
+    };
+  return (
+    '<u class="pkc" style="width:' +
+    24 * k +
+    "px;height:" +
+    57 * k +
+    "px;border-radius:" +
+    9 * k +
+    'px 0 0 0">' +
+    f(2, 6, 24, 31, 1, 1) +
+    f(3, 37, 19, 19, 2, 26) +
+    "</u>"
+  );
+}
 window.__jEnd = 0;
 window.__jLeft = function () {
   var s = Math.max(
@@ -2540,7 +2580,7 @@ window.__nS = function (t, r) {
       a = !!s.sm,
       n = s.w || (a ? 36 : 68),
       l = Math.round(n * (a ? 50 / 36 : 94 / 68) * 100) / 100;
-    return `<div class="pk ${a ? "pks" : "pkh"} ${s.sel ? "sel" : ""} ${s.cls || ""}" ${s.a ? `data-a="${s.a}" data-c="${t}"` : ""}${s.pc ? ` data-pc="${t}"` : ""} style="${e >= 52 ? `background-image:var(--${a ? "jks" : "jkh"});background-size:${2 * n}px ${l}px;background-position:${-(e - 52) * n}px 0;width:${n}px;height:${l}px` : vt(e, n, l, 9, 7)};border-radius:${Math.round(n * (a ? 5 / 36 : 9 / 68))}px;${s.st || ""}">${s.tag ? `<u class="ptag ${a ? "s" : ""}">${s.tag}</u>` : ""}</div>`;
+    return `<div class="pk ${a ? "pks" : "pkh"} ${s.sel ? "sel" : ""} ${s.cls || ""}" ${s.a ? `data-a="${s.a}" data-c="${t}"` : ""}${s.pc ? ` data-pc="${t}"` : ""} style="${e >= 52 ? `background-image:var(--${a ? "jks" : "jkh"});background-size:${2 * n}px ${l}px;background-position:${-(e - 52) * n}px 0;width:${n}px;height:${l}px` : vt(e, n, l, 9, 7)};border-radius:${Math.round(n * (a ? 5 / 36 : 9 / 68))}px;${s.st || ""}">${s.tag ? `<u class="ptag ${a ? "s" : ""}">${s.tag}</u>` : ""}${s.cn && e < 52 && !a ? __pkc(e, n) : ""}</div>`;
   }
   function bt(t, s = {}) {
     const e = !!s.r,
@@ -3702,6 +3742,7 @@ window.__nS = function (t, r) {
               mt(t, {
                 a: e,
                 sel: i,
+                cn: a < 60,
                 tag: h >= 0 && S(t) === h ? "癞" : "",
                 st: `left:${r}px;top:${a}px;${Qt("deal", "dealIn", 260, 45 * u++)}${n && n.includes(t) ? Qt("lord", "cardDrop", 300, 640) : ""}${i ? Qt("shake", "shake", 240, 0, "linear") : ""}`,
               })
@@ -6427,10 +6468,7 @@ window.__nS = function (t, r) {
       dbl: (t) => x.ddz.dbl(f.room, 0, 1 === +t.v),
       auto: () => {
         const t = f.room;
-        ((t.auto = !t.auto),
-          Ut(t.auto ? "已进入托管，由系统代打" : "已取消托管"),
-          Dt(),
-          t.auto && d(ee, 300));
+        ((t.auto = !t.auto), Dt(), t.auto && d(ee, 300));
       },
       chat: () => Tt("chat", { tab: "t" }),
       ctab: (t) => {
