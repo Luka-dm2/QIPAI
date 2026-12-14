@@ -25,6 +25,41 @@
         'px"></i>'
       );
     };
+  if (e >= 52) {
+    q = 0.72;
+    var j = e - 52,
+      X = 5,
+      Y = 1,
+      x = 5,
+      y = 6,
+      w = 12,
+      h = 58;
+    return (
+      '<u class="pkc" style="width:' +
+      17 * k +
+      "px;height:" +
+      64 * k +
+      "px;border-radius:" +
+      9 * k +
+      'px 0 0 0"><i class="jk" style="left:' +
+      X * k +
+      "px;top:" +
+      Y * k +
+      "px;width:" +
+      (w * q * k).toFixed(2) +
+      "px;height:" +
+      (h * q * k).toFixed(2) +
+      "px;background-size:" +
+      (2 * n * q).toFixed(2) +
+      "px " +
+      (L * q).toFixed(2) +
+      "px;background-position:" +
+      (-(j * n + x * k) * q).toFixed(2) +
+      "px " +
+      (-(y * k) * q).toFixed(2) +
+      'px"></i></u>'
+    );
+  }
   return (
     '<u class="pkc" style="width:' +
     24 * k +
@@ -2580,7 +2615,7 @@ window.__nS = function (t, r) {
       a = !!s.sm,
       n = s.w || (a ? 36 : 68),
       l = Math.round(n * (a ? 50 / 36 : 94 / 68) * 100) / 100;
-    return `<div class="pk ${a ? "pks" : "pkh"} ${s.sel ? "sel" : ""} ${s.cls || ""}" ${s.a ? `data-a="${s.a}" data-c="${t}"` : ""}${s.pc ? ` data-pc="${t}"` : ""} style="${e >= 52 ? `background-image:var(--${a ? "jks" : "jkh"});background-size:${2 * n}px ${l}px;background-position:${-(e - 52) * n}px 0;width:${n}px;height:${l}px` : vt(e, n, l, 9, 7)};border-radius:${Math.round(n * (a ? 5 / 36 : 9 / 68))}px;${s.st || ""}">${s.tag ? `<u class="ptag ${a ? "s" : ""}">${s.tag}</u>` : ""}${s.cn && e < 52 && !a ? __pkc(e, n) : ""}</div>`;
+    return `<div class="pk ${a ? "pks" : "pkh"} ${s.sel ? "sel" : ""} ${s.cls || ""}" ${s.a ? `data-a="${s.a}" data-c="${t}"` : ""}${s.pc ? ` data-pc="${t}"` : ""} style="${e >= 52 ? `background-image:var(--${a ? "jks" : "jkh"});background-size:${2 * n}px ${l}px;background-position:${-(e - 52) * n}px 0;width:${n}px;height:${l}px` : vt(e, n, l, 9, 7)};border-radius:${Math.round(n * (a ? 5 / 36 : 9 / 68))}px;${s.st || ""}">${s.tag ? `<u class="ptag ${a ? "s" : ""}">${s.tag}</u>` : ""}${s.cn && !a ? __pkc(e, n) : ""}</div>`;
   }
   function bt(t, s = {}) {
     const e = !!s.r,
