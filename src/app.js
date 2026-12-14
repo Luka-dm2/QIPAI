@@ -636,8 +636,8 @@ window.__nS = function (t, r) {
           return !1;
         ((A = null), (a.plays[s] = "pass"));
       }
-      return (
-        (a.sel = []),
+      return /*design-1214af*/ (
+        0 === s && (a.sel = []),
         (a.hint = 0),
         (a.turn = (s + 1) % n),
         a.turn === a.lastSeat
@@ -1641,8 +1641,8 @@ window.__nS = function (t, r) {
         if (!n.last) return !1;
         n.plays[s] = "pass";
       }
-      return (
-        (n.sel = []),
+      return /*design-1214af*/ (
+        0 === s && (n.sel = []),
         (n.hint = 0),
         (n.turn = (s + 1) % l),
         n.turn === n.lastSeat
@@ -3750,7 +3750,7 @@ window.__nS = function (t, r) {
           })
           .join(""),
       v = (r ? A(t.slice(0, r), 16, c) : "") + A(t.slice(r), 60, c);
-    return `<div class="hand ${f.room && f.room.auto ? "dimh" : ""}">${v}${a && p ? `<span class="lordtag" style="left:${p[0] + 38}px;top:${p[1] + 4}px;${Qt("deal", "fadeIn", 200, 800)}">地主</span>` : ""}</div>`;
+    return `<div class="hand ${f.room && f.room.auto ? "dimh" : ""}">${/*design-1214ag*/ a && p ? v.slice(0, -6) + `<span class="lordtag" style="left:38px;top:4px;${Qt("deal", "fadeIn", 200, 800)}">地主</span></div>` : v}</div>`;
   }
   const os = (t, s, e = "") =>
       `<div class="mei" style="top:${s}px">${gt(t.seats[0].ava, 28)}<b>${t.seats[0].name}</b>${e}<span class="sc">${t.seats[0].score > 0 ? "+" : t.seats[0].score < 0 ? "-" : ""}${__sc(t.seats[0].score)}</span></div><button class="pill ${t.auto ? "on" : ""}" data-a="auto" style="left:${t.auto ? 258 : 264}px;top:${s}px">${t.auto ? "托管中" : wt("auto", 16) + "托管"}</button><button class="pill" data-a="chat" style="left:322px;top:${s}px">${wt("chat", 16)}聊天</button>${t.auto && t.g && "over" !== t.g.ph && "horse" !== t.g.ph && "show" !== t.g.ph ? `<div class="tipbar autot" style="top:${s - 116}px">系统正在代你出牌</div><button class="tbtn or" data-a="auto" style="left:115px;top:${s - 72}px;width:160px">取消托管</button>` : ""}`,
