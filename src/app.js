@@ -1,3 +1,50 @@
+/*design-1215b*/ window.__fdiff = function (P, r, A, Z, K) {
+  try {
+    var a = r[0],
+      b = r[1],
+      ev = function (k) {
+        return "head" === k ? K(A[k]) : Z(A[k]);
+      },
+      va = ev(a),
+      vb = ev(b);
+    if (va[0] !== vb[0]) return "";
+    var t = va[0],
+      n = Math.min(va.length, vb.length),
+      i = 1;
+    for (; i < n && va[i] === vb[i]; i++);
+    if (i >= n) return "";
+    var L =
+      2 === t
+        ? ["", "大对", "小对", "单张"][i]
+        : 1 === t
+          ? 1 === i
+            ? "对子"
+            : "单张"
+          : 3 === t
+            ? 1 === i
+              ? "三条"
+              : "单张"
+            : 6 === t
+              ? 1 === i
+                ? "三张"
+                : "对子"
+              : 7 === t
+                ? 1 === i
+                  ? "四条"
+                  : "单张"
+                : 4 === t || 8 === t
+                  ? "最大一张"
+                  : 1 === i
+                    ? "最大一张"
+                    : "第 " + i + " 张";
+    var R = function (v) {
+      return { 11: "J", 12: "Q", 13: "K", 14: "A" }[v] || String(v);
+    };
+    return P[a] + L + " " + R(va[i]) + " 小于" + P[b] + L + " " + R(vb[i]);
+  } catch (e) {
+    return "";
+  }
+};
 /*design-1214aj*/ window.__sp2 = function (t, s, e, l, Q, I, av, card) {
   try {
     var R = ["3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A", "2"],
@@ -387,6 +434,10 @@ window.__nS = function (t, r) {
       hm_mj: "../assets/images/hm_mj.webp",
       hm_dle: "../assets/images/hm_dle.webp",
       hm_sss: "../assets/images/hm_sss.webp",
+      hb_ddz: "../assets/images/hb_ddz.webp",
+      hb_mj: "../assets/images/hb_mj.webp",
+      hb_dle: "../assets/images/hb_dle.webp",
+      hb_sss: "../assets/images/hb_sss.webp",
     }),
     Object.assign(t, {
       jkh: "../assets/images/jkh.webp",
@@ -3897,7 +3948,7 @@ window.__nS = function (t, r) {
       o = a.xy || es[e];
     return l.vac
       ? `<div class="seat p-${e} vac" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px"><div class="hole">+</div><b>空位</b></div>`
-      : `<div class="seat p-${e} ${a.on ? "on" : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${gt(l.ava, 52)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${a.tag ? `<em class="role ${a.tagc || ""}" style="${Qt("lord", "dropIn", 320, 0, It)}">${a.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "-" : ""}${__sc(l.score)}</span>${void 0 !== a.cnt ? `<i class="cnt ${a.cnt <= 1 ? "c1" : 2 === a.cnt ? "c2" : ""}" style="${Qt("al" + s, "blink", 600, 0, "linear", 3)}">${a.cnt}</i>` : ""}${a.below ? `<div class="wrow">${(a.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (a.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
+      : `<div class="seat p-${e} ${a.on ? "on" : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${gt(l.ava, 52)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${a.tag ? `<em class="role ${a.tagc || ""}" style="${Qt("lord", "dropIn", 320, 0, It)}">${a.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "-" : ""}${__sc(l.score)}</span>${void 0 !== a.cnt ? `<i class="cnt ${a.cnt <= 1 ? "c1" : 2 === a.cnt ? "c2" : ""}" style="${Qt("al" + s, "cntb", 180, 0, "ease-out", 1)}">${a.cnt}</i>` : ""}${a.below ? `<div class="wrow">${(a.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (a.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
   }
   function ns(t, s, e, a, n = 0) {
     if (!t) return "";
@@ -4075,8 +4126,7 @@ window.__nS = function (t, r) {
             ((e, a) => {
               const n = s.hands[e].length,
                 o = [];
-              (r && n <= 2 && n > 0 && o.push([1 === n ? "报单" : "报双"]),
-                s.dbl[e] > 1 && o.push(["加倍", "dk"]));
+              s.dbl[e] > 1 && o.push(["加倍", "dk"]);
               const i =
                   r || null === s.bids[e]
                     ? ""
@@ -4193,7 +4243,7 @@ window.__nS = function (t, r) {
                 xy: n[1],
                 on: s.turn === a && "over" !== s.ph,
                 cnt: l,
-                warns: 1 === l ? [["报单"]] : [],
+                warns: [],
               }) + ns(s.plays[a], n[2], n[3], n[4], a)
             );
           })
@@ -4278,7 +4328,7 @@ window.__nS = function (t, r) {
               )
               .join(
                 "",
-              )}</div>\n    <h2 class="arr-t">摆牌</h2><span class="arr-s">尾道 ≥ 中道 ≥ 头道</span>${d ? "" : Ct("left:330px;top:156px")}\n    ${c("head", "头道", 3, 216)}${c("mid", "中道", 5, 312)}${c("tail", "尾道", 5, 408)}\n    ${d ? "" : `<div class="recs"><span>推荐 头·中·尾</span>${s.recs ? s.recs.map((t, e) => `<button class="${s.recPick === e ? "on" : ""}" data-a="rec" data-i="${e}">${q[K(t.head)[0]]} ${q[Z(t.mid)[0]]} ${q[Z(t.tail)[0]]}</button>`).join("") : "<span>计算中…</span>"}</div>`}\n    ${r ? `<div class="tipbar" style="top:604px;height:38px;line-height:38px;border-radius:19px;font-size:14px;font-weight:500;padding:0 20px;background:rgba(0,0,0,.55)">${p[r[0]]}${f(r[0])}小于${p[r[1]]}${f(r[1])}，请调整</div>` : !d && o.length ? `<p class="pool-t">待摆 ${o.length} 张 · 点选或拖到牌槽</p>` : ""}\n    <div class="pool">${o.map((t, e) => mt(t, { w: 52, a: "pick", sel: s.pick === t, st: `left:${16 + 50 * (e < u ? e : e - u)}px;top:${e < u ? 0 : 44}px;${Qt("deal", "dealIn", 260, 40 * e)}` })).join("")}</div>\n    ${!d && s.sp && s.sp[0] ? `<button class="tbtn gold" data-a="sssSp" style="left:52px;top:704px;width:286px;height:40px;line-height:40px;font-size:15px">按${s.sp[0].name}提交 · 直接得 ${s.sp[0].pts} 分</button>` : ""}${
+              )}</div>\n    <h2 class="arr-t">摆牌</h2><span class="arr-s">尾道 ≥ 中道 ≥ 头道</span>${d ? "" : Ct("left:330px;top:156px")}\n    ${c("head", "头道", 3, 216)}${c("mid", "中道", 5, 312)}${c("tail", "尾道", 5, 408)}\n    ${d ? "" : `<div class="recs"><span>推荐 头·中·尾</span>${s.recs ? s.recs.map((t, e) => `<button class="${s.recPick === e ? "on" : ""}" data-a="rec" data-i="${e}">${q[K(t.head)[0]]} ${q[Z(t.mid)[0]]} ${q[Z(t.tail)[0]]}</button>`).join("") : "<span>计算中…</span>"}</div>`}\n    ${r ? `<div class="tipbar" style="top:604px;height:38px;line-height:38px;border-radius:19px;font-size:14px;font-weight:500;padding:0 20px;background:rgba(0,0,0,.55)">${__fdiff(p, r, s.arr, Z, K) || p[r[0]] + f(r[0]) + "小于" + p[r[1]] + f(r[1])}，请调整</div>` : !d && o.length ? `<p class="pool-t">待摆 ${o.length} 张 · 点选或拖到牌槽</p>` : ""}\n    <div class="pool">${o.map((t, e) => mt(t, { w: 52, a: "pick", sel: s.pick === t, st: `left:${16 + 50 * (e < u ? e : e - u)}px;top:${e < u ? 0 : 44}px;${Qt("deal", "dealIn", 260, 40 * e)}` })).join("")}</div>\n    ${!d && s.sp && s.sp[0] ? `<button class="tbtn gold" data-a="sssSp" style="left:52px;top:704px;width:286px;height:40px;line-height:40px;font-size:15px">按${s.sp[0].name}提交<small class="spn2">基值 ${s.sp[0].pts}，按对手分别结算</small></button>` : ""}${
               d
                 ? `<button class="tbtn wait" style="left:52px;top:752px;width:286px">已提交，等待${
                     t.seats
