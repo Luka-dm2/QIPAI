@@ -3897,7 +3897,7 @@ window.__nS = function (t, r) {
       o = a.xy || es[e];
     return l.vac
       ? `<div class="seat p-${e} vac" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px"><div class="hole">+</div><b>空位</b></div>`
-      : `<div class="seat p-${e} ${a.on ? "on" : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${gt(l.ava, 52)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${a.tag ? `<em class="role ${a.tagc || ""}" style="${Qt("lord", "dropIn", 320, 0, It)}">${a.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "-" : ""}${__sc(l.score)}</span>${void 0 !== a.cnt ? `<i class="cnt ${a.cnt <= 1 ? "c1" : 2 === a.cnt ? "c2" : ""}" style="${Qt("al" + s, "blink", 600, 0, "linear", 3)}">${a.cnt}</i>` : ""}${a.below ? `<div class="wrow">${(a.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (a.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
+      : `<div class="seat p-${e} ${a.on ? "on" : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${gt(l.ava, 52)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${a.tag ? `<em class="role ${a.tagc || ""}" style="${Qt("lord", "dropIn", 320, 0, It)}">${a.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "-" : ""}${__sc(l.score)}</span>${void 0 !== a.cnt ? `<i class="cnt ${a.cnt <= 1 ? "c1" : 2 === a.cnt ? "c2" : ""}" style="${Qt("al" + s, "cntb", 180, 0, "ease-out", 1)}">${a.cnt}</i>` : ""}${a.below ? `<div class="wrow">${(a.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (a.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
   }
   function ns(t, s, e, a, n = 0) {
     if (!t) return "";
@@ -4075,8 +4075,7 @@ window.__nS = function (t, r) {
             ((e, a) => {
               const n = s.hands[e].length,
                 o = [];
-              (r && n <= 2 && n > 0 && o.push([1 === n ? "报单" : "报双"]),
-                s.dbl[e] > 1 && o.push(["加倍", "dk"]));
+              s.dbl[e] > 1 && o.push(["加倍", "dk"]);
               const i =
                   r || null === s.bids[e]
                     ? ""
@@ -4193,7 +4192,7 @@ window.__nS = function (t, r) {
                 xy: n[1],
                 on: s.turn === a && "over" !== s.ph,
                 cnt: l,
-                warns: 1 === l ? [["报单"]] : [],
+                warns: [],
               }) + ns(s.plays[a], n[2], n[3], n[4], a)
             );
           })

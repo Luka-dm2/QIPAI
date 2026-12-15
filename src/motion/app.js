@@ -3895,7 +3895,7 @@ window.__nS = function (t, r) {
       o = n.xy || os[e];
     return l.vac
       ? `<div class="seat p-${e} vac" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px"><div class="hole">+</div><b>空位</b></div>`
-      : `<div class="seat p-${e} ${n.on ? "on" : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${kt(l.ava, 52)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${n.tag ? `<em class="role ${n.tagc || ""}" style="${Mt("lord", "dropIn", 320, 0, St)}">${n.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "-" : ""}${__sc(l.score)}</span>${void 0 !== n.cnt ? `<i class="cnt ${n.cnt <= 1 ? "c1" : 2 === n.cnt ? "c2" : ""}" style="${Mt("al" + s, "blink", 600, 0, "linear", 3)}">${n.cnt}</i>` : ""}${n.below ? `<div class="wrow">${(n.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (n.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
+      : `<div class="seat p-${e} ${n.on ? "on" : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${kt(l.ava, 52)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${n.tag ? `<em class="role ${n.tagc || ""}" style="${Mt("lord", "dropIn", 320, 0, St)}">${n.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "-" : ""}${__sc(l.score)}</span>${void 0 !== n.cnt ? `<i class="cnt ${n.cnt <= 1 ? "c1" : 2 === n.cnt ? "c2" : ""}" style="${Mt("al" + s, "cntb", 180, 0, "ease-out", 1)}">${n.cnt}</i>` : ""}${n.below ? `<div class="wrow">${(n.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (n.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
   }
   function is(t, s, e, n, a = 0) {
     if (!t) return "";
@@ -4073,8 +4073,7 @@ window.__nS = function (t, r) {
             ((e, n) => {
               const a = s.hands[e].length,
                 o = [];
-              (r && a <= 2 && a > 0 && o.push([1 === a ? "报单" : "报双"]),
-                s.dbl[e] > 1 && o.push(["加倍", "dk"]));
+              s.dbl[e] > 1 && o.push(["加倍", "dk"]);
               const i =
                   r || null === s.bids[e]
                     ? ""
@@ -4191,7 +4190,7 @@ window.__nS = function (t, r) {
                 xy: a[1],
                 on: s.turn === n && "over" !== s.ph,
                 cnt: l,
-                warns: 1 === l ? [["报单"]] : [],
+                warns: [],
               }) + is(s.plays[n], a[2], a[3], a[4], n)
             );
           })
@@ -9004,10 +9003,10 @@ ${t("mjMulti", "一炮多响语音", "在麻将牌桌里触发：三家依次报
               g: "斗地主",
               name: "报单报双",
               len: 6600,
-              dur: "张数角标闪 3 次，每次 600ms",
-              ease: "线性",
+              dur: "张数角标回弹一次，180ms",
+              ease: "缓出",
               trig: "某家出完牌后剩 2 张或 1 张",
-              desc: "出牌后 0.2s，那一家的张数角标变红并放大闪烁 3 次。剩 1 张时另一家有三成半概率回一句「有点慌」。",
+              desc: "出牌后 0.2s，那一家的张数角标按 100% → 115% → 100% 回弹一次：剩 2 张金底深字，剩 1 张浅底红字。不显示「报单」「报双」文字标签，也不闪烁。剩 1 张时另一家有三成半概率回一句「有点慌」。",
               snd: "三声短促警报",
               vo: "「我就剩两张牌了」「我就剩一张牌了」，排在报牌型后面说；所有语音都完整播完，可以和下一句重叠",
               run() {
