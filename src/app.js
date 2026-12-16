@@ -1,20 +1,21 @@
-/*design-1216b*/ /*design-1216a*/ window.__hz = function (t, s) {
-  try {
-    var h = s.hit,
-      a = h.hit,
-      m = h.amt,
-      al = "allin" === t.rules.horse,
-      me = 0 === h.w || t.spec;
-    return (
-      (al ? "" : "中 " + a + " 马，") +
-      (me
-        ? "每家 " + m / (1 + a) + " ×（1 + " + a + "）= " + m + " 分"
-        : "你付 " + m + " 分")
-    );
-  } catch (e) {
-    return "";
-  }
-};
+/*ot-1217d*/ /*ot-1217c*/ /*ot-1217b*/ /*ot-1217*/ /*mj-1217d*/ /*mj-1217c*/ /*mj-1217b*/ /*mj-1217*/ /*qv-1216b*/ /*qv-1216*/ /*design-1216b*/ /*design-1216a*/ window.__hz =
+  function (t, s) {
+    try {
+      var h = s.hit,
+        a = h.hit,
+        m = h.amt,
+        al = "allin" === t.rules.horse,
+        me = 0 === h.w || t.spec;
+      return (
+        (al ? "" : "中 " + a + " 马，") +
+        (me
+          ? "每家 " + m / (1 + a) + " ×（1 + " + a + "）= " + m + " 分"
+          : "你付 " + m + " 分")
+      );
+    } catch (e) {
+      return "";
+    }
+  };
 /*design-1215b*/ window.__fdiff = function (P, r, A, Z, K) {
   try {
     var a = r[0],
@@ -851,7 +852,7 @@ window.__nS = function (t, r) {
           ? Ht(20, () => this.autoPlay(t, s.turn))
           : d(
               () => this.autoPlay(t, s.turn),
-              t.seats[s.turn].me ? 700 : 900 + e(500),
+              t.seats[s.turn].me ? 700 : 1200 + e(1000),
             ));
     },
     nextOne(t, s) {
@@ -1793,13 +1794,16 @@ window.__nS = function (t, r) {
         "bid" === s.ph
           ? a
             ? Ht(10, () => Jt.bid({ v: 0 }))
-            : d(() => this.bid(t, s.turn, this.botBid(s, s.turn)), 800)
+            : d(
+                () => this.bid(t, s.turn, this.botBid(s, s.turn)),
+                1100 + e(700),
+              )
           : "play" === s.ph &&
             (a
               ? Ht(20, () => this.autoPlay(t, s.turn))
               : d(
                   () => this.autoPlay(t, s.turn),
-                  t.seats[s.turn].me ? 700 : 900 + e(500),
+                  t.seats[s.turn].me ? 700 : 1200 + e(1000),
                 )));
     },
     botBid(t, s) {
@@ -2378,7 +2382,7 @@ window.__nS = function (t, r) {
                     ? this.kong(t, s, r[0].k, r[0].type)
                     : this.discard(t, s, this.pick(t, s)));
             },
-            0 === s ? 450 : 420 + e(260),
+            0 === s ? 450 : 700 + e(600),
           ))
         : ((o || r.length) && (n.ask = { hu: !!o, self: !0, gang: r }),
           Dt(),
@@ -3034,7 +3038,10 @@ window.__nS = function (t, r) {
     Et();
   }
   function Mt(t, s = {}) {
-    ((u = { n: t, ...s }), (h = null), Dt());
+    (("wait" === t || "table" === t) && __prr(),
+      (u = { n: t, ...s }),
+      (h = null),
+      Dt());
   }
   function Tt(t, s = {}) {
     ((h = { n: t, fresh: !0, ...s }), Dt());
@@ -3066,17 +3073,31 @@ window.__nS = function (t, r) {
   }
   function Et() {
     if (!s) return;
+    __otu();
     const t = document.getElementById("rcd");
     t && f.room && (t.textContent = Rt());
     const e = document.getElementById("cd"),
       a = document.getElementById("cdr"),
       n = e && e.closest(".cdw,.compass");
     if (!A) {
-      e && void 0 === e.dataset.keep && (e.textContent = "");
+      e &&
+        (e.closest(".compass") && null != window.__otL
+          ? (e.textContent = window.__otL)
+          : void 0 === e.dataset.keep && (e.textContent = ""));
       const t = document.querySelector(".cdw");
       return (
         t && (t.style.display = "none"),
-        void (n && n.classList.remove("urg"))
+        void (
+          n &&
+          n.classList.toggle(
+            "urg",
+            !!(
+              n.classList.contains("compass") &&
+              null != window.__otL &&
+              window.__otL <= 5
+            ),
+          )
+        )
       );
     }
     const l = A.end - Date.now(),
@@ -3958,7 +3979,7 @@ window.__nS = function (t, r) {
       o = a.xy || es[e];
     return l.vac
       ? `<div class="seat p-${e} vac" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px"><div class="hole">+</div><b>空位</b></div>`
-      : `<div class="seat p-${e} ${a.on ? "on" : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${gt(l.ava, 52)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${a.tag ? `<em class="role ${a.tagc || ""}" style="${Qt("lord", "dropIn", 320, 0, It)}">${a.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "−" : ""}${__sc(l.score)}</span>${void 0 !== a.cnt ? `<i class="cnt ${a.cnt <= 1 ? "c1" : 2 === a.cnt ? "c2" : ""}" style="${Qt("al" + s, "cntb", 180, 0, "ease-out", 1)}">${a.cnt}</i>` : ""}${a.below ? `<div class="wrow">${(a.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (a.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
+      : `<div class="seat p-${e} ${a.on ? "on" + (__otr(t, s, a) ? " tmr" : "") : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${gt(l.ava, 52)}${__otr(t, s, a)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${a.tag ? `<em class="role ${a.tagc || ""}" style="${Qt("lord", "dropIn", 320, 0, It)}">${a.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "−" : ""}${__sc(l.score)}</span>${void 0 !== a.cnt ? `<i class="cnt ${a.cnt <= 1 ? "c1" : 2 === a.cnt ? "c2" : ""}" style="${Qt("al" + s, "cntb", 180, 0, "ease-out", 1)}">${a.cnt}</i>` : ""}${a.below ? `<div class="wrow">${(a.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (a.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
   }
   function ns(t, s, e, a, n = 0) {
     if (!t) return "";
@@ -4291,7 +4312,7 @@ window.__nS = function (t, r) {
             ];
           return 2 === s.arrs.length && e.sp && e.sp[0] && e.sp[1]
             ? __sp2(t, s, e, l, Qt, It, gt, mt)
-            : `<h1 class="cmp-t">比牌${t.spec ? "" : `<b class="cmy" style="${Qt("show", "bpop", 300, 3e3, It)}">我  ${e.delta[0] ? l(e.delta[0]) : "本局持平"}</b>`}</h1>${s.arrs.map((n, o) => `<div class="cpanel ${e.delta[o] > 0 ? "w" : ""}${0 === o && !t.spec ? " me" : ""}" ${o ? `data-a="pair" data-i="${o}"` : ""} style="left:${a[o][0]}px;top:${a[o][1]}px">${gt((("show" === s.ph ? 0 : t.res && t.res.who) || t.seats)[o].ava, 28)}<h5><s>${(("show" === s.ph ? 0 : t.res && t.res.who) || t.seats)[o].name}</s>${0 !== o || t.spec ? "" : "（我）"}</h5><span class="tot ${e.delta[o] < 0 ? "lose" : ""}" style="${Qt("show", "bpop", 300, 3e3, It)}">${0 === o && !e.delta[o] ? "本局持平" : l(e.delta[o])}</span>${e.shots[o].length ? `<em class="shot" style="${Qt("show", "bpop", 300, 3e3, It)}">打枪 ${e.shots[o].length} 人</em>` : ""}${e.sp && e.sp[o] ? `<div class="spx" style="${Qt("show", "bpop", 320, 300, It)}"><em>特殊牌型</em><b>${e.sp[o].name}</b><span>${e.sp[o].pts} 分 × 底分 ${t.rules.base}</span></div><div class="cl sp13" style="top:176px">${s.hands[o].map((t, s) => mt(t, { sm: 1, st: `left:${9.6 * s}px;${Qt("show", "flipIn", 400, 60 * s)}` })).join("")}</div>` : ["head", "mid", "tail"].map((t, s) => `<div class="cl" style="top:${56 + 66 * s}px">${n[t].map((t, e) => mt(t, { sm: 1, st: `left:${20 * e}px;${Qt("show", "flipIn", 400, 1e3 * s + 40 * e)}` })).join("")}<span style="${Qt("show", "fadeIn", 300, 1e3 * s + 420)}">${q[e.ev[o][s][0]]}</span><b class="${e.lane[o][s] > 0 ? "win" : "lose"}" style="${Qt("show", "fadeIn", 300, 1e3 * s + 420)}">${l(e.lane[o][s])}</b></div>`).join("")}${cs(e.shots.filter((t) => t.includes(o)).length, o)}</div>`).join("")}\n      ${t.spec ? "" : __sbar(t.seats, e, t.rules.base, l, Qt("show", "fadeIn", 300, 3300))}`;
+            : `<h1 class="cmp-t">比牌${t.spec ? "" : `<b class="cmy" style="${Qt("show", "bpop", 300, 3e3, It)}">我  ${e.delta[0] ? l(e.delta[0]) : "本局持平"}</b>`}</h1>${s.arrs.map((n, o) => `<div class="cpanel ${e.delta[o] > 0 ? "w" : ""}${0 === o && !t.spec ? " me" : ""}" ${o ? `data-a="pair" data-i="${o}"` : ""} style="left:${a[o][0]}px;top:${a[o][1]}px">${gt((("show" === s.ph ? 0 : t.res && t.res.who) || t.seats)[o].ava, 28)}<h5><s>${(("show" === s.ph ? 0 : t.res && t.res.who) || t.seats)[o].name}</s>${0 !== o || t.spec ? "" : "（我）"}</h5><span class="tot ${e.delta[o] < 0 ? "lose" : ""}" style="${Qt("show", "bpop", 300, 3e3, It)}">${0 === o && !e.delta[o] ? "本局持平" : l(e.delta[o])}</span>${e.shots[o].length ? `<em class="shot" style="${Qt("show", "bpop", 300, 3e3, It)}">打枪 ×${e.shots[o].length}</em>` : ""}${e.sp && e.sp[o] ? `<div class="spx" style="${Qt("show", "bpop", 320, 300, It)}"><em>特殊牌型</em><b>${e.sp[o].name}</b><span>${e.sp[o].pts} 分 × 底分 ${t.rules.base}</span></div><div class="cl sp13" style="top:176px">${s.hands[o].map((t, s) => mt(t, { sm: 1, st: `left:${9.6 * s}px;${Qt("show", "flipIn", 400, 60 * s)}` })).join("")}</div>` : ["head", "mid", "tail"].map((t, s) => `<div class="cl" style="top:${56 + 66 * s}px">${n[t].map((t, e) => mt(t, { sm: 1, st: `left:${20 * e}px;${Qt("show", "flipIn", 400, 1e3 * s + 40 * e)}` })).join("")}<span style="${Qt("show", "fadeIn", 300, 1e3 * s + 420)}">${q[e.ev[o][s][0]]}</span><b class="${e.lane[o][s] > 0 ? "win" : "lose"}" style="${Qt("show", "fadeIn", 300, 1e3 * s + 420)}">${l(e.lane[o][s])}</b></div>`).join("")}${cs(e.shots.filter((t) => t.includes(o)).length, o)}</div>`).join("")}\n      ${t.spec ? "" : __sbar(t.seats, e, t.rules.base, l, Qt("show", "fadeIn", 300, 3300))}`;
         }
         const a = s.arr,
           n = a.head.concat(a.mid, a.tail),
@@ -4689,24 +4710,48 @@ window.__nS = function (t, r) {
       "送你了",
     ],
     As = [
-      "乌拉",
-      "我要验牌",
-      "这谁顶得住",
-      "小儿科",
-      "杀成这样",
-      "爱拼才会赢",
-      "牌太瘪了",
       "干得漂亮",
-      "哈哈对不住",
+      "等到花都谢了",
+      "这谁顶得住",
       "枪法真好",
-      "等到花谢了",
-      "承让承让",
-      "大哥来了",
       "被老表帅到",
-      "想睡碰到枕头",
+      "爱拼才会赢",
+      "大哥来了",
+      "我要验牌",
+      "牛B有操作",
+      "杀成这样",
       "玩颗辣椒",
+      "给我擦皮鞋",
       "不可能打工",
+      "小儿科",
       "我很大你忍一下",
+      "小瘪三",
+      "让我看看",
+      "得得得得得得",
+      "奥利给",
+      "太难了",
+      "阿西巴",
+      "开炮！",
+      "幺幺零，有人偷鸡",
+      "一刀穷一刀富",
+      "上刺刀准备进攻",
+      "你不要过来呀",
+      "干他一炮",
+      "不演了",
+      "你干嘛哎哟",
+      "赌你枪里没子弹",
+      "还有谁",
+      "老板没虾啊",
+      "害怕了是不是",
+      "谁不接谁是…",
+      "谢谢老板",
+      "送你了兄弟",
+      "牌好腰杆硬",
+      "来了啊兄弟们",
+      "你想偷我的鸡",
+      "投降输一半",
+      "牌没有问题",
+      "Good idea",
     ],
     vs =
       '<svg class="mi" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-3.8v12.6L7 14.5H4z"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2"/></svg>',
@@ -4899,7 +4944,7 @@ window.__nS = function (t, r) {
         const t = "v" === h.tab,
           s = t ? 462 : 416,
           L = t ? As : hs,
-          c = t ? [12, 111, 231, 378] : [12, 143, 261, 378],
+          c = t ? [12, 134, 256, 378] : [12, 143, 261, 378],
           sd = t && h.sending >= 0 ? h.sending : -1,
           R = Math.ceil(L.length / 3);
         let g = "";
@@ -4910,9 +4955,9 @@ window.__nS = function (t, r) {
         }
         const a = L.map(
           (s, a) =>
-            `<button class="phr g ${sd === a ? "sending" : ""}" data-a="${t ? "voice" : "say"}" data-i="${a}" style="left:${c[a % 3]}px;top:${71 + 46 * Math.floor(a / 3)}px;width:${c[(a % 3) + 1] - c[a % 3]}px">${sd === a ? "发送中…" : s}</button>`,
+            `<button class="phr g ${sd === a ? "sending" : ""}" data-a="${t ? "voice" : "say"}" data-i="${a}" style="left:${c[a % 3]}px;top:${71 + 46 * Math.floor(a / 3)}px;width:${c[(a % 3) + 1] - c[a % 3]}px${t && (s.length > 7 || /[a-z]/i.test(s)) ? ";font-size:13px" : ""}">${sd === a ? "发送中…" : s}</button>`,
         ).join("");
-        return `<div class="mask ${h.fresh ? "in" : ""}" data-a="closeO" style="background:rgba(0,0,0,.25)"></div><div class="sheet chatp ${h.fresh ? "in" : ""}" style="height:${s}px"><h3 class="sht">快捷语</h3><button class="shx" data-a="closeO">${wt("close", 24)}</button><hr><div class="plist" style="height:${46 * R + 8}px"></div>${g}${a}<div class="ctabs" style="top:${s - 97}px"><button class="${t ? "" : "on"}" data-a="ctab" data-v="t" style="left:83px">快捷文字</button><button class="vt ${t ? "on" : ""}" data-a="ctab" data-v="v" style="left:195px;width:156px"><svg class="vic" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#FF7A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.6"/><path d="M5.6 8.6h1.7l2.3-1.9v6.6l-2.3-1.9H5.6z" fill="#FF7A1A" stroke="none"/><path d="M11.6 8.2a2.6 2.6 0 0 1 0 3.6M13.2 6.6a4.9 4.9 0 0 1 0 6.8"/></svg>快捷语音<small>10${xt(16)}<em>/次</em></small></button></div><div class="hbar dk" style="top:${s - 13}px"></div></div>`;
+        return `<div class="mask ${h.fresh ? "in" : ""}" data-a="closeO" style="background:rgba(0,0,0,.25)"></div><div class="sheet chatp ${h.fresh ? "in" : ""}" style="height:${s}px"><h3 class="sht">快捷语</h3><button class="shx" data-a="closeO">${wt("close", 24)}</button><hr>${t ? `<div class="qvs scroll"><div class="qvi" style="height:${46 * R + 75}px">` : ""}<div class="plist" style="height:${46 * R + 8}px"></div>${g}${a}${t ? "</div></div>" : ""}<div class="ctabs" style="top:${s - 97}px"><button class="${t ? "" : "on"}" data-a="ctab" data-v="t" style="left:83px">快捷文字</button><button class="vt ${t ? "on" : ""}" data-a="ctab" data-v="v" style="left:195px;width:156px"><svg class="vic" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#FF7A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.6"/><path d="M5.6 8.6h1.7l2.3-1.9v6.6l-2.3-1.9H5.6z" fill="#FF7A1A" stroke="none"/><path d="M11.6 8.2a2.6 2.6 0 0 1 0 3.6M13.2 6.6a4.9 4.9 0 0 1 0 6.8"/></svg>快捷语音<small>10${xt(16)}<em>/次</em></small></button></div><div class="hbar dk" style="top:${s - 13}px"></div></div>`;
       },
       voiceAsk: () =>
         fs(
@@ -5752,14 +5797,131 @@ window.__nS = function (t, r) {
           .catch(() => {});
     __dq.chain = queued ? __dq.chain.then(run) : run();
   }
+  function __qv(i) {
+    return __sx("quick/v2/voice_v" + String(i + 1).padStart(2, "0"));
+  }
+  function __st(s, c, T0, d, off, dur, sync, gn) {
+    const now = c.currentTime,
+      at = T0 + d;
+    if (at >= now) return s.start(at, off);
+    if (!sync) return s.start(now, off);
+    const L = now - at,
+      k = off + (L <= 0.08 ? Math.min(L, 0.04) : L);
+    if (k >= dur - 0.05) return;
+    if (gn) {
+      const g = gn.gain.value;
+      gn.gain.setValueAtTime(0, now);
+      gn.gain.linearRampToValueAtTime(g, now + 0.004);
+    }
+    s.start(now, k);
+  }
+  function __dealsnd(B) {
+    window.__dealT = performance.now();
+    let n = 0;
+    const fb = () =>
+        __mx("tiles_deal") ||
+        [0, 1, 2, 3].forEach((t) => B.tile(0.08 * t + 0.07)),
+      dl = () =>
+        document.getAnimations
+          ? document.getAnimations().filter((a) => "dealIn" === a.animationName)
+          : [],
+      go = () => {
+        const as = dl();
+        if (!as.length) return ++n < 8 ? requestAnimationFrame(go) : fb();
+        as[0].ready.then(
+          () => {
+            const v = dl().filter((a) => null !== a.startTime);
+            if (!v.length) return fb();
+            const t0 = Math.min(
+                ...v.map((a) => a.startTime + a.effect.getTiming().delay),
+              ),
+              d = (t0 - performance.now()) / 1e3;
+            __mx("tiles_deal", d) ||
+              [0, 1, 2, 3].forEach((t) =>
+                B.tile(Math.max(0, 0.08 * t + 0.07 + d)),
+              );
+          },
+          () => (++n < 8 ? requestAnimationFrame(go) : fb()),
+        );
+      };
+    requestAnimationFrame(go);
+  }
+  function __prr() {
+    try {
+      const g = __gm();
+      g && __SF[g] && __pre(g);
+    } catch (e) {}
+  }
+  function __otk(G) {
+    return function (orig, room, ...a) {
+      const r = orig(room, ...a);
+      try {
+        const g = room && room.g;
+        if (g) {
+          g.__tt =
+            "ddz" === G
+              ? "bid" === g.ph
+                ? 10
+                : "play" === g.ph
+                  ? 20
+                  : 0
+              : "dle" === G
+                ? 20
+                : (room.rules && room.rules.secs) || 15;
+          g.__t0 = Date.now();
+          g.__ph = g.ph;
+          g.__seat = g.turn;
+        }
+      } catch (e) {}
+      return r;
+    };
+  }
+  function __otd(orig, room, ...a) {
+    const g = room && room.g,
+      b = g && g.__t0;
+    const r = orig(room, ...a);
+    try {
+      g && g.__t0 === b && (g.__tt = 0);
+    } catch (e) {}
+    return r;
+  }
+  function __otr(t, s, o) {
+    try {
+      const g = t && t.g;
+      if (!o || !o.on || !g || !g.__tt || g.__ph !== g.ph || g.__seat !== s)
+        return "";
+      const T = 1e3 * g.__tt,
+        el = Math.max(0, Date.now() - g.__t0);
+      if (el >= T) return "";
+      return `<svg class="otr${T - el <= 5e3 ? " urg" : ""}" data-end="${g.__t0 + T}" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28.5"/><circle class="fg" cx="30" cy="30" r="28.5" style="animation:otr ${T}ms linear ${-el}ms both"/></svg>`;
+    } catch (e) {
+      return "";
+    }
+  }
+  function __otu() {
+    window.__otL = null;
+    const r = document.querySelectorAll("#stage .otr");
+    for (const e of r) {
+      const L = Math.ceil((+e.dataset.end - Date.now()) / 1e3);
+      e.classList.toggle("urg", L <= 5);
+      L <= 0 && (e.style.display = "none");
+      L > 0 && (window.__otL = L);
+    }
+  }
   function __sx(name, at, gain) {
     if (!ys() || !Ks.ok || !f.sound) return !1;
-    const url = Ks.base + (name.indexOf("/") < 0 ? "sfx/" : "") + name + ".mp3",
+    const url =
+        Ks.base +
+        (name.indexOf("/") < 0 ? "sfx/" : "") +
+        name +
+        ".mp3" +
+        (/tiles_(deal|sort)$/.test(name) ? "?v=1217" : ""),
       d = at || 0;
     let c = null;
     try {
       c = ks();
     } catch (t) {}
+    const T0 = c ? c.currentTime : 0;
     const el = () => {
       try {
         const a = new Audio(url),
@@ -5789,7 +5951,16 @@ window.__nS = function (t, r) {
           s.buffer = b;
           s.connect(gn);
           gn.connect(c.destination);
-          s.start(c.currentTime + d, Math.min(lv[0] / 1e3, b.duration / 2));
+          __st(
+            s,
+            c,
+            T0,
+            d,
+            Math.min(lv[0] / 1e3, b.duration / 2),
+            b.duration,
+            /tiles_deal$/.test(name),
+            gn,
+          );
         }
       })
       .catch(() => {
@@ -5815,7 +5986,12 @@ window.__nS = function (t, r) {
       } catch (t) {}
       c &&
         (__SF[g] || "").split(" ").forEach((n) => {
-          const url = Ks.base + (n.indexOf("/") < 0 ? "sfx/" : "") + n + ".mp3";
+          const url =
+            Ks.base +
+            (n.indexOf("/") < 0 ? "sfx/" : "") +
+            n +
+            ".mp3" +
+            (/tiles_(deal|sort)$/.test(n) ? "?v=1217" : "");
           __sb[url] ||
             ((__sb[url] = fetch(url)
               .then((t) => {
@@ -6203,15 +6379,20 @@ window.__nS = function (t, r) {
             (jt("p" + e), Bs.pass());
       return t(s, e, a);
     }),
+    Fs(x.ddz, "step", __otk("ddz")),
+    Fs(x.dle, "step", __otk("dle")),
+    Fs(x.mj, "draw", __otk("mj")),
+    Fs(x.mj, "afterPong", __otk("mj")),
+    Fs(x.mj, "discard", __otd),
     Fs(x.mj, "start", function (orig, room) {
       if (ys()) {
         Object.keys(Bt).forEach((t) => delete Bt[t]);
-        jt("deal");
         __mjdraw = !1;
         __pre("mj");
-        __mjpre();
-        if (__mx("tiles_deal")) __mx("tiles_sort", 0.85);
-        else for (let t = 0; t < 4; t++) Bs.tile(0.2 * t);
+        setTimeout(__mjpre, 700);
+        jt("deal");
+        queueMicrotask(() => jt("deal"));
+        __dealsnd(Bs);
       }
       return orig(room);
     }),
@@ -6225,7 +6406,9 @@ window.__nS = function (t, r) {
           null !== game.drawn &&
           0 === seat &&
           (jt("draw"),
-          __mx(__rn("tiles_draw", 3)) || Bs.draw(),
+          performance.now() - (window.__dealT || 0) < 800 ||
+            __mx(__rn("tiles_draw", 3)) ||
+            Bs.draw(),
           game.ask &&
             (game.ask.hu || (game.ask.gang && game.ask.gang.length)) &&
             (jt("ask"), __mx("turn_options", 0.18) || Bs.prompt())),
@@ -6784,6 +6967,8 @@ window.__nS = function (t, r) {
       voice: (t) => {
         const o = h;
         if (o && o.sending >= 0) return;
+        if (Date.now() - (window.__qvt || 0) < 3e3)
+          return Ut("发送太快，稍后再试");
         if (f.dia < 10) return Tt("nodia", { voice: !0 });
         o && ((o.sending = +t.i), Dt());
         setTimeout(() => {
@@ -6793,7 +6978,8 @@ window.__nS = function (t, r) {
           (g("快捷语音", `${z(s).replace(" · ", " ")} · 房号 ${s.code}`, -10),
             (h = null),
             se(As[t.i], !0),
-            Ws(0, As[t.i]),
+            (window.__qvt = Date.now()),
+            __qv(+t.i),
             Dt());
         }, 650);
       },

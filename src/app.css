@@ -8158,4 +8158,76 @@ b.dm {
 .hnum {
   font: 900 44px/48px Inter;
   color: #ffda68;
+} /*qv-1216*/
+.chatp .qvs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 67px;
+  height: 292px;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 56, 76, 0.28) transparent;
+}
+.chatp .qvs::-webkit-scrollbar {
+  display: block;
+  width: 3px;
+}
+.chatp .qvs::-webkit-scrollbar-thumb {
+  background: rgba(37, 56, 76, 0.28);
+  border-radius: 2px;
+}
+.chatp .qvi {
+  position: relative;
+  margin-top: -67px;
+}
+.seat .otr {
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 60px;
+  height: 60px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+  overflow: visible;
+}
+.seat .otr circle {
+  fill: none;
+  stroke-width: 3;
+}
+.seat .otr circle:first-child {
+  stroke: rgba(0, 0, 0, 0.42);
+}
+.seat .otr .fg {
+  stroke: #ffd25e;
+  stroke-linecap: round;
+  stroke-dasharray: 179.07;
+  filter: drop-shadow(0 0 3px rgba(255, 210, 94, 0.85));
+}
+.seat .otr.urg .fg {
+  stroke: #ff5a4e;
+  filter: drop-shadow(0 0 4px rgba(255, 90, 78, 0.95));
+}
+.seat .otr.urg {
+  animation: otrp 0.5s ease-in-out infinite;
+}
+.seat.on.tmr .ava {
+  animation: none;
+  box-shadow:
+    0 0 0 2.5px #fff,
+    0 0 14px 2px rgba(255, 210, 94, 0.45);
+}
+@keyframes otr {
+  to {
+    stroke-dashoffset: 179.07;
+  }
+}
+@keyframes otrp {
+  50% {
+    opacity: 0.5;
+  }
 }
