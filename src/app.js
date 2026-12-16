@@ -1,20 +1,21 @@
-/*design-1216b*/ /*design-1216a*/ window.__hz = function (t, s) {
-  try {
-    var h = s.hit,
-      a = h.hit,
-      m = h.amt,
-      al = "allin" === t.rules.horse,
-      me = 0 === h.w || t.spec;
-    return (
-      (al ? "" : "中 " + a + " 马，") +
-      (me
-        ? "每家 " + m / (1 + a) + " ×（1 + " + a + "）= " + m + " 分"
-        : "你付 " + m + " 分")
-    );
-  } catch (e) {
-    return "";
-  }
-};
+/*qv-1216b*/ /*qv-1216*/ /*design-1216b*/ /*design-1216a*/ window.__hz =
+  function (t, s) {
+    try {
+      var h = s.hit,
+        a = h.hit,
+        m = h.amt,
+        al = "allin" === t.rules.horse,
+        me = 0 === h.w || t.spec;
+      return (
+        (al ? "" : "中 " + a + " 马，") +
+        (me
+          ? "每家 " + m / (1 + a) + " ×（1 + " + a + "）= " + m + " 分"
+          : "你付 " + m + " 分")
+      );
+    } catch (e) {
+      return "";
+    }
+  };
 /*design-1215b*/ window.__fdiff = function (P, r, A, Z, K) {
   try {
     var a = r[0],
@@ -4689,24 +4690,48 @@ window.__nS = function (t, r) {
       "送你了",
     ],
     As = [
-      "乌拉",
-      "我要验牌",
-      "这谁顶得住",
-      "小儿科",
-      "杀成这样",
-      "爱拼才会赢",
-      "牌太瘪了",
       "干得漂亮",
-      "哈哈对不住",
+      "等到花都谢了",
+      "这谁顶得住",
       "枪法真好",
-      "等到花谢了",
-      "承让承让",
-      "大哥来了",
       "被老表帅到",
-      "想睡碰到枕头",
+      "爱拼才会赢",
+      "大哥来了",
+      "我要验牌",
+      "牛B有操作",
+      "杀成这样",
       "玩颗辣椒",
+      "给我擦皮鞋",
       "不可能打工",
+      "小儿科",
       "我很大你忍一下",
+      "小瘪三",
+      "让我看看",
+      "得得得得得得",
+      "奥利给",
+      "太难了",
+      "阿西巴",
+      "开炮！",
+      "幺幺零，有人偷鸡",
+      "一刀穷一刀富",
+      "上刺刀准备进攻",
+      "你不要过来呀",
+      "干他一炮",
+      "不演了",
+      "你干嘛哎哟",
+      "赌你枪里没子弹",
+      "还有谁",
+      "老板没虾啊",
+      "害怕了是不是",
+      "谁不接谁是…",
+      "谢谢老板",
+      "送你了兄弟",
+      "牌好腰杆硬",
+      "来了啊兄弟们",
+      "你想偷我的鸡",
+      "投降输一半",
+      "牌没有问题",
+      "Good idea",
     ],
     vs =
       '<svg class="mi" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-3.8v12.6L7 14.5H4z"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2"/></svg>',
@@ -4899,7 +4924,7 @@ window.__nS = function (t, r) {
         const t = "v" === h.tab,
           s = t ? 462 : 416,
           L = t ? As : hs,
-          c = t ? [12, 111, 231, 378] : [12, 143, 261, 378],
+          c = t ? [12, 134, 256, 378] : [12, 143, 261, 378],
           sd = t && h.sending >= 0 ? h.sending : -1,
           R = Math.ceil(L.length / 3);
         let g = "";
@@ -4910,9 +4935,9 @@ window.__nS = function (t, r) {
         }
         const a = L.map(
           (s, a) =>
-            `<button class="phr g ${sd === a ? "sending" : ""}" data-a="${t ? "voice" : "say"}" data-i="${a}" style="left:${c[a % 3]}px;top:${71 + 46 * Math.floor(a / 3)}px;width:${c[(a % 3) + 1] - c[a % 3]}px">${sd === a ? "发送中…" : s}</button>`,
+            `<button class="phr g ${sd === a ? "sending" : ""}" data-a="${t ? "voice" : "say"}" data-i="${a}" style="left:${c[a % 3]}px;top:${71 + 46 * Math.floor(a / 3)}px;width:${c[(a % 3) + 1] - c[a % 3]}px${t && (s.length > 7 || /[a-z]/i.test(s)) ? ";font-size:13px" : ""}">${sd === a ? "发送中…" : s}</button>`,
         ).join("");
-        return `<div class="mask ${h.fresh ? "in" : ""}" data-a="closeO" style="background:rgba(0,0,0,.25)"></div><div class="sheet chatp ${h.fresh ? "in" : ""}" style="height:${s}px"><h3 class="sht">快捷语</h3><button class="shx" data-a="closeO">${wt("close", 24)}</button><hr><div class="plist" style="height:${46 * R + 8}px"></div>${g}${a}<div class="ctabs" style="top:${s - 97}px"><button class="${t ? "" : "on"}" data-a="ctab" data-v="t" style="left:83px">快捷文字</button><button class="vt ${t ? "on" : ""}" data-a="ctab" data-v="v" style="left:195px;width:156px"><svg class="vic" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#FF7A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.6"/><path d="M5.6 8.6h1.7l2.3-1.9v6.6l-2.3-1.9H5.6z" fill="#FF7A1A" stroke="none"/><path d="M11.6 8.2a2.6 2.6 0 0 1 0 3.6M13.2 6.6a4.9 4.9 0 0 1 0 6.8"/></svg>快捷语音<small>10${xt(16)}<em>/次</em></small></button></div><div class="hbar dk" style="top:${s - 13}px"></div></div>`;
+        return `<div class="mask ${h.fresh ? "in" : ""}" data-a="closeO" style="background:rgba(0,0,0,.25)"></div><div class="sheet chatp ${h.fresh ? "in" : ""}" style="height:${s}px"><h3 class="sht">快捷语</h3><button class="shx" data-a="closeO">${wt("close", 24)}</button><hr>${t ? `<div class="qvs scroll"><div class="qvi" style="height:${46 * R + 75}px">` : ""}<div class="plist" style="height:${46 * R + 8}px"></div>${g}${a}${t ? "</div></div>" : ""}<div class="ctabs" style="top:${s - 97}px"><button class="${t ? "" : "on"}" data-a="ctab" data-v="t" style="left:83px">快捷文字</button><button class="vt ${t ? "on" : ""}" data-a="ctab" data-v="v" style="left:195px;width:156px"><svg class="vic" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#FF7A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.6"/><path d="M5.6 8.6h1.7l2.3-1.9v6.6l-2.3-1.9H5.6z" fill="#FF7A1A" stroke="none"/><path d="M11.6 8.2a2.6 2.6 0 0 1 0 3.6M13.2 6.6a4.9 4.9 0 0 1 0 6.8"/></svg>快捷语音<small>10${xt(16)}<em>/次</em></small></button></div><div class="hbar dk" style="top:${s - 13}px"></div></div>`;
       },
       voiceAsk: () =>
         fs(
@@ -5752,9 +5777,26 @@ window.__nS = function (t, r) {
           .catch(() => {});
     __dq.chain = queued ? __dq.chain.then(run) : run();
   }
+  function __qv(i) {
+    const D = [
+        0.78, 3.6, 1.52, 1.85, 4.18, 3.71, 1.49, 1.12, 2.69, 4.41, 1.12, 1.15,
+        5.75, 0.86, 2.04, 0.99, 0.89, 3.24, 1.49, 2.01, 1.75, 1.44, 3.71, 2.04,
+        2.74, 2.09, 1.57, 3.21, 3.42, 3.89, 1.57, 3.6, 0.97, 1.8, 1.07, 1.33,
+        2.9, 2.82, 1.46, 1.41, 0.99, 0.94,
+      ],
+      now = Date.now(),
+      at = Math.max(0, ((window.__qvEnd || 0) - now) / 1e3);
+    window.__qvEnd = now + 1e3 * (at + (D[i] || 2));
+    return __sx("quick/v2/voice_v" + String(i + 1).padStart(2, "0"), at);
+  }
   function __sx(name, at, gain) {
     if (!ys() || !Ks.ok || !f.sound) return !1;
-    const url = Ks.base + (name.indexOf("/") < 0 ? "sfx/" : "") + name + ".mp3",
+    const url =
+        Ks.base +
+        (name.indexOf("/") < 0 ? "sfx/" : "") +
+        name +
+        ".mp3" +
+        (/tiles_(deal|sort)$/.test(name) ? "?v=1216" : ""),
       d = at || 0;
     let c = null;
     try {
@@ -5815,7 +5857,12 @@ window.__nS = function (t, r) {
       } catch (t) {}
       c &&
         (__SF[g] || "").split(" ").forEach((n) => {
-          const url = Ks.base + (n.indexOf("/") < 0 ? "sfx/" : "") + n + ".mp3";
+          const url =
+            Ks.base +
+            (n.indexOf("/") < 0 ? "sfx/" : "") +
+            n +
+            ".mp3" +
+            (/tiles_(deal|sort)$/.test(n) ? "?v=1216" : "");
           __sb[url] ||
             ((__sb[url] = fetch(url)
               .then((t) => {
@@ -6784,6 +6831,8 @@ window.__nS = function (t, r) {
       voice: (t) => {
         const o = h;
         if (o && o.sending >= 0) return;
+        if (Date.now() - (window.__qvt || 0) < 3e3)
+          return Ut("发送太快，稍后再试");
         if (f.dia < 10) return Tt("nodia", { voice: !0 });
         o && ((o.sending = +t.i), Dt());
         setTimeout(() => {
@@ -6793,7 +6842,8 @@ window.__nS = function (t, r) {
           (g("快捷语音", `${z(s).replace(" · ", " ")} · 房号 ${s.code}`, -10),
             (h = null),
             se(As[t.i], !0),
-            Ws(0, As[t.i]),
+            (window.__qvt = Date.now()),
+            __qv(+t.i),
             Dt());
         }, 650);
       },

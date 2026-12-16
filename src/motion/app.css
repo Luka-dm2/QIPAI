@@ -8370,4 +8370,30 @@ b.dm {
 .hnum {
   font: 900 44px/48px Inter;
   color: #ffda68;
+} /*qv-1216*/
+.chatp .qvs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 67px;
+  height: 292px;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 56, 76, 0.28) transparent;
+}
+.chatp .qvs::-webkit-scrollbar {
+  display: block;
+  width: 3px;
+}
+.chatp .qvs::-webkit-scrollbar-thumb {
+  background: rgba(37, 56, 76, 0.28);
+  border-radius: 2px;
+}
+.chatp .qvi {
+  position: relative;
+  margin-top: -67px;
 }
