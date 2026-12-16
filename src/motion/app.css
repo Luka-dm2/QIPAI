@@ -8399,10 +8399,10 @@ b.dm {
 }
 .seat .otr {
   position: absolute;
-  left: 0;
-  top: 6px;
-  width: 64px;
-  height: 64px;
+  left: 2px;
+  top: 8px;
+  width: 60px;
+  height: 60px;
   transform: rotate(-90deg);
   pointer-events: none;
   overflow: visible;
@@ -8417,7 +8417,7 @@ b.dm {
 .seat .otr .fg {
   stroke: #ffd25e;
   stroke-linecap: round;
-  stroke-dasharray: 191.64;
+  stroke-dasharray: 179.07;
   filter: drop-shadow(0 0 3px rgba(255, 210, 94, 0.85));
 }
 .seat .otr.urg .fg {
@@ -8435,7 +8435,7 @@ b.dm {
 }
 @keyframes otr {
   to {
-    stroke-dashoffset: 191.64;
+    stroke-dashoffset: 179.07;
   }
 }
 @keyframes otrp {
