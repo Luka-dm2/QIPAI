@@ -1,4 +1,4 @@
-/*qv-1216b*/ /*qv-1216*/ /*design-1216b*/ /*design-1216a*/ window.__hz =
+/*mj-1217d*/ /*mj-1217c*/ /*mj-1217b*/ /*mj-1217*/ /*qv-1216b*/ /*qv-1216*/ /*design-1216b*/ /*design-1216a*/ window.__hz =
   function (t, s) {
     try {
       var h = s.hit,
@@ -3035,7 +3035,10 @@ window.__nS = function (t, r) {
     Et();
   }
   function Mt(t, s = {}) {
-    ((u = { n: t, ...s }), (h = null), Dt());
+    (("wait" === t || "table" === t) && __prr(),
+      (u = { n: t, ...s }),
+      (h = null),
+      Dt());
   }
   function Tt(t, s = {}) {
     ((h = { n: t, fresh: !0, ...s }), Dt());
@@ -5778,16 +5781,59 @@ window.__nS = function (t, r) {
     __dq.chain = queued ? __dq.chain.then(run) : run();
   }
   function __qv(i) {
-    const D = [
-        0.78, 3.6, 1.52, 1.85, 4.18, 3.71, 1.49, 1.12, 2.69, 4.41, 1.12, 1.15,
-        5.75, 0.86, 2.04, 0.99, 0.89, 3.24, 1.49, 2.01, 1.75, 1.44, 3.71, 2.04,
-        2.74, 2.09, 1.57, 3.21, 3.42, 3.89, 1.57, 3.6, 0.97, 1.8, 1.07, 1.33,
-        2.9, 2.82, 1.46, 1.41, 0.99, 0.94,
-      ],
-      now = Date.now(),
-      at = Math.max(0, ((window.__qvEnd || 0) - now) / 1e3);
-    window.__qvEnd = now + 1e3 * (at + (D[i] || 2));
-    return __sx("quick/v2/voice_v" + String(i + 1).padStart(2, "0"), at);
+    return __sx("quick/v2/voice_v" + String(i + 1).padStart(2, "0"));
+  }
+  function __st(s, c, T0, d, off, dur, sync, gn) {
+    const now = c.currentTime,
+      at = T0 + d;
+    if (at >= now) return s.start(at, off);
+    if (!sync) return s.start(now, off);
+    const L = now - at,
+      k = off + (L <= 0.08 ? Math.min(L, 0.04) : L);
+    if (k >= dur - 0.05) return;
+    if (gn) {
+      const g = gn.gain.value;
+      gn.gain.setValueAtTime(0, now);
+      gn.gain.linearRampToValueAtTime(g, now + 0.004);
+    }
+    s.start(now, k);
+  }
+  function __dealsnd(B) {
+    window.__dealT = performance.now();
+    let n = 0;
+    const fb = () =>
+        __mx("tiles_deal") ||
+        [0, 1, 2, 3].forEach((t) => B.tile(0.08 * t + 0.07)),
+      dl = () =>
+        document.getAnimations
+          ? document.getAnimations().filter((a) => "dealIn" === a.animationName)
+          : [],
+      go = () => {
+        const as = dl();
+        if (!as.length) return ++n < 8 ? requestAnimationFrame(go) : fb();
+        as[0].ready.then(
+          () => {
+            const v = dl().filter((a) => null !== a.startTime);
+            if (!v.length) return fb();
+            const t0 = Math.min(
+                ...v.map((a) => a.startTime + a.effect.getTiming().delay),
+              ),
+              d = (t0 - performance.now()) / 1e3;
+            __mx("tiles_deal", d) ||
+              [0, 1, 2, 3].forEach((t) =>
+                B.tile(Math.max(0, 0.08 * t + 0.07 + d)),
+              );
+          },
+          () => (++n < 8 ? requestAnimationFrame(go) : fb()),
+        );
+      };
+    requestAnimationFrame(go);
+  }
+  function __prr() {
+    try {
+      const g = __gm();
+      g && __SF[g] && __pre(g);
+    } catch (e) {}
   }
   function __sx(name, at, gain) {
     if (!ys() || !Ks.ok || !f.sound) return !1;
@@ -5796,12 +5842,13 @@ window.__nS = function (t, r) {
         (name.indexOf("/") < 0 ? "sfx/" : "") +
         name +
         ".mp3" +
-        (/tiles_(deal|sort)$/.test(name) ? "?v=1216" : ""),
+        (/tiles_(deal|sort)$/.test(name) ? "?v=1217" : ""),
       d = at || 0;
     let c = null;
     try {
       c = ks();
     } catch (t) {}
+    const T0 = c ? c.currentTime : 0;
     const el = () => {
       try {
         const a = new Audio(url),
@@ -5831,7 +5878,16 @@ window.__nS = function (t, r) {
           s.buffer = b;
           s.connect(gn);
           gn.connect(c.destination);
-          s.start(c.currentTime + d, Math.min(lv[0] / 1e3, b.duration / 2));
+          __st(
+            s,
+            c,
+            T0,
+            d,
+            Math.min(lv[0] / 1e3, b.duration / 2),
+            b.duration,
+            /tiles_deal$/.test(name),
+            gn,
+          );
         }
       })
       .catch(() => {
@@ -5862,7 +5918,7 @@ window.__nS = function (t, r) {
             (n.indexOf("/") < 0 ? "sfx/" : "") +
             n +
             ".mp3" +
-            (/tiles_(deal|sort)$/.test(n) ? "?v=1216" : "");
+            (/tiles_(deal|sort)$/.test(n) ? "?v=1217" : "");
           __sb[url] ||
             ((__sb[url] = fetch(url)
               .then((t) => {
@@ -6253,12 +6309,12 @@ window.__nS = function (t, r) {
     Fs(x.mj, "start", function (orig, room) {
       if (ys()) {
         Object.keys(Bt).forEach((t) => delete Bt[t]);
-        jt("deal");
         __mjdraw = !1;
         __pre("mj");
-        __mjpre();
-        if (__mx("tiles_deal")) __mx("tiles_sort", 0.85);
-        else for (let t = 0; t < 4; t++) Bs.tile(0.2 * t);
+        setTimeout(__mjpre, 700);
+        jt("deal");
+        queueMicrotask(() => jt("deal"));
+        __dealsnd(Bs);
       }
       return orig(room);
     }),
@@ -6272,7 +6328,9 @@ window.__nS = function (t, r) {
           null !== game.drawn &&
           0 === seat &&
           (jt("draw"),
-          __mx(__rn("tiles_draw", 3)) || Bs.draw(),
+          performance.now() - (window.__dealT || 0) < 800 ||
+            __mx(__rn("tiles_draw", 3)) ||
+            Bs.draw(),
           game.ask &&
             (game.ask.hu || (game.ask.gang && game.ask.gang.length)) &&
             (jt("ask"), __mx("turn_options", 0.18) || Bs.prompt())),
