@@ -1,3 +1,20 @@
+/*design-1216b*/ /*design-1216a*/ window.__hz = function (t, s) {
+  try {
+    var h = s.hit,
+      a = h.hit,
+      m = h.amt,
+      al = "allin" === t.rules.horse,
+      me = 0 === h.w || t.spec;
+    return (
+      (al ? "" : "中 " + a + " 马，") +
+      (me
+        ? "每家 " + m / (1 + a) + " ×（1 + " + a + "）= " + m + " 分"
+        : "你付 " + m + " 分")
+    );
+  } catch (e) {
+    return "";
+  }
+};
 /*design-1215b*/ window.__fdiff = function (P, r, A, Z, K) {
   try {
     var a = r[0],
@@ -3448,14 +3465,7 @@ window.__nS = function (t, r) {
           ? (t[2].find((s) => s[0] === a[t[0]]) || [0, a[t[0]]])[1]
           : a[t[0]] + t[2].unit,
       l = (
-        e.tabs
-          ? [
-              [
-                "ddz" === t.game ? "叫地主" : "玩法",
-                e.tabs.find((s) => s[0] === t.tpl)[1],
-              ],
-            ]
-          : []
+        e.tabs ? [["玩法", e.tabs.find((s) => s[0] === t.tpl)[1]]] : []
       ).concat(
         e.rows
           .filter(
@@ -3948,7 +3958,7 @@ window.__nS = function (t, r) {
       o = a.xy || es[e];
     return l.vac
       ? `<div class="seat p-${e} vac" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px"><div class="hole">+</div><b>空位</b></div>`
-      : `<div class="seat p-${e} ${a.on ? "on" : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${gt(l.ava, 52)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${a.tag ? `<em class="role ${a.tagc || ""}" style="${Qt("lord", "dropIn", 320, 0, It)}">${a.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "-" : ""}${__sc(l.score)}</span>${void 0 !== a.cnt ? `<i class="cnt ${a.cnt <= 1 ? "c1" : 2 === a.cnt ? "c2" : ""}" style="${Qt("al" + s, "cntb", 180, 0, "ease-out", 1)}">${a.cnt}</i>` : ""}${a.below ? `<div class="wrow">${(a.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (a.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
+      : `<div class="seat p-${e} ${a.on ? "on" : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${gt(l.ava, 52)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${a.tag ? `<em class="role ${a.tagc || ""}" style="${Qt("lord", "dropIn", 320, 0, It)}">${a.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "−" : ""}${__sc(l.score)}</span>${void 0 !== a.cnt ? `<i class="cnt ${a.cnt <= 1 ? "c1" : 2 === a.cnt ? "c2" : ""}" style="${Qt("al" + s, "cntb", 180, 0, "ease-out", 1)}">${a.cnt}</i>` : ""}${a.below ? `<div class="wrow">${(a.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (a.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
   }
   function ns(t, s, e, a, n = 0) {
     if (!t) return "";
@@ -4044,7 +4054,7 @@ window.__nS = function (t, r) {
     return `<div class="hand ${f.room && f.room.auto ? "dimh" : ""}">${/*design-1214ag*/ a && p ? v.slice(0, -6) + `<span class="lordtag" style="left:38px;top:4px;${Qt("deal", "fadeIn", 200, 800)}">地主</span></div>` : v}</div>`;
   }
   const os = (t, s, e = "") =>
-      `<div class="mei" style="top:${s}px">${gt(t.seats[0].ava, 28)}<b>${t.seats[0].name}</b>${e}<span class="sc">${t.seats[0].score > 0 ? "+" : t.seats[0].score < 0 ? "-" : ""}${__sc(t.seats[0].score)}</span></div><button class="pill ${t.auto ? "on" : ""}" data-a="auto" style="left:${t.auto ? 258 : 264}px;top:${s}px">${t.auto ? "托管中" : wt("auto", 16) + "托管"}</button><button class="pill" data-a="chat" style="left:322px;top:${s}px">${wt("chat", 16)}聊天</button>${t.auto && t.g && "over" !== t.g.ph && "horse" !== t.g.ph && "show" !== t.g.ph ? `<div class="tipbar autot" style="top:${s - 116}px">系统正在代你出牌</div><button class="tbtn or" data-a="auto" style="left:115px;top:${s - 72}px;width:160px">取消托管</button>` : ""}`,
+      `<div class="mei" style="top:${s}px">${gt(t.seats[0].ava, 28)}<b>${t.seats[0].name}</b>${e}<span class="sc">${t.seats[0].score > 0 ? "+" : t.seats[0].score < 0 ? "−" : ""}${__sc(t.seats[0].score)}</span></div><button class="pill ${t.auto ? "on" : ""}" data-a="auto" style="left:${t.auto ? 258 : 264}px;top:${s}px">${t.auto ? "托管中" : wt("auto", 16) + "托管"}</button><button class="pill" data-a="chat" style="left:322px;top:${s}px">${wt("chat", 16)}聊天</button>${t.auto && t.g && "over" !== t.g.ph && "horse" !== t.g.ph && "show" !== t.g.ph ? `<div class="tipbar autot" style="top:${s - 116}px">系统正在代你出牌</div><button class="tbtn or" data-a="auto" style="left:115px;top:${s - 72}px;width:160px">取消托管</button>` : ""}`,
     rs = (t, s = 544, e) => {
       e = e || 2 === t.length;
       const a = t.length,
@@ -4249,14 +4259,19 @@ window.__nS = function (t, r) {
           })
           .join(
             "",
-          )}\n    ${ns(s.plays[0], "center", 0, 468)}${s.first && a ? `<div class="tipbar" style="top:662px;left:auto;right:14px;transform:none">首出须包含${J(s.must)}</div>` : n ? `<div class="tipbar red" style="top:497px">${s.last ? "下家报单，须出最大的单张" : "下家报单：出单张须出最大的，也可出对子等组合"}</div>` : a && s.last && 5 === s.sel.length ? __dlx(U(s.sel, t.rules.flush), s.last, H, E) : ""}\n    ${
+          )}\n    ${ns(s.plays[0], "center", 0, 468)}${s.first && a ? `<div class="tipbar fp" style="top:492px">你先出，首手须带${J(s.must)}</div>` : n ? `<div class="tipbar red" style="top:497px">${s.last ? "下家报单，须出最大的单张" : "下家报单：出单张须出最大的，也可出对子等组合"}</div>` : a && s.last && 5 === s.sel.length ? __dlx(U(s.sel, t.rules.flush), s.last, H, E) : ""}\n    ${
           a
             ? Ct("left:59px") +
               rs(
-                [
-                  ["不出", s.last && !l ? "blue" : "gray", "pass"],
-                  ["出牌", "or", "play"],
-                ],
+                s.first
+                  ? [
+                      ["提示", "green", "hint"],
+                      ["出牌", "or", "play"],
+                    ]
+                  : [
+                      ["不出", s.last && !l ? "blue" : "gray", "pass"],
+                      ["出牌", "or", "play"],
+                    ],
                 544,
                 1,
               )
@@ -4475,12 +4490,16 @@ window.__nS = function (t, r) {
             d = a ? 78 * (n - 1) : -70;
           f = `<div class="mask" style="z-index:5;background:rgba(0,0,0,.45)"></div><div class="hfx">自摸</div>${
             a
-              ? `<p class="hsub">翻马 · ${{ dealer: "庄家买马", allin: "一马全中" }[t.rules.horse]} ${a} 马（庄家 ${__n6(t.seats[s.dealer].name)}）</p>${s.horses
+              ? `<p class="hsub">${"allin" === t.rules.horse ? "一马全中 · 翻 " + a + " 张" : "庄家买马 · " + __n6(t.seats[s.dealer].name) + "买 " + a + " 马"}</p>${s.horses
                   .map(
                     (a, n) =>
                       `<div class="hz ${s.hit.marks[n] ? "hit" : "miss"}" style="left:${r + (n % o) * 52}px;top:${343 + 78 * Math.floor(n / o)}px;${Qt("horse", "flipIn", 300, 200 * n)}">${bt(a)}<em>${
                         "allin" === t.rules.horse
-                          ? (a < 27 ? (a % 9) + 1 : 10) + " 马"
+                          ? '<span class="al">' +
+                            it(a) +
+                            " = " +
+                            (a < 27 ? (a % 9) + 1 : 10) +
+                            " 马</span>"
                           : ((a) => {
                               const n =
                                 a < 27
@@ -4497,9 +4516,9 @@ window.__nS = function (t, r) {
                   )
                   .join(
                     "",
-                  )}<p class="hsum" style="top:${439 + 78 * (n - 1)}px;${Qt("horse", "fadeIn", 300, 200 * a + 150)}">中 ${s.hit.hit} 马，每家付 ${s.hit.amt} 分</p>`
+                  )}<p class="hsum" style="top:${434 + 78 * (n - 1)}px;${Qt("horse", "fadeIn", 300, 200 * a + 150)}">${__hz(t, s)}</p>`
               : `<p class="hsub">${__n6(t.seats[s.hit.w].name)} 自摸，每家付 ${s.hit.amt} 分</p>`
-          }<b class="hnum ${i < 0 ? "lose" : ""}" style="top:${468 + d - (a ? 0 : 60)}px;${Qt("horse", "bpop", 320, 200 * a + 300, It)}">${l(i)}</b>`;
+          }<b class="hnum ${i < 0 ? "lose" : ""}" style="top:${468 + d - (a ? 0 : 60)}px;${Qt("horse", "bpop", 320, 200 * a + 300, It)}">${l(i)}</b>${a && i > 0 && s.hit.amt && i % s.hit.amt === 0 ? '<p class="hsum hs2" style="top:' + (526 + d) + "px;" + Qt("horse", "fadeIn", 300, 200 * a + 420) + '">' + i / s.hit.amt + " 家 × " + s.hit.amt + " 分</p>" : ""}`;
         }
         const u = (s.ask && s.ask.gang) || [],
           h =
