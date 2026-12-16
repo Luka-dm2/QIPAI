@@ -8108,4 +8108,54 @@ b.dm {
 }
 .tbtn.or {
   border: 1px solid rgba(255, 226, 162, 0.78);
+} /*design-1216a*/
+.tipbar.fp {
+  height: 36px;
+  line-height: 34px;
+  border-radius: 18px;
+  min-width: 223px;
+  box-sizing: border-box;
+  text-align: center;
+  padding: 0 16px;
+  background: #0d3926;
+  border: 1px solid rgba(239, 169, 69, 0.72);
+  color: #ffe59c;
+  font-size: 14px;
+  font-weight: 500;
+}
+.hsub {
+  top: 300px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.hz em {
+  font-size: 13px;
+  color: #cadbd5;
+}
+.hz.hit em {
+  color: #ffe59c;
+  font-weight: 700;
+}
+.hz em .al {
+  display: block;
+  width: 120px;
+  margin-left: -30px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffe59c;
+}
+.hsum {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+.hsum.hs2 {
+  font-size: 14px;
+  line-height: 18px;
+  color: #cfe6d8;
+}
+.hnum {
+  font: 900 44px/48px Inter;
+  color: #ffda68;
 }
