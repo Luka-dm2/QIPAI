@@ -8185,3 +8185,49 @@ b.dm {
   position: relative;
   margin-top: -67px;
 }
+.seat .otr {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 64px;
+  height: 64px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+  overflow: visible;
+}
+.seat .otr circle {
+  fill: none;
+  stroke-width: 3;
+}
+.seat .otr circle:first-child {
+  stroke: rgba(0, 0, 0, 0.42);
+}
+.seat .otr .fg {
+  stroke: #ffd25e;
+  stroke-linecap: round;
+  stroke-dasharray: 191.64;
+  filter: drop-shadow(0 0 3px rgba(255, 210, 94, 0.85));
+}
+.seat .otr.urg .fg {
+  stroke: #ff5a4e;
+  filter: drop-shadow(0 0 4px rgba(255, 90, 78, 0.95));
+}
+.seat .otr.urg {
+  animation: otrp 0.5s ease-in-out infinite;
+}
+.seat.on.tmr .ava {
+  animation: none;
+  box-shadow:
+    0 0 0 2.5px #fff,
+    0 0 14px 2px rgba(255, 210, 94, 0.45);
+}
+@keyframes otr {
+  to {
+    stroke-dashoffset: 191.64;
+  }
+}
+@keyframes otrp {
+  50% {
+    opacity: 0.5;
+  }
+}

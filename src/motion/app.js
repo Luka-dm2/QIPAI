@@ -1,4 +1,4 @@
-/*mj-1217d*/ /*mj-1217c*/ /*mj-1217b*/ /*mj-1217*/ /*qv-1216b*/ /*qv-1216*/ /*design-1216b*/ /*design-1216a*/ window.__hz =
+/*ot-1217c*/ /*ot-1217b*/ /*ot-1217*/ /*mj-1217d*/ /*mj-1217c*/ /*mj-1217b*/ /*mj-1217*/ /*qv-1216b*/ /*qv-1216*/ /*design-1216b*/ /*design-1216a*/ window.__hz =
   function (t, s) {
     try {
       var h = s.hit,
@@ -858,7 +858,7 @@ window.__nS = function (t, r) {
           ? Jt(20, () => this.autoPlay(t, s.turn))
           : c(
               () => this.autoPlay(t, s.turn),
-              t.seats[s.turn].me ? 700 : 900 + e(500),
+              t.seats[s.turn].me ? 700 : 1200 + e(1000),
             ));
     },
     nextOne(t, s) {
@@ -1799,13 +1799,16 @@ window.__nS = function (t, r) {
         "bid" === s.ph
           ? n
             ? Jt(10, () => qt.bid({ v: 0 }))
-            : c(() => this.bid(t, s.turn, this.botBid(s, s.turn)), 800)
+            : c(
+                () => this.bid(t, s.turn, this.botBid(s, s.turn)),
+                1100 + e(700),
+              )
           : "play" === s.ph &&
             (n
               ? Jt(20, () => this.autoPlay(t, s.turn))
               : c(
                   () => this.autoPlay(t, s.turn),
-                  t.seats[s.turn].me ? 700 : 900 + e(500),
+                  t.seats[s.turn].me ? 700 : 1200 + e(1000),
                 )));
     },
     botBid(t, s) {
@@ -2377,7 +2380,7 @@ window.__nS = function (t, r) {
                     ? this.kong(t, s, r[0].k, r[0].type)
                     : this.discard(t, s, this.pick(t, s)));
             },
-            0 === s ? 450 : 420 + e(260),
+            0 === s ? 450 : 700 + e(600),
           ))
         : ((o || r.length) && (a.ask = { hu: !!o, self: !0, gang: r }),
           Vt(),
@@ -3068,17 +3071,31 @@ window.__nS = function (t, r) {
   }
   function Kt() {
     if (!s) return;
+    __otu();
     const t = document.getElementById("rcd");
     t && u.room && (t.textContent = Ot());
     const e = document.getElementById("cd"),
       n = document.getElementById("cdr"),
       a = e && e.closest(".cdw,.compass");
     if (!v) {
-      e && void 0 === e.dataset.keep && (e.textContent = "");
+      e &&
+        (e.closest(".compass") && null != window.__otL
+          ? (e.textContent = window.__otL)
+          : void 0 === e.dataset.keep && (e.textContent = ""));
       const t = document.querySelector(".cdw");
       return (
         t && (t.style.display = "none"),
-        void (a && a.classList.remove("urg"))
+        void (
+          a &&
+          a.classList.toggle(
+            "urg",
+            !!(
+              a.classList.contains("compass") &&
+              null != window.__otL &&
+              window.__otL <= 5
+            ),
+          )
+        )
       );
     }
     const l = v.end - Date.now(),
@@ -3960,7 +3977,7 @@ window.__nS = function (t, r) {
       o = n.xy || os[e];
     return l.vac
       ? `<div class="seat p-${e} vac" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px"><div class="hole">+</div><b>空位</b></div>`
-      : `<div class="seat p-${e} ${n.on ? "on" : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${kt(l.ava, 52)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${n.tag ? `<em class="role ${n.tagc || ""}" style="${Mt("lord", "dropIn", 320, 0, St)}">${n.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "−" : ""}${__sc(l.score)}</span>${void 0 !== n.cnt ? `<i class="cnt ${n.cnt <= 1 ? "c1" : 2 === n.cnt ? "c2" : ""}" style="${Mt("al" + s, "cntb", 180, 0, "ease-out", 1)}">${n.cnt}</i>` : ""}${n.below ? `<div class="wrow">${(n.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (n.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
+      : `<div class="seat p-${e} ${n.on ? "on" + (__otr(t, s, n) ? " tmr" : "") : ""} ${l.gone ? "gone" : ""}" data-s="${s}" style="left:${o[0]}px;top:${o[1]}px">${kt(l.ava, 52)}${__otr(t, s, n)}${l.gone ? '<em class="gtag">已退出·代打</em>' : ""}${n.tag ? `<em class="role ${n.tagc || ""}" style="${Mt("lord", "dropIn", 320, 0, St)}">${n.tag}</em>` : ""}<b>${l.name}</b><span class="sc">${l.score > 0 ? "+" : l.score < 0 ? "−" : ""}${__sc(l.score)}</span>${void 0 !== n.cnt ? `<i class="cnt ${n.cnt <= 1 ? "c1" : 2 === n.cnt ? "c2" : ""}" style="${Mt("al" + s, "cntb", 180, 0, "ease-out", 1)}">${n.cnt}</i>` : ""}${n.below ? `<div class="wrow">${(n.warns || []).map((t) => `<u class="warn ${t[1] || ""}">${t[0]}</u>`).join("")}</div>` : (n.warns || []).map((t, s) => `<u class="warn ${t[1] || ""}" style="top:${"top" === e ? 20 + 24 * s : 58 + 18 * s}px">${t[0]}</u>`).join("")}</div>`;
   }
   function is(t, s, e, n, a = 0) {
     if (!t) return "";
@@ -5833,6 +5850,62 @@ window.__nS = function (t, r) {
       g && __SF[g] && __pre(g);
     } catch (e) {}
   }
+  function __otk(G) {
+    return function (orig, room, ...a) {
+      const r = orig(room, ...a);
+      try {
+        const g = room && room.g;
+        if (g) {
+          g.__tt =
+            "ddz" === G
+              ? "bid" === g.ph
+                ? 10
+                : "play" === g.ph
+                  ? 20
+                  : 0
+              : "dle" === G
+                ? 20
+                : (room.rules && room.rules.secs) || 15;
+          g.__t0 = Date.now();
+          g.__ph = g.ph;
+          g.__seat = g.turn;
+        }
+      } catch (e) {}
+      return r;
+    };
+  }
+  function __otd(orig, room, ...a) {
+    const g = room && room.g,
+      b = g && g.__t0;
+    const r = orig(room, ...a);
+    try {
+      g && g.__t0 === b && (g.__tt = 0);
+    } catch (e) {}
+    return r;
+  }
+  function __otr(t, s, o) {
+    try {
+      const g = t && t.g;
+      if (!o || !o.on || !g || !g.__tt || g.__ph !== g.ph || g.__seat !== s)
+        return "";
+      const T = 1e3 * g.__tt,
+        el = Math.max(0, Date.now() - g.__t0);
+      if (el >= T) return "";
+      return `<svg class="otr${T - el <= 5e3 ? " urg" : ""}" data-end="${g.__t0 + T}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30.5"/><circle class="fg" cx="32" cy="32" r="30.5" style="animation:otr ${T}ms linear ${-el}ms both"/></svg>`;
+    } catch (e) {
+      return "";
+    }
+  }
+  function __otu() {
+    window.__otL = null;
+    const r = document.querySelectorAll("#stage .otr");
+    for (const e of r) {
+      const L = Math.ceil((+e.dataset.end - Date.now()) / 1e3);
+      e.classList.toggle("urg", L <= 5);
+      L <= 0 && (e.style.display = "none");
+      L > 0 && (window.__otL = L);
+    }
+  }
   function __sx(name, at, gain) {
     if (!zs() || !Ws.ok || !u.sound) return !1;
     const url =
@@ -6304,6 +6377,11 @@ window.__nS = function (t, r) {
             (Dt("p" + e), Xs.pass());
       return t(s, e, n);
     }),
+    te(k.ddz, "step", __otk("ddz")),
+    te(k.dle, "step", __otk("dle")),
+    te(k.mj, "draw", __otk("mj")),
+    te(k.mj, "afterPong", __otk("mj")),
+    te(k.mj, "discard", __otd),
     te(k.mj, "start", function (orig, room) {
       if (zs()) {
         Object.keys(Xt).forEach((t) => delete Xt[t]);
