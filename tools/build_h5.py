@@ -21,6 +21,10 @@ CSS = r"""
 /*h5-adapt*/
 html,body{background:#F7F2EA;overscroll-behavior:none;touch-action:manipulation}
 #stage .sb,#stage .cap,#stage .hbar{display:none!important}
+#h5bg{position:fixed;left:0;top:0;right:0;bottom:0;z-index:0;pointer-events:none;display:none}
+#h5bg:before,#h5bg:after{display:none!important}
+#h5ml,#h5mr{position:fixed;top:0;bottom:0;z-index:95;pointer-events:none;display:none}
+#h5ml{left:0}#h5mr{right:0}
 """
 
 JS = r"""
@@ -30,7 +34,7 @@ JS = r"""
   // CUT: design status-bar band removed from the top; DH: design height left visible (844-44)
   // FLOOR: gaps are never squeezed below this; TOPMIN: first floating row keeps this much air at the top
   var CUT=44,DH=800,BASE=844,FLOOR=8,TOPMIN=8,MAXE=240,SAT=0,SAB=0;
-  var RC=0,SK=null,W0=390,H0=800,phone=true,S=1,DY=0,map=null,info={};
+  var RC=0,SK=null,MEM={},W0=390,H0=800,phone=true,S=1,DY=0,map=null,info={};
   var TR=window.CSS&&CSS.supports&&CSS.supports('translate','0 1px');
   function shift(e,d){setT(e,0,d,1)}
   function setT(e,dx,dy,k){
@@ -56,11 +60,24 @@ JS = r"""
     }
     var gb=DH-c[n-1].b;return gb>0?sh[n-1]+(DY-sh[n-1])*Math.min(1,(y-c[n-1].b)/gb):DY;
   }
-  function paintBg(page){ // margins (if any) take the page colour on phones, the dark backdrop elsewhere
-    var col='#0B0D10';
-    if(phone){var cs=page&&getComputedStyle(page);col=cs&&cs.backgroundColor;
+  var BG=document.createElement('div'),ML=document.createElement('div'),MR=document.createElement('div');
+  BG.id='h5bg';ML.id='h5ml';MR.id='h5mr';document.body.insertBefore(BG,document.body.firstChild);document.body.appendChild(ML);document.body.appendChild(MR);
+  function paintBg(page,mg,dim,stacked){ // side margins (very short screens only) take the page's own background on phones, the dark backdrop elsewhere
+    var col='#0B0D10',img=false;
+    if(page&&page.__h5bg){page.style.background='';page.__h5bg=0}
+    if(phone){var cs=page&&getComputedStyle(page);col=cs&&cs.backgroundColor;img=!!cs&&cs.backgroundImage!=='none';
       if(!col||col==='rgba(0, 0, 0, 0)'||col==='transparent')col=getComputedStyle(APP).backgroundColor}
     if(document.body.style.backgroundColor!==col){document.body.style.backgroundColor=col;document.documentElement.style.backgroundColor=col}
+    if(phone&&mg>0.75&&img){ // a felt table: paint it once across the whole screen instead of a strip with plain margins
+      var cn=String(page.className).replace(/(^|\s)page(?=\s|$)/,' ').trim();
+      if(BG.className!==cn)BG.className=cn;if(BG.style.display!=='block')BG.style.display='block';
+      if(!stacked){page.style.background='none';page.__h5bg=1} // a page lying on another one (the compare view) keeps its own felt: it hides the page under it
+      if(APP.style.background!=='transparent')APP.style.background='transparent';
+    }else{if(BG.style.display!=='none')BG.style.display='none';if(APP.style.background)APP.style.background=''}
+    var on=phone&&mg>0.75&&dim;
+    [ML,MR].forEach(function(m){
+      if(!on){if(m.style.display!=='none')m.style.display='none';return}
+      m.style.width=Math.ceil(mg)+'px';m.style.background=dim;m.style.display='block'});
   }
   var probe=document.createElement('div');
   probe.style.cssText='position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';
@@ -77,12 +94,12 @@ JS = r"""
   function relayout(){
     var T0=performance.now();RC++;
     var page=null,kids=[],ovl=[],i,k;
-    for(i=0;i<APP.children.length;i++){var c=APP.children[i];if(c.classList.contains('page'))page=c;else ovl.push(c)}
+    var np=0;for(i=0;i<APP.children.length;i++){var c=APP.children[i];if(c.classList.contains('page')){page=c;np++}else ovl.push(c)}
     if(page)kids=[].slice.call(page.children);
-    var all=kids.concat(ovl);restoreHeights(all);paintBg(page);
+    var all=kids.concat(ovl);restoreHeights(all);
     if(!phone){ // desktop or landscape: whole 800-tall canvas, centred
       var sd=Math.min(W0/390,H0/DH,1.6);place(sd,0,(W0-390*sd)/2,(H0-DH*sd)/2);
-      map=null;all.forEach(function(e){shift(e,0)});misc();info={mode:'fit',s:sd};return;
+      paintBg(page,0,'');map=null;all.forEach(function(e){shift(e,0)});misc();info={mode:'fit',s:sd};return;
     }
     var s0=W0/390,dyF=(H0-SAT-SAB)/s0-DH,pr=Math.abs(dyF)>=1?Math.round(dyF):100;
     ST.style.height=BASE+'px';
@@ -93,47 +110,110 @@ JS = r"""
     kids.forEach(function(e,i){
       if(m0[i][0]!==m1[i][0]||m0[i][1]!==m1[i][1]){shift(e,0);return}      // already follows the screen height
       var cs=getComputedStyle(e);if(cs.display==='none'||cs.position!=='absolute'){shift(e,0);return}
-      var a=(TR||e.__h5base===undefined?m0[i][0]:e.__h5base)-CUT,h=m0[i][1],b=a+h;
+      var a=(TR||e.__h5base===undefined?m0[i][0]:e.__h5base)-CUT,h=m0[i][1],b,L=e.offsetLeft,Rr=L+e.offsetWidth,ch=e.children,q,c1;
+      if(h<=0&&ch.length&&ch.length<200){ // an empty-sized holder whose parts are placed inside it (a mahjong river): take the box of its parts
+        var t0=1e9,b0=-1e9,l0=1e9,r0=-1e9;
+        for(q=0;q<ch.length;q++){c1=ch[q];if(c1.offsetParent!==e||!c1.offsetHeight)continue;
+          t0=Math.min(t0,c1.offsetTop);b0=Math.max(b0,c1.offsetTop+c1.offsetHeight);l0=Math.min(l0,c1.offsetLeft);r0=Math.max(r0,c1.offsetLeft+c1.offsetWidth)}
+        if(b0>t0){a+=t0;h=b0-t0;Rr=L+r0;L+=l0}
+      }
+      b=a+h;
       if(h<=0||b<=0||a>=DH){shift(e,0);return}
       if(h>=0.55*DH){big.push({e:e,a:a,b:b,cs:cs});return}
-      var L=e.offsetLeft;
-      items.push({e:e,a:Math.max(a,0),b:Math.min(b,DH),l:L,r:L+e.offsetWidth,sig:String(e.className).split(' ')[0]+':'+Math.round(a)+':'+h});
+      var up=0,dn=0;
+      if(m0[i][1]>0&&ch.length&&ch.length<80&&cs.overflowY==='visible'){for(q=0;q<ch.length;q++){c1=ch[q];if(c1.offsetParent!==e)continue;var t1=c1.offsetTop,h1=c1.offsetHeight;if(!h1)continue;
+        if(-t1>up)up=-t1;if(t1+h1-h>dn)dn=t1+h1-h}up=Math.min(up,80);dn=Math.min(dn,80)}
+      items.push({e:e,a:Math.max(a-up,0),b:Math.min(b+dn,DH),l:L,r:Rr,sig:String(e.className).split(' ')[0]});
     });
-    // skeleton: elements that have stayed put since this screen opened. Only they decide the spacing, so cards,
-    // bubbles, tips and buttons coming and going during play never move anything else.
+    // skeleton: the kinds of element this screen has had since it opened. Only they decide the spacing, so cards,
+    // bubbles, tips and buttons coming and going during play do not move anything else.
     var pkey=page?page.className:'',sigs=items.map(function(it){return it.sig});
     if(!SK||SK.key!==pkey)SK={key:pkey,set:new Set(sigs)};
     else{var keep=new Set(sigs.filter(function(g){return SK.set.has(g)}));
       SK=keep.size<0.5*SK.set.size?{key:pkey,set:new Set(sigs)}:{key:pkey,set:keep}}
-    var SKL=items.filter(function(it){return SK.set.has(it.sig)}),TRN=items.filter(function(it){return !SK.set.has(it.sig)});
+    var SKL=items.filter(function(it){return SK.set.has(it.sig)}),T0L=items.filter(function(it){return !SK.set.has(it.sig)});
     SKL.sort(function(x,y){return x.a-y.a});
     var cl=[];
-    SKL.forEach(function(it){var c=cl[cl.length-1];if(c&&it.a<c.b-0.5){c.b=Math.max(c.b,it.b);c.items.push(it)}else cl.push({a:it.a,b:it.b,items:[it]})});
-    var n=cl.length,w=[0],Wg=0;
-    for(k=1;k<n;k++){var x=Math.max(0,cl[k].a-cl[k-1].b-FLOOR);w.push(x);Wg+=x}
+    SKL.forEach(function(it){var c=cl[cl.length-1];if(c&&it.a<c.b-0.5){c.b=Math.max(c.b,it.b);c.items.push(it)}else cl.push({a:it.a,b:it.b,items:[it]});it.c=cl.length-1});
+    // things of one kind on one row (the cards of a play, a row of buttons) move as one piece
+    var TRN=[],rows={};
+    T0L.sort(function(x,y){return x.a-y.a||x.l-y.l});
+    T0L.forEach(function(it){var key=it.sig+':'+Math.round(it.a)+':'+Math.round(it.b),g=rows[key];
+      if(g){g.l=Math.min(g.l,it.l);g.r=Math.max(g.r,it.r);g.els.push(it.e)}else{g=rows[key]={a:it.a,b:it.b,l:it.l,r:it.r,sig:it.sig,els:[it.e]};TRN.push(g)}});
+    // rows that touch in the design (the two rows of a long play, a tag on a card) are one rigid piece
+    var par=TRN.map(function(_,i){return i});
+    function fnd(i){while(par[i]!==i)i=par[i]=par[par[i]];return i}
+    function hit(x,y){return x.a<y.b-0.5&&y.a<x.b-0.5&&x.l<y.r-0.5&&y.l<x.r-0.5}
+    var FXC=/^(hfx|hsub|hz|hsum|hnum|flowb)$/; // the round-end show over the table centre is one piece
+    for(i=0;i<TRN.length;i++)for(k=i+1;k<TRN.length;k++)if(hit(TRN[i],TRN[k])||(FXC.test(TRN[i].sig)&&FXC.test(TRN[k].sig)))par[fnd(k)]=fnd(i);
+    var BLm={},BL=[];
+    TRN.forEach(function(g,i){var rt=fnd(i),B=BLm[rt];
+      if(B){B.a=Math.min(B.a,g.a);B.b=Math.max(B.b,g.b);B.l=Math.min(B.l,g.l);B.r=Math.max(B.r,g.r);B.parts.push(g);B.els=B.els.concat(g.els)}
+      else{B=BLm[rt]={a:g.a,b:g.b,l:g.l,r:g.r,parts:[g],els:g.els.slice()};BL.push(B)}});
+    // a piece that sits on something of the skeleton (a bubble on a seat) moves with it
+    BL.forEach(function(B){var best=0;B.parts.forEach(function(g){SKL.forEach(function(P){if(hit(g,P)){var o=Math.min(g.b,P.b)-Math.max(g.a,P.a);if(o>best){best=o;B.pin=P.c}}})})});
+    BL.sort(function(x,y){return x.a-y.a});
+    var FREE=BL.filter(function(B){return B.pin===undefined}),PIN=BL.filter(function(B){return B.pin!==undefined});
+    PIN.forEach(function(B){B.c=B.pin});
+    var n=cl.length,w,Wg,wb,cap,D,s,dy,ox,oy,fb,sh,placed;
     var a0=n?cl[0].a:0,bump=(n&&a0>0.5&&a0<TOPMIN)?TOPMIN-a0:0;
     var b0=n?DH-cl[n-1].b:DH,bcut=(n&&b0<60)?Math.max(0,Math.min(22,b0-12)):0; // no home-indicator band in a browser
-    var wb=Math.max(0,b0-bcut-FLOOR),cap=Wg+wb;
-    var D=Math.min(dyF,MAXE)-bump+bcut,s=s0,dy=Math.min(dyF,MAXE),ox=0,oy=0,fb=false;
-    if(D<-cap){fb=true;D=-cap;dy=D+bump-bcut;s=(H0-SAT-SAB)/(DH+dy);ox=(W0-390*s)/2}
-    else if(dyF>MAXE){oy=(H0-SAT-SAB-(DH+MAXE)*s)/2}
+    // R[k]: room gap k keeps for the come-and-go things inside it (k=n is the gap under the last block). A gap that once
+    // needed the room keeps it for as long as this screen is open, so the layout does not breathe as they come and go.
+    var mem=MEM[pkey]||(MEM[pkey]={}),gk=[],R=[],lim=[];
+    for(k=1;k<n;k++){gk[k]=Math.round(cl[k-1].b)+'_'+Math.round(cl[k].a);lim[k]=Math.max(0,cl[k].a-cl[k-1].b-FLOOR)}
+    gk[n]='B'+(n?Math.round(cl[n-1].b):0);lim[n]=Math.max(0,b0-bcut-FLOOR);
+    for(k=1;k<n;k++)if(cl[k].items.some(function(it){return it.sig==='hand'||it.sig==='mjhand'}))lim[k]=0; // picked cards rise into the gap above a hand
+    for(k=1;k<=n;k++)R[k]=Math.min(lim[k],mem[gk[k]]||0);
+    function aboveY(y){var i=-1;for(var q=0;q<n;q++)if(cl[q].b<=y+0.5)i=q;return i}
+    function belowY(y){for(var q=0;q<n;q++)if(cl[q].a>=y-0.5)return q;return n}
+    function pp(X){return X.parts||[X]}
+    var GT=8; // air kept between two pieces that sat one above the other in the design
+    for(var pass=0;pass<8;pass++){
+      w=[0];Wg=0;
+      for(k=1;k<n;k++){var x=Math.max(0,lim[k]-R[k]);w.push(x);Wg+=x}
+      wb=Math.max(0,lim[n]-R[n]);cap=Wg+wb;
+      D=Math.min(dyF,MAXE)-bump+bcut;s=s0;dy=Math.min(dyF,MAXE);ox=0;oy=0;fb=false;
+      if(D<-cap){fb=true;D=-cap;dy=D+bump-bcut;s=(H0-SAT-SAB)/(DH+dy);ox=(W0-390*s)/2}
+      else if(dyF>MAXE){oy=(H0-SAT-SAB-(DH+MAXE)*s)/2}
+      DY=Math.round(dy);
+      var tot=cap||0,r=tot?D/tot:0;sh=[];
+      for(k=0;k<n;k++)sh[k]=(k?sh[k-1]+w[k]*r:bump);
+      map={c:cl,sh:sh};
+      cl.forEach(function(c,k){c.items.forEach(function(it){it.d=sh[k]})});
+      // everything else follows the spacing at its centre, then stays below whatever was above it in the design and above
+      // whatever was below it (side by side or not: parts such as a seat's card count stick out of their box)
+      PIN.forEach(function(B){B.d=sh[B.pin]});
+      FREE.forEach(function(E){E.d=at((E.a+E.b)/2)});
+      placed=SKL.concat(PIN);
+      FREE.forEach(function(E){
+        placed.forEach(function(P){var m=-1e9;pp(E).forEach(function(ge){pp(P).forEach(function(gp){if(gp.b<=ge.a)m=Math.max(m,gp.b+Math.min(ge.a-gp.b,GT)-ge.a)})});
+          if(m>-1e8&&E.d<P.d+m)E.d=P.d+m});
+        placed.push(E);
+      });
+      for(i=FREE.length-1;i>=0;i--){(function(E){
+        placed.forEach(function(P){if(P===E)return;var M=1e9;pp(E).forEach(function(ge){pp(P).forEach(function(gp){if(gp.a>=ge.b)M=Math.min(M,gp.a-Math.min(gp.a-ge.b,GT)-ge.b)})});
+          if(M<1e8&&E.d>P.d+M)E.d=P.d+M});
+      })(FREE[i])}
+      // still squeezed into something above? then the gap they share is too small: give it the missing room and lay out again
+      var add={},any=false;
+      BL.forEach(function(E){placed.forEach(function(P){
+        if(P===E)return;
+        pp(E).forEach(function(ge){pp(P).forEach(function(gp){
+          var hi,lo,H,Lo;if(gp.b<=ge.a){hi=gp;lo=ge;H=P;Lo=E}else if(gp.a>=ge.b){hi=ge;lo=gp;H=E;Lo=P}else return;
+          var v=hi.b+H.d+Math.min(lo.a-hi.b,GT)-(lo.a+Lo.d);
+          if(v>0.5){var i0=Math.max(1,(H.c!==undefined?H.c:aboveY(hi.a))+1),j0=Lo.c!==undefined?Lo.c:belowY(lo.b);for(var q=i0;q<=j0;q++)add[q]=Math.max(add[q]||0,v+1)}
+        })});
+      })});
+      for(var q in add){var nr=Math.min(lim[q],R[q]+add[q]);if(nr>R[q]+0.01){R[q]=nr;any=true}}
+      if(!any)break;
+    }
+    for(k=1;k<=n;k++)if(R[k]>0)mem[gk[k]]=R[k];
     place(s,dy,ox,oy+SAT);
-    var tot=cap||0,r=tot?D/tot:0,sh=[];
-    for(k=0;k<n;k++)sh[k]=(k?sh[k-1]+w[k]*r:bump);
-    map={c:cl,sh:sh};
-    cl.forEach(function(c,k){c.items.forEach(function(it){it.d=sh[k];shift(it.e,sh[k])})});
-    // everything else follows the spacing at its centre, then keeps clear of whatever it cleared before
-    TRN.sort(function(x,y){return x.a-y.a});
-    TRN.forEach(function(E){E.d=at((E.a+E.b)/2)});
-    var placed=SKL.slice();
-    TRN.forEach(function(E){
-      placed.forEach(function(P){if(P.r>E.l&&P.l<E.r&&P.b<=E.a){var g=Math.min(E.a-P.b,4);if(E.a+E.d<P.b+P.d+g)E.d=P.b+P.d+g-E.a}});
-      placed.push(E);
-    });
-    for(i=TRN.length-1;i>=0;i--){(function(E){
-      placed.forEach(function(P){if(P!==E&&P.r>E.l&&P.l<E.r&&P.a>=E.b){var g=Math.min(P.a-E.b,4);if(E.b+E.d>P.a+P.d-g)E.d=P.a+P.d-g-E.b}});
-    })(TRN[i])}
-    TRN.forEach(function(E){shift(E.e,E.d)});
+    var dimc='';ovl.forEach(function(e){if(!dimc&&e.classList.contains('mask')){var c0=getComputedStyle(e);if(c0.display!=='none')dimc=c0.backgroundColor}});
+    paintBg(page,fb?ox:0,dimc,np>1);
+    SKL.forEach(function(it){shift(it.e,it.d)});
+    BL.forEach(function(E){E.els.forEach(function(e){shift(e,E.d)})});
     big.forEach(function(o){
       var sa=at(o.a),sb=at(o.b);
       if(/auto|scroll/.test(o.cs.overflowY)){o.e.__h5h=o.e.style.height;o.e.style.height=Math.max(80,o.b-o.a+sb-sa)+'px';shift(o.e,sa)}
@@ -141,13 +221,21 @@ JS = r"""
     });
     overlays(ovl,m0,m1,kids.length);
     misc();
-    info={ms:+(performance.now()-T0).toFixed(2),mode:fb?'fallback':'fill',s:s,dyF:Math.round(dyF),dy:DY,cap:Math.round(cap),D:Math.round(D),bump:bump,bcut:bcut,n:n,skel:SKL.length,trn:TRN.length};
+    info={ms:+(performance.now()-T0).toFixed(2),mode:fb?'fallback':'fill',s:s,dyF:Math.round(dyF),dy:DY,cap:Math.round(cap),D:Math.round(D),bump:bump,bcut:bcut,n:n,skel:SKL.length,trn:BL.length,pin:PIN.length,res:R.filter(function(x){return x>0}).map(Math.round)};
   }
   function overlays(ovl,m0,m1,off){
     var Hc=DH+DY,items=[];
     ovl.forEach(function(e,i){
       var j=off+i;
-      if(m0[j][0]!==m1[j][0]||m0[j][1]!==m1[j][1]){setT(e,0,0,1);return}   // follows the screen height
+      if(m0[j][0]!==m1[j][0]||m0[j][1]!==m1[j][1]){   // follows the screen height
+        var hh=m0[j][1],room=Hc-8,kk=1,dyb=0,dxb=0;
+        if(hh>room+0.5&&m1[j][1]===hh&&getComputedStyle(e).position==='absolute'){
+          var scr=null;for(var c2=0;c2<e.children.length;c2++){if(/auto|scroll/.test(getComputedStyle(e.children[c2]).overflowY)){scr=e.children[c2];break}}
+          if(scr&&e.style.height){e.__h5h=e.style.height;e.style.height=Math.round(room)+'px'}
+          else if(TR){kk=room/hh;var cs2=getComputedStyle(e),o2=(cs2.transformOrigin||'0 0').split(' '),ox2=parseFloat(o2[0])||0,oy2=parseFloat(o2[1])||0;
+            dxb=(e.offsetWidth/2-ox2)*(1-kk);dyb=(hh-oy2)*(1-kk)}
+        }
+        setT(e,dxb,dyb,kk);return}
       var cs=getComputedStyle(e);if(cs.position!=='absolute'||cs.display==='none'||m0[j][1]<=0){setT(e,0,0,1);return}
       var a=m0[j][0]-CUT;items.push({e:e,a:a,b:a+m0[j][1],l:e.offsetLeft,cs:cs});
     });

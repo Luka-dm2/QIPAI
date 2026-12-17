@@ -9965,18 +9965,6 @@ body {
 .pop button {
   color: #6b6155;
 }
-.pop .m2 {
-  display: flex;
-  flex-direction: column;
-  line-height: 18px;
-}
-.pop .m2 small {
-  margin-top: 2px;
-  font-size: 12px;
-  line-height: 14px;
-  font-weight: 400;
-  color: #6b6155;
-}
 .ctabs button {
   font-weight: 500;
   color: #8a8073;
@@ -9987,30 +9975,6 @@ body {
 }
 .chatp .phr.g:before {
   border-radius: 12px;
-}
-.qvs .phr.g:before {
-  background: #fff4e2;
-  box-shadow: inset 0 0 0 1px #f1d6a9;
-}
-.qvs .phr.g.sending:before {
-  background: #fff2e7;
-  box-shadow: none;
-}
-.bubble .bcost {
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  margin: -9px 0 0 6px;
-  height: 18px;
-  padding: 0 7px;
-  border-radius: 9px;
-  background: rgba(0, 0, 0, 0.5);
-  color: #ffd25e;
-  font:
-    700 12px/18px "Noto Sans SC",
-    sans-serif;
-  font-style: normal;
-  white-space: nowrap;
 }
 .bbar .btn {
   height: 50px;
@@ -10498,16 +10462,201 @@ body {
   color: #ffe5a7;
 }
 .mjhand .mj.tg::before {
-  content: "";
+  content: "听";
   position: absolute;
-  left: 21px;
-  top: -8px;
-  width: 23px;
-  height: 19px;
-  background: url("data:image/svg+xml,%3Csvg width='23' height='19' viewBox='0 0 23 19' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg filter='url(%23f)'%3E%3Crect x='2' y='1' width='19' height='15' rx='6' fill='url(%23a)'/%3E%3Crect x='2.25' y='1.25' width='18.5' height='14.5' rx='5.75' stroke='%237A4A00' stroke-opacity='0.35' stroke-width='0.5'/%3E%3Cpath d='M11.66 7.16H16.03V8.35H11.66V7.16ZM13.78 8.06H15.02V13.36H13.78V8.06ZM14.81 4.05L15.78 5.02C15.38 5.18 14.94 5.32667 14.46 5.46C13.9867 5.59333 13.5033 5.71333 13.01 5.82C12.5167 5.92 12.0333 6.00667 11.56 6.08C11.54 5.94 11.49 5.77333 11.41 5.58C11.33 5.38667 11.2567 5.22333 11.19 5.09C11.6233 5.01 12.0633 4.91667 12.51 4.81C12.9567 4.69667 13.3767 4.57667 13.77 4.45C14.17 4.32333 14.5167 4.19 14.81 4.05ZM11.19 5.09H12.44V7.83C12.44 8.24333 12.4233 8.69667 12.39 9.19C12.3567 9.68333 12.29 10.1867 12.19 10.7C12.0967 11.2067 11.9633 11.6967 11.79 12.17C11.6167 12.6433 11.3833 13.07 11.09 13.45C11.0167 13.3767 10.9167 13.2867 10.79 13.18C10.6633 13.0733 10.5333 12.97 10.4 12.87C10.2667 12.7767 10.1533 12.71 10.06 12.67C10.32 12.3233 10.5233 11.9467 10.67 11.54C10.8233 11.1333 10.9367 10.7133 11.01 10.28C11.0833 9.84667 11.13 9.42 11.15 9C11.1767 8.58 11.19 8.18667 11.19 7.82V5.09ZM7.68 4.87H10.3V10.88H7.68V9.71H9.12V6.03H7.68V4.87ZM7.15 4.87H8.3V11.68H7.15V4.87Z' fill='%237A4A00'/%3E%3C/g%3E%3Cdefs%3E%3Cfilter id='f' x='0' y='0' width='23' height='19' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeFlood flood-opacity='0' result='B'/%3E%3CfeColorMatrix in='SourceAlpha' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0' result='h'/%3E%3CfeOffset dy='1'/%3E%3CfeGaussianBlur stdDeviation='1'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0'/%3E%3CfeBlend mode='normal' in2='B' result='e'/%3E%3CfeBlend mode='normal' in='SourceGraphic' in2='e' result='shape'/%3E%3C/filter%3E%3ClinearGradient id='a' x1='11.5' y1='1' x2='11.5' y2='16' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23FFE080'/%3E%3Cstop offset='1' stop-color='%23FFB833'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E")
-    0 0/100% 100% no-repeat;
+  right: 0;
+  top: -11px;
+  min-width: 25px;
+  height: 15px;
+  box-sizing: border-box;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: linear-gradient(#ffe080, #ffb833);
+  box-shadow:
+    0 0 0 0.5px rgba(122, 74, 0, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+  color: #7a4a00;
+  font:
+    700 10px/15px "Noto Sans SC",
+    sans-serif;
+  text-align: center;
+  white-space: nowrap;
   z-index: 3;
   pointer-events: none;
+}
+.mjhand .mj.tg1::before {
+  content: "听1";
+}
+.mjhand .mj.tg2::before {
+  content: "听2";
+}
+.mjhand .mj.tg3::before {
+  content: "听3";
+}
+.mjhand .mj.tg4::before {
+  content: "听4";
+}
+.mjhand .mj.tg5::before {
+  content: "听5";
+}
+.mjhand .mj.tg6::before {
+  content: "听6";
+}
+.mjhand .mj.tg7::before {
+  content: "听7";
+}
+.mjhand .mj.tg8::before {
+  content: "听8";
+}
+.mjhand .mj.tg9::before {
+  content: "听9";
+}
+.mjhand .mj.tg10::before {
+  content: "听10";
+}
+.mjhand .mj.tg11::before {
+  content: "听11";
+}
+.mjhand .mj.tg12::before {
+  content: "听12";
+}
+.mjhand .mj.tg13::before {
+  content: "听13";
+}
+.mjhand .mj.sel {
+  outline: 2px solid #ffc53d;
+  outline-offset: -1px;
+  border-radius: 6px;
+  z-index: 4;
+}
+.tingp.tb2 {
+  top: 648px;
+  width: 322px;
+  min-height: 52px;
+  border-radius: 16px;
+  padding: 6px 12px;
+  gap: 12px;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+}
+.tingp .tt {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+}
+.tingp .tt b {
+  font:
+    500 13px/19px "Noto Sans SC",
+    sans-serif;
+  color: #ecf8ef;
+}
+.tingp .tt i {
+  font:
+    500 11px/16px "Noto Sans SC",
+    sans-serif;
+  font-style: normal;
+  color: #c1dfd2;
+}
+.tingp .twg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  max-width: 208px;
+}
+.tingp .tw2 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 73px;
+}
+.tingp .tw2 > span {
+  display: flex;
+  flex-direction: column;
+}
+.tingp .tw2 b {
+  font:
+    500 13px/18px "Noto Sans SC",
+    sans-serif;
+  color: #ffe49f;
+}
+.tingp .tw2 i {
+  font:
+    500 11px/16px "Noto Sans SC",
+    sans-serif;
+  font-style: normal;
+  color: #c1dfd2;
+}
+.tingp .tw2.z {
+  opacity: 0.4;
+}
+.mj.lastd {
+  outline: 2px solid transparent;
+}
+@keyframes lastGlow {
+  0%,
+  70% {
+    outline-color: #ffd25e;
+  }
+  100% {
+    outline-color: transparent;
+  }
+}
+.river .mj.lastd::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 8px;
+  height: 8px;
+  background: #ffc53d;
+  clip-path: path("M0 0H6A2 2 0 0 1 8 2V8Z");
+  pointer-events: none;
+}
+.tipbar.hub {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 42px;
+  padding: 0 26px 0 6px;
+  border-radius: 21px;
+  background: #082c20;
+  box-shadow: inset 0 0 0 1px rgba(186, 213, 178, 0.45);
+  font:
+    500 14px/42px "Noto Sans SC",
+    sans-serif;
+  color: #fff;
+}
+.tipbar.hub b {
+  flex: none;
+  width: 58px;
+  height: 30px;
+  border-radius: 15px;
+  background: #ffd25e;
+  color: #503305;
+  font:
+    700 14px/30px "Noto Sans SC",
+    sans-serif;
+  text-align: center;
+}
+.waitp {
+  top: 549px;
+}
+.waitp span {
+  display: inline-block;
+  height: 34px;
+  line-height: 34px;
+  padding: 0 17px;
+  border-radius: 17px;
+  background: rgba(4, 17, 10, 0.5) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  color: #e6efe9;
+  font-weight: 500;
+}
+.page.g-dle .tipbar.xt {
+  min-width: 200px;
+  box-sizing: border-box;
+  text-align: center;
 }
 .pill.tgb {
   width: 54px;
@@ -10568,16 +10717,124 @@ body {
   pointer-events: none;
   z-index: 2;
 }
+.arr-t {
+  top: 156px;
+}
+.arr-s {
+  top: 162px;
+}
+.arr-t.dn {
+  top: 154px;
+  font-size: 18px;
+  line-height: 22px;
+}
+.arr-s.dn {
+  left: 85px;
+  top: 159px;
+  font-size: 13px;
+  line-height: 16px;
+}
+.lane.bad {
+  border-color: #ff7862;
+  box-shadow: inset 0 0 0 1px #ff7862;
+}
+.lane.bad span {
+  color: #ffe0cd;
+  font-weight: 700;
+}
+.lane.bad b {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #ffe0cd;
+}
+.lane.bad:before {
+  background: #ff4d4f;
+}
+.lane .pk.lsel {
+  box-shadow:
+    0 0 0 2px #ffd25e,
+    0 4px 8px rgba(0, 0, 0, 0.4);
+  transform: translateY(-4px);
+  z-index: 2;
+}
+.lane .pk.cf {
+  box-shadow:
+    0 0 0 2.5px #ff9933,
+    0 2.6px 6.5px rgba(0, 0, 0, 0.35);
+}
+.swb {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  box-sizing: border-box;
+  border: 2px solid #123324;
+  border-radius: 13px;
+  background: #ff9933;
+  color: #331a00;
+  font:
+    700 14px/22px "Noto Sans SC",
+    sans-serif;
+  font-style: normal;
+  text-align: center;
+  z-index: 4;
+  pointer-events: none;
+}
+.recs {
+  top: 478px;
+  width: 358px;
+  height: 34px;
+  gap: 6px;
+}
+.recs > span {
+  flex: none;
+  width: 34px;
+  font:
+    700 13px/34px "Noto Sans SC",
+    sans-serif;
+  color: #cfe6d8;
+}
+.recs > em {
+  font-style: normal;
+  font-size: 12px;
+  color: #cfe6d8;
+}
+.recs button {
+  flex: none;
+  width: 156px;
+  height: 33px;
+  padding: 0 4px;
+  border-radius: 16px;
+  background: #123e2d;
+  box-shadow: inset 0 0 0 1px rgba(213, 203, 141, 0.7);
+  color: #fff0c6;
+  font:
+    700 12px/33px "Noto Sans SC",
+    sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recs button.on {
+  background: #1f4d33;
+  box-shadow: inset 0 0 0 1.5px #ffd15e;
+  color: #ffd15e;
+}
+.recs button.tight {
+  letter-spacing: -0.6px;
+}
 .qsb {
   left: 16px;
+  top: 518px !important;
   width: 358px;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(4, 85px);
+  gap: 6px;
   z-index: 2;
 }
 .qsb button {
   position: relative;
-  width: 40px;
+  width: 85px;
   height: 28px;
   border-radius: 14px;
   padding: 0;
@@ -10585,9 +10842,8 @@ body {
   box-shadow: inset 0 0 0 1px rgba(135, 171, 140, 0.8);
   color: #fff;
   font:
-    500 12px/28px "Noto Sans SC",
+    500 13px/28px "Noto Sans SC",
     sans-serif;
-  letter-spacing: -0.3px;
   white-space: nowrap;
 }
 .qsb button.off {
@@ -10603,14 +10859,73 @@ body {
 }
 .pool-t {
   top: 586px;
+  height: 20px;
   font-size: 14px;
+  font-weight: 500;
   line-height: 20px;
   color: #fff;
-  white-space: pre;
+  white-space: nowrap;
+}
+.pool-t .ph {
+  display: inline-block;
+  transform: translateY(4px);
+  font-style: normal;
 }
 .pool {
-  top: 610px;
+  top: 612px;
   height: 132px;
+}
+.dwarn {
+  position: absolute;
+  left: 16px;
+  top: 590px;
+  width: 358px;
+  height: 61px;
+  border-radius: 12px;
+  background: rgba(53, 30, 23, 0.96);
+  box-shadow: inset 0 0 0 1px rgba(234, 150, 115, 0.8);
+  z-index: 3;
+}
+.dwarn b,
+.dwarn span {
+  position: absolute;
+  left: 15px;
+  max-width: 256px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dwarn.ns b,
+.dwarn.ns span {
+  max-width: 328px;
+}
+.dwarn b {
+  top: 11px;
+  font:
+    700 14px/20px "Noto Sans SC",
+    sans-serif;
+  color: #ffdfb2;
+}
+.dwarn span {
+  top: 33px;
+  font:
+    500 12px/17px "Noto Sans SC",
+    sans-serif;
+  color: #fff5e9;
+}
+.dwarn button {
+  position: absolute;
+  right: 11px;
+  top: 15.5px;
+  width: 76px;
+  height: 30px;
+  padding: 0;
+  border-radius: 16px;
+  background: #ffd15e;
+  color: #7a4a00;
+  font:
+    700 13px/30px "Noto Sans SC",
+    sans-serif;
 }
 .pk.qh {
   box-shadow:
