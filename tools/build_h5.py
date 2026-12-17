@@ -19,12 +19,12 @@ src = (ROOT / 'index.html').read_text(encoding='utf-8')
 
 CSS = r"""
 /*h5-adapt*/
-html,body{background:#F5F6FA;overscroll-behavior:none;touch-action:manipulation}
+html,body{background:#F7F2EA;overscroll-behavior:none;touch-action:manipulation}
 #stage .sb,#stage .cap,#stage .hbar{display:none!important}
 """
 
 JS = r"""
-/*h5-adapt*/(function(){
+/*h5-adapt*/window.__H5=1;(function(){
   var ST=document.getElementById('stage'),APP=document.getElementById('app'),FX=document.getElementById('fx');
   if(!ST||!APP)return;
   // CUT: design status-bar band removed from the top; DH: design height left visible (844-44)
