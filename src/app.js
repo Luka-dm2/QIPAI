@@ -1811,9 +1811,12 @@ window.__nS = function (t, r) {
               )
           : "play" === s.ph &&
             (a
-              ? Ht(20, () => this.autoPlay(t, s.turn))
+              ? Ht(20, () => this.timeoutPlay(t, s.turn))
               : d(
-                  () => this.autoPlay(t, s.turn),
+                  () =>
+                    t.seats[s.turn].me
+                      ? this.timeoutPlay(t, s.turn)
+                      : this.autoPlay(t, s.turn),
                   t.seats[s.turn].me ? 700 : 1200 + e(1000),
                 )));
     },
@@ -1879,6 +1882,16 @@ window.__nS = function (t, r) {
           : Dt());
     },
     team: (t, s, e) => (s === t.lord) == (e === t.lord),
+    timeoutPlay(t, s) {
+      // 超时（及托管）：跟牌一律不出；领出不能不出，出手里最小的一张单牌，癞子按原点数
+      const e = t.g;
+      if ("play" !== e.ph || e.turn !== s) return;
+      if (e.last) return this.play(t, s, null);
+      const a = e.hands[s];
+      let m = a[0];
+      for (const c of a) S(c) <= S(m) && (m = c);
+      return this.play(t, s, [m], _([m], { lz: -1, dk: e.dk })[0] || null);
+    },
     autoPlay(t, s) {
       const e = t.g;
       if ("play" !== e.ph || e.turn !== s) return;
@@ -6734,7 +6747,7 @@ window.__nS = function (t, r) {
       ("bid" === s.ph && 0 === s.turn
         ? e.bid(t, 0, e.botBid(s, 0))
         : "double" !== s.ph || s.dblDone[0]
-          ? "play" === s.ph && 0 === s.turn && e.autoPlay(t, 0)
+          ? "play" === s.ph && 0 === s.turn && e.timeoutPlay(t, 0)
           : e.dbl(t, 0, !1)),
       "dle" === t.game && 0 === s.turn && e.autoPlay(t, 0),
       "sss" !== t.game ||
