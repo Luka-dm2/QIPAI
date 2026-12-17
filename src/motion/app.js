@@ -274,6 +274,7 @@ function __dlx(c, l, nm, bt) {
     L = (n * 94) / 68,
     c = e % 9,
     r = Math.floor(e / 9),
+    t10 = Math.floor(e / 4) === 7,
     f = function (x, y, w, h, X, Y) {
       return (
         '<i style="left:' +
@@ -332,13 +333,13 @@ function __dlx(c, l, nm, bt) {
   }
   return (
     '<u class="pkc" style="width:' +
-    24 * k +
+    (t10 ? 28 : 24) * k +
     "px;height:" +
     57 * k +
     "px;border-radius:" +
     9 * k +
     'px 0 0 0">' +
-    f(2, 6, 24, 31, 1, 1) +
+    f(2, 6, t10 ? 25.5 : 24, 31, 1, 1) +
     f(3, 37, 19, 19, 2, 26) +
     "</u>"
   );
