@@ -261,7 +261,7 @@ function __pcnote(s) {
 }
 function __dlx(c, l, nm, bt) {
   return c && l && 5 === c.n && 5 === l.n && c.cat > l.cat && bt(c, l)
-    ? '<div class="tipbar" style="top:497px">' +
+    ? '<div class="tipbar red xt" style="top:492px">' +
         nm[c.cat] +
         "可压" +
         nm[l.cat] +
@@ -1888,13 +1888,12 @@ window.__nS = function (t, r) {
     },
     team: (t, s, e) => (s === t.lord) == (e === t.lord),
     timeoutPlay(t, s) {
-      // 超时（及托管）：跟牌一律不出；领出不能不出，出手里最小的一张单牌，癞子按原点数
       const e = t.g;
       if ("play" !== e.ph || e.turn !== s) return;
       if (e.last) return this.play(t, s, null);
-      const n = e.hands[s];
-      let m = n[0];
-      for (const c of n) T(c) <= T(m) && (m = c);
+      const a = e.hands[s];
+      let m = a[0];
+      for (const c of a) T(c) <= T(m) && (m = c);
       return this.play(t, s, [m], nt([m], { lz: -1, dk: e.dk }));
     },
     autoPlay(t, s) {
@@ -3730,7 +3729,7 @@ window.__nS = function (t, r) {
           c = (t) => (t.left ? '<u class="lt">已退出</u>' : ""),
           p = (t, s) =>
             `<div class="pp r${t.rank}" style="left:${s}px;top:84px">${kt(t.ava, 48)}<b><s class="pnm">${t.name}</s>${c(t)}</b><span class="sc ${o(t.score)}">${l(t.score)}</span></div>`;
-        return `<div class="page">${jt()}<h1 class="ftitle">牌局结束</h1><p class="fsub">${P(t).replace(" · ", " ")} · ${t.hist.length < t.rules.rounds ? `已完成 ${t.hist.length}/${t.rules.rounds} 局 · 提前结束` : `${t.rules.rounds} 局已完成`} · 房号 ${t.code}</p>\n    <div class="podium">${((f = r), `<div class="pp p1" style="left:119px;top:26px"><div class="crown"></div>${kt(f.ava, 64)}<span class="big">大赢家</span><b><s class="pnm">${f.name}</s>${c(f)}</b><span class="sc ${o(f.score)}">${l(f.score)}</span></div>`)}${void 0 !== i[0] ? p(e[i[0]], 12) + `<div class="step s${Math.max(2, Math.min(3, e[i[0]].rank))}" style="left:22px;top:224px;height:48px">${e[i[0]].rank}</div>` : ""}${void 0 !== i[1] ? p(e[i[1]], 226) + `<div class="step s${Math.max(2, Math.min(3, e[i[1]].rank))}" style="left:236px;top:224px;height:48px">${e[i[1]].rank}</div>` : ""}<div class="step s1" style="left:129px;top:198px;height:74px">1</div></div>\n    <div class="fdata"><div><span>局数</span><b>${t.hist.length} 局</b></div><div><span>时长</span><b>${Math.max(1, Math.round((Date.now() - (t.t0 || Date.now())) / 6e4))} 分钟</b></div><div><span>房费（房主付）</span><b>${It(16)}${t.fee}</b></div></div>\n    <div class="fhist"><h4>逐局得分<span>${1 === d.length ? `第 ${e[d[0]].rank} 名 ${e[d[0]].name} ${l(e[d[0]].score)}` : d.length ? `共 ${n} 人参与，第 4 名起见下表` : ""}</span></h4>${ls(e, s.hist)}</div>\n    <div class="bbar">${0 === t.host ? '<button class="btn sec" data-a="home" style="left:24px;top:14px;width:92px">返回大厅</button><button class="btn sec" data-a="saveShot" style="left:124px;top:14px;width:132px">保存战绩截图</button><button class="btn" data-a="again" style="left:264px;top:14px;width:102px">再来一场</button>' : '<button class="btn sec" data-a="home" style="left:24px;top:14px;width:124px">返回大厅</button><button class="btn" data-a="saveShot" style="left:160px;top:14px;width:206px">保存战绩截图</button><p class="bnote">房主再来一场时，你会在这里收到新桌邀请</p>'}</div>${ts(1)}</div>`;
+        return `<div class="page">${jt()}<h1 class="ftitle">牌局结束</h1><p class="fsub">${P(t).replace(" · ", " ")} · ${t.hist.length < t.rules.rounds ? `已完成 ${t.hist.length}/${t.rules.rounds} 局 · 提前结束` : `${t.rules.rounds} 局已完成`} · 房号 ${t.code}</p>\n    <div class="podium">${((f = r), `<div class="pp p1" style="left:119px;top:26px"><div class="crown"></div>${kt(f.ava, 64)}<span class="big">大赢家</span><b><s class="pnm">${f.name}</s>${c(f)}</b><span class="sc ${o(f.score)}">${l(f.score)}</span></div>`)}${void 0 !== i[0] ? p(e[i[0]], 12) + `<div class="step s${Math.max(2, Math.min(3, e[i[0]].rank))}" style="left:22px;top:224px;height:48px">${e[i[0]].rank}</div>` : ""}${void 0 !== i[1] ? p(e[i[1]], 226) + `<div class="step s${Math.max(2, Math.min(3, e[i[1]].rank))}" style="left:236px;top:224px;height:48px">${e[i[1]].rank}</div>` : ""}<div class="step s1" style="left:129px;top:198px;height:74px">1</div></div>\n    <div class="fdata"><div><span>局数</span><b>${t.hist.length} 局</b></div><div><span>时长</span><b>${Math.max(1, Math.round((Date.now() - (t.t0 || Date.now())) / 6e4))} 分钟</b></div><div><span>房费（房主付）</span><b>${It(16)}${t.fee}</b></div></div>\n    <div class="fhist"><h4>逐局得分<span>${1 === d.length ? `第 ${e[d[0]].rank} 名 ${e[d[0]].name} ${l(e[d[0]].score)}` : d.length ? `共 ${n} 人参与，第 4 名起见下表` : `共 ${s.hist.length} 局 · 点选看明细`}</span></h4>${ls(e, s.hist)}</div>\n    <div class="bbar">${0 === t.host ? '<button class="btn sec" data-a="home" style="left:24px;top:14px;width:92px">返回大厅</button><button class="btn sec" data-a="saveShot" style="left:124px;top:14px;width:132px">保存战绩截图</button><button class="btn" data-a="again" style="left:264px;top:14px;width:102px">再来一场</button>' : '<button class="btn sec" data-a="home" style="left:24px;top:14px;width:124px">返回大厅</button><button class="btn" data-a="saveShot" style="left:160px;top:14px;width:206px">保存战绩截图</button><p class="bnote">房主再来一场时，你会在这里收到新桌邀请</p>'}</div>${ts(1)}</div>`;
         var f;
       },
       recs() {
@@ -4191,7 +4190,7 @@ window.__nS = function (t, r) {
                   t,
                 ]),
               ])
-            : `<div class="waitp"><span>${__n6(t.seats[s.turn].name)} 叫分中…</span></div>`;
+            : `<div class="waitp"><span>等待${__n6(t.seats[s.turn].name)}叫分…</span></div>`;
         else if ("double" === s.ph)
           c = s.dblDone[0]
             ? '<div class="waitp"><span>等待其他玩家选择…</span></div>'
@@ -4376,19 +4375,23 @@ window.__nS = function (t, r) {
             "",
           )}\n    ${0 === s.turn && !t.auto && "play" === s.ph ? "" : is(s.plays[0], "center", 0, 468, 0, 3)}${s.first && n ? `<div class="tipbar fp" style="top:492px">你先出，首手须带${K(s.must)}</div>` : a ? `<div class="tipbar red" style="top:492px">${__n6(t.seats[1 % e].name)}只剩 1 张，${s.last ? "跟单须出" + K(Math.max(...s.hands[0])) : "出单张须出" + K(Math.max(...s.hands[0])) + "，也可出对子等组合"}</div>` : n && s.last && 5 === s.sel.length ? __dlx(U(s.sel, t.rules.flush), s.last, C, J) : ""}\n    ${
           n
-            ? Zt("left:59px") +
+            ? Zt() +
               ps(
-                s.first
-                  ? [
-                      ["提示", "green", "hint"],
-                      ["出牌", "or", "play"],
-                    ]
-                  : [
-                      ["不出", s.last && !l ? "blue" : "gray", "pass"],
-                      ["出牌", "or", "play"],
-                    ],
+                [
+                  ["不出", s.last && !l ? "blue" : "gray", "pass"],
+                  ["提示", "green", "hint"],
+                  [
+                    5 === s.sel.length && !k.dle.legal(t, 0, s.sel)
+                      ? ((c) =>
+                          c && 5 === c.n && C[c.cat]
+                            ? "出" + C[c.cat]
+                            : "出牌")(U(s.sel, t.rules.flush))
+                      : "出牌",
+                    "or",
+                    "play",
+                  ],
+                ],
                 544,
-                1,
               )
             : ""
         }\n    ${cs(t, 616)}${ds(window.__lipai ? __bys(s.hands[0]) : s.hands[0], s.sel, "sel")}`;
@@ -4415,6 +4418,19 @@ window.__nS = function (t, r) {
             ? __sp2(t, s, e, l, Mt, St, kt, wt)
             : `<h1 class="cmp-t">比牌${t.spec ? "" : `<b class="cmy" style="${Mt("show", "bpop", 300, 3e3, St)}">我  ${e.delta[0] ? l(e.delta[0]) : "本局持平"}</b>`}</h1>${s.arrs.map((a, o) => `<div class="cpanel ${e.delta[o] > 0 ? "w" : ""}${0 === o && !t.spec ? " me" : ""}" ${o ? `data-a="pair" data-i="${o}"` : ""} style="left:${n[o][0]}px;top:${n[o][1]}px;${"show" === s.ph && s.__t29 && !(e.sp && e.sp.some((x) => x)) ? Mt("show", "fadeIn", 350, __s29T) : ""}">${kt((("show" === s.ph ? 0 : t.res && t.res.who) || t.seats)[o].ava, 28)}<h5><s>${(("show" === s.ph ? 0 : t.res && t.res.who) || t.seats)[o].name}</s>${0 !== o || t.spec ? "" : "（我）"}</h5><span class="tot ${e.delta[o] < 0 ? "lose" : ""}" style="${Mt("show", "bpop", 300, 3e3, St)}">${0 === o && !e.delta[o] ? "本局持平" : l(e.delta[o])}</span>${e.shots[o].length ? `<em class="shot" style="${Mt("show", "bpop", 300, 3e3, St)}">打枪 ${e.shots[o].length} 人</em>` : ""}${e.sp && e.sp[o] ? `<div class="spx" style="${Mt("show", "bpop", 320, 300, St)}"><em>特殊牌型</em><b>${e.sp[o].name}</b><span>${e.sp[o].pts} 分 × 底分 ${t.rules.base}</span></div><div class="cl sp13" style="top:176px">${s.hands[o].map((t, s) => wt(t, { sm: 1, st: `left:${9.6 * s}px;${Mt("show", "flipIn", 400, 60 * s)}` })).join("")}</div>` : ["head", "mid", "tail"].map((t, s) => `<div class="cl" style="top:${56 + 66 * s}px">${a[t].map((t, e) => wt(t, { sm: 1, st: `left:${20 * e}px;${Mt("show", "flipIn", 400, 1e3 * s + 40 * e)}` })).join("")}<span style="${Mt("show", "fadeIn", 300, 1e3 * s + 420)}">${G[e.ev[o][s][0]]}</span><b class="${e.lane[o][s] > 0 ? "win" : "lose"}" style="${Mt("show", "fadeIn", 300, 1e3 * s + 420)}">${l(e.lane[o][s])}</b></div>`).join("")}${hs(e.shots.filter((t) => t.includes(o)).length, o)}</div>`).join("")}\n      ${t.spec ? "" : __sbar(t.seats, e, t.rules.base, l, Mt("show", "fadeIn", 300, 3300))}`;
         }
+        if (!t.spec)
+          return __ssa(t, s, {
+            gt: kt,
+            mt: wt,
+            ct: Zt,
+            q: G,
+            Z: q,
+            K: N,
+            R: R,
+            Qt: Mt,
+            Dt: Vt,
+            Ut: Rt,
+          });
         const n = s.arr,
           a = n.head.concat(n.mid, n.tail),
           o = s.hands[0].filter((t) => !a.includes(t)),
@@ -4465,7 +4481,7 @@ window.__nS = function (t, r) {
               )
               .join(
                 "",
-              )}</div>\n    <h2 class="arr-t">摆牌</h2><span class="arr-s">尾道 ≥ 中道 ≥ 头道</span>${d ? "" : Zt("left:330px;top:156px")}\n    ${c("head", "头道", 3, 216)}${c("mid", "中道", 5, 312)}${c("tail", "尾道", 5, 408)}\n    ${d ? "" : `${__qsbar(s, o.length ? 550 : 556)}<div class="recs"><span>推荐 头·中·尾</span>${s.recs ? s.recs.map((t, e) => `<button class="${s.recPick === e ? "on" : ""}" data-a="rec" data-i="${e}">${G[N(t.head)[0]]} ${G[q(t.mid)[0]]} ${G[q(t.tail)[0]]}</button>`).join("") : "<span>计算中…</span>"}</div>`}\n    ${r ? `<div class="tipbar" style="top:604px;height:38px;line-height:38px;border-radius:19px;font-size:14px;font-weight:500;padding:0 20px;background:rgba(0,0,0,.55)">${__fdiff(p, r, s.arr, q, N) || p[r[0]] + f(r[0]) + "小于" + p[r[1]] + f(r[1])}，请调整</div>` : !d && o.length ? `<p class="pool-t">${__qst(s, o.length)}</p><button class="pill lp ${window.__lipai ? "on" : ""}" data-a="lipai" style="left:290px;top:582px"><svg class="lpi" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 4H13.5M2.5 8H10M2.5 12H6.5" stroke-width="1.5" stroke-linecap="round" stroke="#fff"/></svg>${window.__lipai ? "按点数排" : "按花色排"}</button>` : ""}\n    <div class="pool">${(window.__lipai ? __bys2(o) : o).map((t, e) => wt(t, { w: 46, a: "pick", sel: s.pick === t, cls: __qsh(s.arr, t), st: `left:${16 + 50 * (e < 7 ? e : e - 7)}px;top:${e < 7 ? 0 : 68}px;${Mt("deal", "dealIn", 260, 40 * e)}` })).join("")}</div>\n    ${!d && s.sp && s.sp[0] ? `<button class="tbtn gold" data-a="sssSp" style="left:52px;top:704px;width:286px;height:40px;line-height:40px;font-size:15px">按${s.sp[0].name}提交<small class="spn2">基值 ${s.sp[0].pts}，按对手分别结算</small></button>` : ""}${
+              )}</div>\n    <h2 class="arr-t">摆牌</h2><span class="arr-s">尾道 ≥ 中道 ≥ 头道</span>${d ? "" : Zt("left:330px;top:156px")}\n    ${c("head", "头道", 3, 216)}${c("mid", "中道", 5, 312)}${c("tail", "尾道", 5, 408)}\n    ${d ? "" : `<div class="recs"><span>推荐 头·中·尾</span>${s.recs ? s.recs.map((t, e) => `<button class="${s.recPick === e ? "on" : ""}" data-a="rec" data-i="${e}">${G[N(t.head)[0]]} ${G[q(t.mid)[0]]} ${G[q(t.tail)[0]]}</button>`).join("") : "<span>计算中…</span>"}</div>`}\n    ${r ? `<div class="tipbar" style="top:604px;height:38px;line-height:38px;border-radius:19px;font-size:14px;font-weight:500;padding:0 20px;background:rgba(0,0,0,.55)">${__fdiff(p, r, s.arr, q, N) || p[r[0]] + f(r[0]) + "小于" + p[r[1]] + f(r[1])}，请调整</div>` : !d && o.length ? `<p class="pool-t">待摆 ${o.length} 张 · 点选或拖到牌槽</p>` : ""}\n    <div class="pool">${o.map((t, e) => wt(t, { w: 52, a: "pick", sel: s.pick === t, st: `left:${16 + 50 * (e < u ? e : e - u)}px;top:${e < u ? 0 : 44}px;${Mt("deal", "dealIn", 260, 40 * e)}` })).join("")}</div>\n    ${!d && s.sp && s.sp[0] ? `<button class="tbtn gold" data-a="sssSp" style="left:52px;top:704px;width:286px;height:40px;line-height:40px;font-size:15px">按${s.sp[0].name}提交<small class="spn2">基值 ${s.sp[0].pts}，按对手分别结算</small></button>` : ""}${
               d
                 ? `<button class="tbtn wait" style="left:52px;top:752px;width:286px">已提交，等待${
                     t.seats
@@ -4560,7 +4576,7 @@ window.__nS = function (t, r) {
                   xt(t, {
                     r: 1,
                     cls: s + r === l ? "lastd" : "",
-                    st: `left:${n}px;top:${a}px;${s + r === l ? Mt("disc", "tileIn", 520) : ""}`,
+                    st: `left:${n}px;top:${a}px;${s + r === l ? __lg(Mt("disc", "tileIn", 520), Mt("disc", "lastGlow", 1600)) : ""}`,
                   })
                 );
               })
@@ -4658,7 +4674,7 @@ window.__nS = function (t, r) {
                       ]),
                     ...(s.ask.hu ? [["胡", "or", "mjHu"]] : []),
                   ].concat(Array(0)),
-                  556,
+                  s.river[0].length > 14 ? 590 : 556,
                 ).replace(
                   /style="/g,
                   ((A = 0),
@@ -4674,7 +4690,13 @@ window.__nS = function (t, r) {
           const a = [];
           for (let n = 0; n < (s.sc ? 27 : 34); n++)
             mt(e.concat([n]), s.melds[0], k.mj.opt(t, 0)) && a.push(n);
-          v = `<div class="tingp">${a.length ? `<span class="tp">打出${ft(n)}后听</span>${a.map((t) => `<span class="tw">${xt(t, { r: 1 })}<i>未见 ${__tleft(s, e, n, t)}</i></span>`).join("")}` : `<span class="tp">已选${ft(n)}</span>`}<em>松手不打出</em></div>`;
+          v = __mjbar(t, s, e, n, a, {
+            ut: mt,
+            opt: k.mj.opt(t, 0),
+            bt: xt,
+            nm: ft,
+            fan: s.sc ? (q) => k.mj.fanOf(t, q, !1, null)[1] : null,
+          });
         } else
           n &&
             0 === s.need &&
@@ -4685,7 +4707,7 @@ window.__nS = function (t, r) {
           .map((t) => o(+t) + r(+t))
           .join(
             "",
-          )}${r(0)}${"horse" === s.ph ? "" : p}${s.fx && 0 === s.fx.seat && "horse" !== s.ph ? `<div class="fx" style="top:540px;${Mt("fx", "pop", 380, 0, St)}">${s.fx.t}</div>` : ""}${f}${h}${v || __mjtp(t, mt, k.mj.opt(t, 0), xt, s.sc ? (q) => k.mj.fanOf(t, q, !1, null)[1] : null)}${"over" === s.ph && s.flow ? `<div class="mask" style="z-index:5;background:rgba(0,0,0,.35)"></div><div class="flowb" style="${Mt("flow", "fadeIn", 260)}"><b>流局</b><span>${s.sc ? (s.order.length ? "牌墙已摸完，未胡玩家查花猪、查大叫" : "牌墙已摸完，查花猪、查大叫") : s.delta.some((t) => t) ? "无人胡牌，杠分照常结算" : "牌墙已摸完，无人胡牌"}</span></div>` : ""}${s.won[0] && "play" === s.ph ? '<div class="tipbar" style="top:605px;height:39px;line-height:39px;border-radius:20px;font-size:13px;padding:0 18px">您已胡牌，请等待本局结束</div>' : ""}\n    ${cs(t, 652, (s.won[0] ? '<span class="vd" style="background:#FFD25E;color:#7A4A00">已胡</span>' : "") + (s.sc && s.void[0] >= 0 ? `<span class="vd">缺${pt[s.void[0]]}</span>` : "") + (0 === s.dealer ? '<span class="vd">庄</span>' : ""))}${us(t)}`;
+          )}${r(0)}${"horse" === s.ph ? "" : p}${s.fx && 0 === s.fx.seat && "horse" !== s.ph ? `<div class="fx" style="top:540px;${Mt("fx", "pop", 380, 0, St)}">${s.fx.t}</div>` : ""}${f}${h}${v || __mjtp(t, mt, k.mj.opt(t, 0), xt, s.sc ? (q) => k.mj.fanOf(t, q, !1, null)[1] : null)}${"over" === s.ph && s.flow ? `<div class="mask" style="z-index:5;background:rgba(0,0,0,.35)"></div><div class="flowb" style="${Mt("flow", "fadeIn", 260)}"><b>流局</b><span>${s.sc ? (s.order.length ? "牌墙已摸完，未胡玩家查花猪、查大叫" : "牌墙已摸完，查花猪、查大叫") : s.delta.some((t) => t) ? "无人胡牌，杠分照常结算" : "牌墙已摸完，无人胡牌"}</span></div>` : ""}${s.won[0] && "play" === s.ph ? '<div class="tipbar hub" style="top:597px"><b>已胡</b>其他玩家还在继续打牌</div>' : ""}\n    ${cs(t, 652, (s.sc && s.void[0] >= 0 ? `<span class="vd">缺${pt[s.void[0]]}</span>` : "") + (0 === s.dealer ? '<span class="vd">庄</span>' : ""))}${us(t)}`;
       },
     };
   function us(t) {
@@ -4725,7 +4747,7 @@ window.__nS = function (t, r) {
               : "") +
             (A ? "dim " : "") +
             (h ? "got" : "") +
-            (TG && TG.has(t) ? " tg" : ""),
+            __mjtc(TG, t),
           st: `left:${n}px;top:${l}px;${p}`,
         });
       },
@@ -5020,7 +5042,7 @@ window.__nS = function (t, r) {
         const t = u.room,
           s = t.started,
           e = 0 === t.host;
-        return `<div class="mask ${A.fresh ? "in" : ""}" data-a="closeO" style="background:rgba(0,0,0,.6)"></div><div class="pop" style="${s ? "height:" + ("mj" === t.game ? 428 : 378) + "px" : ""}"><button data-a="rules">${Pt("rule", 24)}本桌规则</button>${s ? '<button data-a="scores"><svg class="mi" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M10 20V4M15 20v-8M20 20V8"/></svg>本场得分</button>' : ""}<button data-a="snd">${ys}音效<span class="sw ${u.sound ? "on" : ""}"><i></i></span></button><button data-a="vib">${ws}震动<span class="sw ${u.vib ? "on" : ""}"><i></i></span></button>${__mvrow(t)}${s ? `<button data-a="home">${Pt("home", 24)}<span class="m2">返回大厅<small>座位保留，离开期间托管</small></span></button><hr><button class="red" data-a="askLeave"><svg class="mi" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M15 8l4 4-4 4M19 12H10"/></svg><span class="m2">退出房间<small>本局代打，结算后让座</small></span></button><button class="red" data-a="askDissolve">${xs}<span class="m2">申请解散房间<small>全员同意后整场结束</small></span></button>` : `<hr><button class="red" data-a="askDissolve">${xs}${e ? "解散房间" : "离开房间"}</button>`}</div>`;
+        return `<div class="mask ${A.fresh ? "in" : ""}" data-a="closeO" style="background:rgba(0,0,0,.6)"></div><div class="pop" style="${s ? "height:" + ("mj" === t.game ? 478 : 378) + "px" : ""}"><button data-a="rules">${Pt("rule", 24)}本桌规则</button>${s ? '<button data-a="scores"><svg class="mi" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M10 20V4M15 20v-8M20 20V8"/></svg>本场得分</button>' : ""}<button data-a="snd">${ys}音效<span class="sw ${u.sound ? "on" : ""}"><i></i></span></button><button data-a="vib">${ws}震动<span class="sw ${u.vib ? "on" : ""}"><i></i></span></button>${__mvrow(t)}${s ? `<button data-a="home">${Pt("home", 24)}返回大厅</button><hr><button class="red" data-a="askLeave"><svg class="mi" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M15 8l4 4-4 4M19 12H10"/></svg>退出房间</button><button class="red" data-a="askDissolve">${xs}申请解散房间</button>` : `<hr><button class="red" data-a="askDissolve">${xs}${e ? "解散房间" : "离开房间"}</button>`}</div>`;
       },
       rules() {
         const t = $t("preview" === h.n ? h.room : u.room),
@@ -5059,7 +5081,7 @@ window.__nS = function (t, r) {
           (s, a) =>
             `<button class="phr g ${sd === a ? "sending" : ""}" data-a="${t ? "voice" : "say"}" data-i="${a}" style="left:${c[a % 3]}px;top:${71 + 46 * Math.floor(a / 3)}px;width:${c[(a % 3) + 1] - c[a % 3]}px${t && (s.length > 7 || /[a-z]/i.test(s)) ? ";font-size:13px" : ""}">${sd === a ? "发送中…" : s}</button>`,
         ).join("");
-        return `<div class="mask ${A.fresh ? "in" : ""}" data-a="closeO" style="background:rgba(0,0,0,.25)"></div><div class="sheet chatp ${A.fresh ? "in" : ""}" style="height:${s}px"><h3 class="sht">${t ? "快捷语音 · 10 钻/次" : "快捷文字 · 免费"}</h3><button class="shx" data-a="closeO">${Pt("close", 24)}</button><hr>${t ? `<div class="qvs scroll"><div class="qvi" style="height:${46 * R + 75}px">` : ""}<div class="plist" style="height:${46 * R + 8}px"></div>${g}${a}${t ? "</div></div>" : ""}<div class="ctabs" style="top:${s - 97}px"><button class="${t ? "" : "on"}" data-a="ctab" data-v="t" style="left:83px">免费文字</button><button class="vt ${t ? "on" : ""}" data-a="ctab" data-v="v" style="left:195px;width:156px"><svg class="vic" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#FF7A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.6"/><path d="M5.6 8.6h1.7l2.3-1.9v6.6l-2.3-1.9H5.6z" fill="#FF7A1A" stroke="none"/><path d="M11.6 8.2a2.6 2.6 0 0 1 0 3.6M13.2 6.6a4.9 4.9 0 0 1 0 6.8"/></svg>付费语音</button></div><div class="hbar dk" style="top:${s - 13}px"></div></div>`;
+        return `<div class="mask ${A.fresh ? "in" : ""}" data-a="closeO" style="background:rgba(0,0,0,.25)"></div><div class="sheet chatp ${A.fresh ? "in" : ""}" style="height:${s}px"><h3 class="sht">${t ? "快捷语音" : "快捷文字"}</h3><button class="shx" data-a="closeO">${Pt("close", 24)}</button><hr>${t ? `<div class="qvs scroll"><div class="qvi" style="height:${46 * R + 75}px">` : ""}<div class="plist" style="height:${46 * R + 8}px"></div>${g}${a}${t ? "</div></div>" : ""}<div class="ctabs" style="top:${s - 97}px"><button class="${t ? "" : "on"}" data-a="ctab" data-v="t" style="left:83px">快捷文字</button><button class="vt ${t ? "on" : ""}" data-a="ctab" data-v="v" style="left:195px;width:156px"><svg class="vic" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#FF7A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.6"/><path d="M5.6 8.6h1.7l2.3-1.9v6.6l-2.3-1.9H5.6z" fill="#FF7A1A" stroke="none"/><path d="M11.6 8.2a2.6 2.6 0 0 1 0 3.6M13.2 6.6a4.9 4.9 0 0 1 0 6.8"/></svg>快捷语音<small>10${It(16)}<em>/次</em></small></button></div><div class="hbar dk" style="top:${s - 13}px"></div></div>`;
       },
       voiceAsk: () =>
         vs(
@@ -5140,7 +5162,7 @@ window.__nS = function (t, r) {
       },
       profile() {
         const t = void 0 === A.ava ? u.ava : A.ava;
-        return `<div class="mask ${A.fresh ? "in" : ""}" data-a="closeO"></div><div class="pdlg ${A.fresh ? "in" : ""}"><h3>玩家资料</h3><button class="shx" data-a="closeO">${Pt("close", 24)}</button><hr><b class="pl" style="top:70px">修改昵称</b><input class="inp ${A.err ? "err" : ""}" data-m="name" maxlength="10" placeholder="请输入新的昵称" value="${A.name || ""}"><p class="ph ${A.err ? "err" : ""}">${A.err || "*昵称仅支持汉字、字母、数字，长度1–10字符"}</p><b class="pl" style="top:186px">性别</b><div class="seg lg psex">${[
+        return `<div class="mask ${A.fresh ? "in" : ""}" data-a="closeO"></div><div class="pdlg ${A.fresh ? "in" : ""}"><h3>玩家资料</h3><button class="shx" data-a="closeO">${Pt("close", 24)}</button><hr><b class="pl" style="top:70px">修改昵称</b><input class="inp ${A.err ? "err" : ""}" data-m="name" maxlength="10" placeholder="请输入新的昵称" value="${A.name || ""}"><p class="ph ${A.err ? "err" : ""}">${A.err || "1–10 字，限汉字、字母、数字"}</p><b class="pl" style="top:186px">性别</b><div class="seg lg psex">${[
           ["m", "男"],
           ["f", "女"],
         ]
@@ -5469,7 +5491,7 @@ window.__nS = function (t, r) {
           .querySelectorAll(`#fx .bubble[data-s="${t}"]`)
           .forEach((t) => t.remove()),
           Vs(
-            `<div class="bubble ${a}" data-s="${t}" style="${n}">${e ? '<i class="wv"><s></s><s></s><s></s></i>' : ""}${s}${!t && e ? '<em class="bcost">−10 钻</em>' : ""}</div>`,
+            `<div class="bubble ${a}" data-s="${t}" style="${n}">${e ? '<i class="wv"><s></s><s></s><s></s></i>' : ""}${s}</div>`,
             2600,
           ),
           Xs.prompt());
@@ -5810,7 +5832,7 @@ window.__nS = function (t, r) {
     },
     __mvrow = (room) =>
       room && "mj" === room.game
-        ? `<button data-a="mjVoice"><svg class="mi" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-6l-4 3v-3H5A1.5 1.5 0 0 1 3.5 15V8A1.5 1.5 0 0 1 5 6.5z"/><path d="M8.5 10.5v2M12 9.5v4M15.5 10.5v2"/></svg>报牌语音<em class="mv">${{ sichuan: "四川话", cantonese: "粤语", mandarin: "普通话" }[u.mjLang] || "跟随玩法"}<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5L9 7l-3.5 3.5"/></svg></em></button>`
+        ? `${room.started ? `<button data-a="tap1"><svg class="mi" width="24" height="24" viewBox="-1.5 -1.5 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19.25 12.25a7 7 0 0 1-7 7"/><path d="M15.75 9.625V8.75a1.75 1.75 0 0 0-3.5 0"/><path d="M12.25 8.75v-.875a1.75 1.75 0 0 0-3.5 0v.875"/><path d="M8.75 8.3125V3.5a1.75 1.75 0 0 0-3.5 0v8.75"/><path d="M15.7501 9.625C15.7501 9.16087 15.9345 8.71575 16.2627 8.38756C16.5908 8.05937 17.036 7.875 17.5001 7.875C17.9642 7.875 18.4093 8.05937 18.7375 8.38756C19.0657 8.71575 19.2501 9.16087 19.2501 9.625V12.25C19.2501 14.1065 18.5126 15.887 17.1998 17.1997C15.8871 18.5125 14.1066 19.25 12.2501 19.25H10.5001C8.05009 19.25 6.56259 18.4975 5.25884 17.2025L2.10884 14.0525C1.80778 13.7191 1.64648 13.2826 1.65832 12.8336C1.67017 12.3845 1.85426 11.9572 2.17247 11.6401C2.49069 11.323 2.91865 11.1404 3.36777 11.1302C3.81688 11.1199 4.25273 11.2828 4.58509 11.585L6.12509 13.125"/></svg>单击出牌<span class="sw ${u.tap1 ? "on" : ""}"><i></i></span></button>` : ""}<button data-a="mjVoice"><svg class="mi" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-6l-4 3v-3H5A1.5 1.5 0 0 1 3.5 15V8A1.5 1.5 0 0 1 5 6.5z"/><path d="M8.5 10.5v2M12 9.5v4M15.5 10.5v2"/></svg>报牌语音<em class="mv">${{ sichuan: "四川话", cantonese: "粤语", mandarin: "普通话" }[u.mjLang] || "跟随玩法"}<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5L9 7l-3.5 3.5"/></svg></em></button>`
         : "";
   const __dq = { chain: Promise.resolve() },
     __sx0 = (seat) => {
@@ -7043,6 +7065,9 @@ window.__nS = function (t, r) {
           s.sp[0] &&
           (k.sss.submit(t, 0, null), Rt(`已按${s.sp[0].name}提交`));
       },
+      tap1: () => {
+        ((u.tap1 = !u.tap1), Vt());
+      },
       mjTing: () => {
         ((window.__tingOpen = !window.__tingOpen), Vt());
       },
@@ -7273,7 +7298,9 @@ window.__nS = function (t, r) {
             ut(n) !== e.void[0] &&
             e.hands[0].some((t) => ut(t) === e.void[0])
             ? Rt(`须先打完缺门牌（${pt[e.void[0]]}）`)
-            : void k.mj.discard(s, 0, n);
+            : __mjtap(e, n, a, t.f, u)
+              ? void k.mj.discard(s, 0, n)
+              : void Vt();
       },
       mjHu: () => {
         const t = u.room,
@@ -7416,7 +7443,11 @@ window.__nS = function (t, r) {
                 0 !== g.need ||
                 "play" !== g.ph ||
                 (g.ask && g.ask.pending) ||
-                ((p.held = !0), (g.sel = p.i), (g.selK = p.k), Vt());
+                ((p.held = !0),
+                (g.__raise = !1),
+                (g.sel = p.i),
+                (g.selK = p.k),
+                Vt());
             })(e),
             350,
           )));
@@ -7459,7 +7490,7 @@ window.__nS = function (t, r) {
         if (s.go && "pointerup" === t.type) {
           const t = u.room && u.room.g;
           if (!t) return;
-          qt.mjSel({ k: s.k, i: s.i });
+          qt.mjSel({ k: s.k, i: s.i, f: 1 });
         } else
           s.t.style.transform &&
             ((s.t.style.transition = ""),
@@ -10300,10 +10331,15 @@ window.__rsum = function (who, res, fmt) {
   var st = null,
     block = 0;
   function fire(el) {
-    el &&
-      el.dispatchEvent(
-        new MouseEvent("click", { bubbles: true, cancelable: true }),
-      );
+    window.__ssF = 1;
+    try {
+      el &&
+        el.dispatchEvent(
+          new MouseEvent("click", { bubbles: true, cancelable: true }),
+        );
+    } finally {
+      window.__ssF = 0;
+    }
   }
   function q(s) {
     return document.querySelector("#stage " + s);
@@ -10456,9 +10492,16 @@ window.__rsum = function (who, res, fmt) {
         steps.push(un(s.c), un(tc), pk(s.c), ln(k), pk(tc), ln(ka));
       } else steps.push(un(s.c), pk(s.c), ln(k));
     }
+    window.__ssB = steps.length ? (window.__ssN = (window.__ssN || 0) + 1) : 0;
     (function run(i) {
-      if (i >= steps.length) return;
-      if (steps[i]() === false) return;
+      if (i >= steps.length) {
+        window.__ssB = 0;
+        return;
+      }
+      if (steps[i]() === false) {
+        window.__ssB = 0;
+        return;
+      }
       setTimeout(function () {
         run(i + 1);
       }, 70);
@@ -11325,6 +11368,20 @@ window.__mjo = function (s, e, a, l) {
         return true;
       }
       if (
+        r &&
+        "mj" === r.game &&
+        r.g &&
+        r.g.__raise &&
+        t &&
+        t.closest &&
+        t.closest("#app>.page.tb.g-mj") &&
+        !t.closest(".mjhand .mj,.tingp,button,.pop,.sheet,.dialog,.mask")
+      ) {
+        r.g.sel = null;
+        r.g.__raise = false;
+        return true;
+      }
+      if (
         !r ||
         "ddz" !== r.game ||
         !r.g ||
@@ -11658,11 +11715,25 @@ window.__mjo = function (s, e, a, l) {
   window.__mjtg = function (t, ut, opt) {
     try {
       var g = t.g;
-      if (!g || "play" !== g.ph || 0 !== g.turn || g.won[0] || g.ask)
-        return null;
+      if (!g) return null;
+      // 稳健出牌抬起的牌：不再轮到自己打牌时落回
+      if (
+        g.__raise &&
+        !(
+          0 === g.turn &&
+          0 === g.need &&
+          "play" === g.ph &&
+          !(g.ask && g.ask.pending) &&
+          !t.auto
+        )
+      ) {
+        g.sel = null;
+        g.__raise = false;
+      }
+      if ("play" !== g.ph || 0 !== g.turn || g.won[0] || g.ask) return null;
       var h = g.hands[0];
       if (h.length + 3 * g.melds[0].length !== 14) return null;
-      var S = new Set(),
+      var S = new Map(),
         done = {};
       for (var i = 0; i < h.length; i++) {
         var k = h[i];
@@ -11670,16 +11741,82 @@ window.__mjo = function (s, e, a, l) {
         done[k] = 1;
         var rest = h.slice();
         rest.splice(i, 1);
+        var n = 0;
         for (var a = 0; a < (g.sc ? 27 : 34); a++)
-          if (ut(rest.concat([a]), g.melds[0], opt)) {
-            S.add(k);
-            break;
-          }
+          if (ut(rest.concat([a]), g.melds[0], opt)) n++;
+        if (n) S.set(k, n);
       }
       return S.size ? S : null;
     } catch (e) {
       return null;
     }
+  };
+  // 听角标的类名：听 N（N 是打出后能胡几种）
+  window.__mjtc = function (TG, k) {
+    return TG && TG.has(k) ? " tg tg" + Math.min(TG.get(k), 13) : "";
+  };
+  // 长按 / 抬起时的听牌条（23、23D）：打出后听哪几张、各未见几张和基础番；一行放 2 种
+  window.__mjbar = function (t, g, rest, k, w, E) {
+    var raise = !!g.__raise;
+    if (!w.length)
+      return raise
+        ? ""
+        : '<div class="tingp"><span class="tp">已选' +
+            E.nm(k) +
+            "</span><em>松手不打出</em></div>";
+    var items = w
+      .map(function (x) {
+        var left = __tleft(g, rest, k, x),
+          hu = E.ut(rest.concat([x]), g.melds[0], E.opt),
+          tx = "";
+        if (hu) {
+          tx =
+            (hu.qing && hu.type !== "清一色" ? "清一色" : "") +
+            (hu.qing && hu.type === "平胡" ? "" : hu.type);
+          if (E.fan) tx += " " + E.fan(hu) + " 番";
+        }
+        return (
+          '<span class="tw2' +
+          (left ? "" : " z") +
+          '">' +
+          E.bt(x, { r: 1 }) +
+          "<span><b>未见 " +
+          left +
+          "</b><i>" +
+          tx +
+          "</i></span></span>"
+        );
+      })
+      .join("");
+    return (
+      '<div class="tingp tb2"><span class="tt"><b>打出' +
+      E.nm(k) +
+      "后听</b><i>" +
+      (raise ? "再点一次打出" : "松手不打出") +
+      '</i></span><span class="twg">' +
+      items +
+      "</span></div>"
+    );
+  };
+  // 稳健出牌（默认）：点一下抬起，再点同一张才打出；菜单开了「单击出牌」或上滑时直接打出
+  window.__mjtap = function (g, k, i, force, store) {
+    if (
+      force ||
+      (store && store.tap1) ||
+      (g.__raise && g.sel === i && g.selK === k)
+    ) {
+      g.sel = null;
+      g.__raise = false;
+      return true;
+    }
+    g.sel = i;
+    g.selK = k;
+    g.__raise = true;
+    return false;
+  };
+  // 最新弃牌：落下时短亮一下，之后只留金色角标
+  window.__lg = function (a, b) {
+    return a && b ? a.slice(0, -1) + "," + b.slice(10) : a || b || "";
   };
   // 听牌状态（13 张时）
   window.__mjw = function (t, ut, opt) {
@@ -12081,6 +12218,501 @@ window.__mjo = function (s, e, a, l) {
       return su(b) - su(a) || O(b) - O(a);
     });
   };
+
+  // ===== 摆牌页（28 / 06 / 28B / 66 / 67，12-17 晚版）=====
+  // 摆牌区上移 20；推荐摆法写成「头对 2 · 葫芦 · 同花顺」，已采用的带「✓」；快选条两排各 4 个；
+  // 底部固定「撤销 / 重摆 / 确认」；倒水时两道描红、能换一对改好就给「一键交换」。
+  var RNM = { 11: "J", 12: "Q", 13: "K", 14: "A" },
+    SUITC = ["♦", "♣", "♥", "♠"],
+    LK = ["head", "mid", "tail"],
+    LNAME = { head: "头道", mid: "中道", tail: "尾道" };
+  function rnm(v) {
+    return RNM[v] || String(v);
+  }
+  function cnm(c) {
+    return rnm(O(c)) + SUITC[su(c)];
+  }
+  function sortL(a) {
+    return a.sort(function (x, y) {
+      return O(y) - O(x) || y - x;
+    });
+  }
+  function sigOf(a) {
+    return JSON.stringify([a.head, a.mid, a.tail]);
+  }
+  function laneOf(a, c) {
+    for (var i = 0; i < 3; i++) if (a[LK[i]].indexOf(c) >= 0) return LK[i];
+    return null;
+  }
+  function evl(E, a, k) {
+    return k === "head" ? E.K(a[k]) : E.Z(a[k]);
+  }
+  function bad(E, a) {
+    if (a.head.length !== 3 || a.mid.length !== 5 || a.tail.length !== 5)
+      return null;
+    return E.R(E.Z(a.tail), E.Z(a.mid)) < 0
+      ? ["tail", "mid"]
+      : E.R(E.Z(a.mid), E.K(a.head)) < 0
+        ? ["mid", "head"]
+        : null;
+  }
+  function findSwap(E, a) {
+    // 只换一对牌就能摆正的换法，取三道牌型合计最高的一种
+    var best = null;
+    [
+      ["head", "mid"],
+      ["head", "tail"],
+      ["mid", "tail"],
+    ].forEach(function (p) {
+      a[p[0]].forEach(function (x) {
+        a[p[1]].forEach(function (y) {
+          var n = {
+            head: a.head.slice(),
+            mid: a.mid.slice(),
+            tail: a.tail.slice(),
+          };
+          n[p[0]][n[p[0]].indexOf(x)] = y;
+          n[p[1]][n[p[1]].indexOf(y)] = x;
+          if (bad(E, n)) return;
+          var sc = E.Z(n.tail)[0] + E.Z(n.mid)[0] + E.K(n.head)[0];
+          if (
+            !best ||
+            sc > best.sc ||
+            (sc === best.sc && E.R(E.Z(n.tail), E.Z(best.arr.tail)) > 0)
+          )
+            best = { a: x, b: y, la: p[0], lb: p[1], arr: n, sc: sc };
+        });
+      });
+    });
+    return best;
+  }
+  function same(a, r) {
+    return LK.every(function (k) {
+      return (
+        a[k].length === r[k].length &&
+        a[k].slice().sort().join() === r[k].slice().sort().join()
+      );
+    });
+  }
+  function recLabel(E, r) {
+    var h = E.K(r.head),
+      m = byRank(r.head),
+      ks = Object.keys(m)
+        .map(Number)
+        .sort(function (x, y) {
+          return y - x;
+        }),
+      head;
+    if (h[0] === 1)
+      head =
+        "头对 " +
+        rnm(
+          ks.filter(function (k) {
+            return m[k].length === 2;
+          })[0],
+        );
+    else if (h[0] === 3) head = "头三条 " + rnm(ks[0]);
+    else head = "头 " + rnm(ks[0]) + " 高";
+    return [head, E.q[E.Z(r.mid)[0]], E.q[E.Z(r.tail)[0]]];
+  }
+  function undoHook(g) {
+    // 每次重绘时比对摆法：变了就把上一步压栈（一次拖动里的连续几步并成一步）
+    var sig = sigOf(g.arr),
+      B = window.__ssB || 0;
+    if (g.__usig === undefined) {
+      g.__usig = sig;
+      g.__undo = [];
+      return;
+    }
+    if (sig === g.__usig) return;
+    if (g.__uskip) g.__uskip = 0;
+    else if (B && g.__ub === B) {
+    } else g.__undo.push(g.__usig);
+    g.__rst = sig === "[[],[],[]]" && g.__undo.length > 0;
+    g.__ub = B;
+    g.__usig = sig;
+  }
+  window.__ssa = function (t, g, E) {
+    window.__ssR = t;
+    window.__ssE = E;
+    var a = g.arr,
+      placed = a.head.concat(a.mid, a.tail),
+      pool = g.hands[0].filter(function (c) {
+        return placed.indexOf(c) < 0;
+      }),
+      done = g.done[0],
+      q = E.q;
+    undoHook(g);
+    if (g.pick != null && g.hands[0].indexOf(g.pick) < 0) g.pick = null;
+    var r = done ? null : bad(E, a),
+      full = placed.length === 13,
+      ok = full && !r,
+      sw = null,
+      h = "";
+    if (r) {
+      var sg = sigOf(a);
+      if (!g.__swc || g.__swc.sig !== sg)
+        g.__swc = { sig: sg, v: findSwap(E, a) };
+      sw = g.__swc.v;
+    }
+    var mv = g.__mv && Date.now() - g.__mv.t < 1400 ? g.__mv.set : null;
+    h +=
+      '<div class="others">' +
+      t.seats
+        .slice(1)
+        .map(function (p, i) {
+          return (
+            "<div>" +
+            E.gt(p.ava, 32) +
+            "<b>" +
+            p.name +
+            '</b><span class="' +
+            (g.done[i + 1] ? "d" : "ing") +
+            '">' +
+            (g.done[i + 1] ? "已摆好" : "摆牌中") +
+            "</span></div>"
+          );
+        })
+        .join("") +
+      "</div>";
+    h += done
+      ? '<h2 class="arr-t dn">已提交</h2><span class="arr-s dn">最终摆法</span>'
+      : '<h2 class="arr-t">摆牌</h2><span class="arr-s">尾道 ≥ 中道 ≥ 头道</span>' +
+        E.ct("left:330px;top:146px");
+    LK.forEach(function (k, i) {
+      var cap = k === "head" ? 3 : 5,
+        cards = a[k],
+        nm = cards.length === cap ? q[evl(E, a, k)[0]] : "待摆";
+      h +=
+        '<div class="lane' +
+        (r && r.indexOf(k) >= 0 ? " bad" : "") +
+        '" data-a="lane" data-k="' +
+        k +
+        '" style="top:' +
+        (196 + 94 * i) +
+        'px"><span>' +
+        LNAME[k] +
+        '</span><b class="' +
+        (nm === "待摆" ? "w" : "") +
+        '">' +
+        nm +
+        "</b>";
+      for (var j = 0; j < cap; j++) {
+        var c = cards[j];
+        if (c === undefined) {
+          h += '<i class="slot" style="left:' + (76 + 56 * j) + 'px"></i>';
+          continue;
+        }
+        var cls = [
+          __qsh(a, c),
+          g.pick === c ? "lsel" : "",
+          sw && (c === sw.a || c === sw.b) ? "cf" : "",
+          mv && mv.indexOf(c) >= 0 ? "qh" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        h += E.mt(c, {
+          w: 52,
+          a: done ? "" : "unplace",
+          cls: cls,
+          st: "position:absolute;left:" + (76 + 56 * j) + "px;top:8px",
+        });
+      }
+      h += "</div>";
+    });
+    if (sw) {
+      var xa = 118 + 56 * a[sw.la].indexOf(sw.a),
+        xb = 118 + 56 * a[sw.lb].indexOf(sw.b),
+        li = Math.max(LK.indexOf(sw.la), LK.indexOf(sw.lb));
+      h +=
+        '<i class="swb" style="left:' +
+        ((xa + xb) / 2 - 13) +
+        "px;top:" +
+        (196 + 94 * li - 16) +
+        'px">⇅</i>';
+    }
+    if (!done) {
+      h +=
+        '<div class="recs"><span>推荐</span>' +
+        (g.recs
+          ? g.recs
+              .map(function (rc, i) {
+                var on = full && same(a, rc),
+                  tx = recLabel(E, rc).join(" · ");
+                return (
+                  '<button class="' +
+                  (on ? "on" : "") +
+                  (tx.length + (on ? 2 : 0) > 16 ? " tight" : "") +
+                  '" data-a="rec" data-i="' +
+                  i +
+                  '">' +
+                  (on ? "✓ " : "") +
+                  tx +
+                  "</button>"
+                );
+              })
+              .join("")
+          : "<em>计算中…</em>") +
+        "</div>";
+      h += __qsbar(g, 518);
+    }
+    var sp = !done && g.sp && g.sp[0];
+    if (r) {
+      var l1 =
+          (window.__fdiff && __fdiff(LNAME, r, a, E.Z, E.K)) ||
+          LNAME[r[0]] +
+            q[evl(E, a, r[0])[0]] +
+            "小于" +
+            LNAME[r[1]] +
+            q[evl(E, a, r[1])[0]],
+        l2 = "点推荐摆法一键改好";
+      if (sw) {
+        var ch = [r[0], r[1], sw.la, sw.lb].filter(function (k, i, arr) {
+          return (
+            arr.indexOf(k) === i &&
+            (k === sw.la || k === sw.lb) &&
+            q[evl(E, sw.arr, k)[0]] !== q[evl(E, a, k)[0]]
+          );
+        })[0];
+        l2 =
+          "交换" +
+          LNAME[sw.la] +
+          " " +
+          cnm(sw.a) +
+          " 和" +
+          LNAME[sw.lb] +
+          " " +
+          cnm(sw.b) +
+          "，" +
+          (ch ? LNAME[ch] + "变" + q[evl(E, sw.arr, ch)[0]] : "不再倒水");
+      }
+      h +=
+        '<div class="dwarn' +
+        (sw ? "" : " ns") +
+        '"><b>' +
+        l1 +
+        "</b><span>" +
+        l2 +
+        "</span>" +
+        (sw ? '<button data-a="sssSwap">一键交换</button>' : "") +
+        "</div>";
+    }
+    if (!done) {
+      var tx2 = pool.length
+        ? a.__qs
+          ? __qst(g, pool.length)
+          : "待摆 " +
+            pool.length +
+            " 张 · " +
+            (g.__rst && pool.length === 13
+              ? "点「撤销」恢复刚才的摆法"
+              : "点选或拖到牌槽")
+        : ok
+          ? '<i class="ph">先后点两张牌可互换位置，也可以拖到另一道</i>'
+          : "";
+      h += '<p class="pool-t">' + tx2 + "</p>";
+      if (pool.length)
+        h +=
+          '<button class="pill lp ' +
+          (window.__lipai ? "on" : "") +
+          '" data-a="lipai" style="left:290px;top:583px"><svg class="lpi" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 4H13.5M2.5 8H10M2.5 12H6.5" stroke-width="1.5" stroke-linecap="round" stroke="#fff"/></svg>' +
+          (window.__lipai ? "按点数排" : "按花色排") +
+          "</button>";
+      // 特殊牌型按钮在 704：待摆区有第二排时改成一排叠放，给它让位
+      var list = window.__lipai ? __bys2(pool) : pool,
+        one = sp && list.length > 7,
+        stp = one ? 312 / (list.length - 1) : 50;
+      h +=
+        '<div class="pool">' +
+        list
+          .map(function (c, e) {
+            return E.mt(c, {
+              w: 46,
+              a: "pick",
+              sel: g.pick === c,
+              cls: __qsh(a, c),
+              st:
+                "left:" +
+                (16 + stp * (one || e < 7 ? e : e - 7)) +
+                "px;top:" +
+                (one || e < 7 ? 0 : 68) +
+                "px;" +
+                E.Qt("deal", "dealIn", 260, 40 * e),
+            });
+          })
+          .join("") +
+        "</div>";
+      if (sp)
+        h +=
+          '<button class="tbtn gold" data-a="sssSp" style="left:52px;top:704px;width:286px;height:40px;line-height:40px;font-size:15px">按' +
+          g.sp[0].name +
+          '提交<small class="spn2">基值 ' +
+          g.sp[0].pts +
+          "，按对手分别结算</small></button>";
+      h +=
+        '<button class="tbtn ' +
+        (g.__undo && g.__undo.length ? "blue" : "gray") +
+        '" data-a="sssUndo" style="left:16px;top:752px;width:96px">撤销</button>' +
+        '<button class="tbtn ' +
+        (placed.length ? "blue" : "gray") +
+        '" data-a="reset" style="left:120px;top:752px;width:96px">重摆</button>' +
+        '<button class="tbtn ' +
+        (ok ? "or" : "gray") +
+        '" data-a="sssOk" style="left:224px;top:752px;width:150px">确认</button>';
+    } else {
+      h +=
+        '<button class="tbtn wait" style="left:52px;top:752px;width:286px">已提交，等待' +
+        (t.seats
+          .filter(function (p, i) {
+            return !g.done[i];
+          })
+          .map(function (p) {
+            return p.name;
+          })
+          .join("、") || "比牌") +
+        "</button>";
+    }
+    return h;
+  };
+  function liveG() {
+    var t = window.__ssR,
+      g = t && t.g;
+    return g && "arrange" === g.ph && g.arr && !g.done[0] && !t.spec ? g : null;
+  }
+  function draw() {
+    var E = window.__ssE;
+    E && E.Dt && E.Dt();
+  }
+  document.addEventListener(
+    "click",
+    function (e) {
+      if (window.__ssF || e.defaultPrevented) return;
+      var T = e.target;
+      if (!T || !T.closest || !T.closest("#app .page.g-sss")) return;
+      var g = liveG();
+      if (!g) return;
+      var a = g.arr,
+        E = window.__ssE,
+        stop = function () {
+          e.stopPropagation();
+          e.preventDefault();
+        };
+      if (T.closest("[data-a=sssUndo]")) {
+        stop();
+        if (!g.__undo || !g.__undo.length) return;
+        var p = JSON.parse(g.__undo.pop());
+        g.arr = { head: p[0], mid: p[1], tail: p[2] };
+        g.__uskip = 1;
+        g.__rst = 0;
+        g.pick = null;
+        draw();
+        return;
+      }
+      if (T.closest("[data-a=sssSwap]")) {
+        stop();
+        var v = g.__swc && g.__swc.sig === sigOf(a) && g.__swc.v;
+        if (!v) return;
+        g.arr = {
+          head: sortL(v.arr.head.slice()),
+          mid: sortL(v.arr.mid.slice()),
+          tail: sortL(v.arr.tail.slice()),
+        };
+        g.pick = null;
+        g.__mv = { set: [v.a, v.b], t: Date.now() };
+        setTimeout(draw, 1450);
+        draw();
+        return;
+      }
+      var rb = T.closest("[data-a=rec]");
+      if (
+        rb &&
+        g.recs &&
+        g.recs[+rb.dataset.i] &&
+        a.head.length + a.mid.length + a.tail.length === 13
+      ) {
+        // 切换推荐摆法：只高亮换了道的牌
+        var rc = g.recs[+rb.dataset.i],
+          mvd = [];
+        LK.forEach(function (k) {
+          rc[k].forEach(function (c) {
+            a[k].indexOf(c) < 0 && mvd.push(c);
+          });
+        });
+        g.__mv =
+          mvd.length && mvd.length < 13 ? { set: mvd, t: Date.now() } : null;
+        if (g.__mv) setTimeout(draw, 1450);
+        return;
+      }
+      var pk = g.pick,
+        pl = pk != null ? laneOf(a, pk) : null;
+      var card = T.closest(".lane .pk[data-a=unplace]");
+      if (card) {
+        // 点已摆的牌：先点一张选中，再点另一张交换；待摆区选中的牌点它则换下它
+        stop();
+        var c = +card.dataset.c,
+          cl = laneOf(a, c);
+        if (!cl) return;
+        __qsx(g);
+        if (pk == null) g.pick = c;
+        else if (pk === c) g.pick = null;
+        else if (pl) {
+          if (pl !== cl) {
+            a[pl][a[pl].indexOf(pk)] = c;
+            a[cl][a[cl].indexOf(c)] = pk;
+            sortL(a[pl]);
+            sortL(a[cl]);
+          }
+          g.pick = null;
+        } else {
+          a[cl][a[cl].indexOf(c)] = pk;
+          sortL(a[cl]);
+          g.pick = null;
+        }
+        draw();
+        return;
+      }
+      if (!pl) return; // 以下只处理「已选中一张摆好的牌」之后的点击
+      var pc = T.closest(".pool .pk[data-a=pick]");
+      if (pc) {
+        stop();
+        a[pl][a[pl].indexOf(pk)] = +pc.dataset.c;
+        sortL(a[pl]);
+        g.pick = null;
+        draw();
+        return;
+      }
+      if (T.closest(".pool")) {
+        stop();
+        a[pl] = a[pl].filter(function (x) {
+          return x !== pk;
+        });
+        g.pick = null;
+        draw();
+        return;
+      }
+      var ln = T.closest(".lane[data-k]");
+      if (ln) {
+        stop();
+        var k = ln.dataset.k;
+        if (k !== pl) {
+          if (a[k].length < (k === "head" ? 3 : 5)) {
+            a[pl] = a[pl].filter(function (x) {
+              return x !== pk;
+            });
+            a[k].push(pk);
+            sortL(a[k]);
+            g.pick = null;
+          } else {
+            E && E.Ut && E.Ut("这一道已摆满，点其中一张可交换");
+            return;
+          }
+        } else g.pick = null;
+        draw();
+        return;
+      }
+    },
+    true,
+  );
 
   // 29A：四家围坐，按头道、中道、尾道分三拍翻开；逐道暂计不含打枪，三道开完再补打枪
   var LN = ["头道", "中道", "尾道"],
