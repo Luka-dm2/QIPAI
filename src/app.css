@@ -10441,6 +10441,36 @@ body {
   color: #e6efe9;
   font-weight: 500;
 }
+.rrow .left {
+  min-width: 0;
+  align-items: flex-start;
+}
+.rrow .left span {
+  flex: none;
+  line-height: 28px;
+}
+.rrow .left .lfs {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rrow .left .lfr {
+  display: flex;
+  min-width: 0;
+}
+.rrow .left .lfc {
+  flex: 0 1 15px;
+  min-width: 0;
+  height: 28px;
+}
+.rrow .left .lfc:last-child {
+  flex: 0 0 20px;
+}
+.rrow .left .lfc .pk {
+  margin-right: 0;
+}
 .page.g-dle .tipbar.xt {
   min-width: 200px;
   box-sizing: border-box;

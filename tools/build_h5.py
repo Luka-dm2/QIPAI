@@ -12,7 +12,7 @@ What changes compared with index.html:
 
 Run after every change to index.html:  python3 tools/build_h5.py
 """
-import pathlib, re, sys
+import hashlib, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 src = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -35,6 +35,13 @@ JS = r"""
   // FLOOR: gaps are never squeezed below this; TOPMIN: first floating row keeps this much air at the top
   var CUT=44,DH=800,BASE=844,FLOOR=8,TOPMIN=8,MAXE=240,SAT=0,SAB=0;
   var RC=0,SK=null,MEM={},W0=390,H0=800,phone=true,S=1,DY=0,map=null,info={};
+  // the room each gap had to keep is remembered on the device (per build), so from the second visit on a table opens
+  // already at its final spacing and size instead of settling during the first hands
+  var MKEY='qp-h5-room-__BUILD__',msave=0;
+  try{MEM=JSON.parse(localStorage.getItem(MKEY)||'{}')||{};
+    for(var li=localStorage.length-1;li>=0;li--){var lk=localStorage.key(li);if(lk&&lk.indexOf('qp-h5-room-')===0&&lk!==MKEY)localStorage.removeItem(lk)}
+  }catch(e){MEM={}}
+  function saveMem(){if(msave)return;msave=setTimeout(function(){msave=0;try{localStorage.setItem(MKEY,JSON.stringify(MEM))}catch(e){}},600)}
   var TR=window.CSS&&CSS.supports&&CSS.supports('translate','0 1px');
   function shift(e,d){setT(e,0,d,1)}
   function setT(e,dx,dy,k){
@@ -208,7 +215,7 @@ JS = r"""
       for(var q in add){var nr=Math.min(lim[q],R[q]+add[q]);if(nr>R[q]+0.01){R[q]=nr;any=true}}
       if(!any)break;
     }
-    for(k=1;k<=n;k++)if(R[k]>0)mem[gk[k]]=R[k];
+    for(k=1;k<=n;k++)if(R[k]>0&&mem[gk[k]]!==R[k]){mem[gk[k]]=R[k];saveMem()}
     place(s,dy,ox,oy+SAT);
     var dimc='';ovl.forEach(function(e){if(!dimc&&e.classList.contains('mask')){var c0=getComputedStyle(e);if(c0.display!=='none')dimc=c0.backgroundColor}});
     paintBg(page,fb?ox:0,dimc,np>1);
@@ -276,6 +283,7 @@ JS = r"""
 })();
 """
 
+JS = JS.replace('__BUILD__', hashlib.md5(src.encode('utf-8')).hexdigest()[:8])
 out = src
 out = re.sub(r'<title>[^<]*</title>', '<title>棋牌好友局 · H5 演示</title>', out, count=1)
 # run the H5 relayout right after each render (before the demo's FLIP measurement), so card slide animations start from the shifted positions

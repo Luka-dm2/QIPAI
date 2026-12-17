@@ -1818,10 +1818,7 @@ window.__nS = function (t, r) {
             (n
               ? Jt(20, () => this.timeoutPlay(t, s.turn))
               : c(
-                  () =>
-                    t.seats[s.turn].me
-                      ? this.timeoutPlay(t, s.turn)
-                      : this.autoPlay(t, s.turn),
+                  () => this.autoPlay(t, s.turn),
                   t.seats[s.turn].me ? 700 : 1200 + e(1000),
                 )));
     },
@@ -1912,11 +1909,14 @@ window.__nS = function (t, r) {
         i = "bomb" === r.t || "rocket" === r.t;
       if (this.team(e, s, e.lastSeat)) {
         if (
-          (i || e.last.r >= 8 || e.hands[e.lastSeat].length <= 2) &&
-          (n.length !== o.length || i)
+          t.seats[s].me ||
+          t.seats[s].gone ||
+          ((i || e.last.r >= 8 || e.hands[e.lastSeat].length <= 2) &&
+            (n.length !== o.length || i))
         )
           return this.play(t, s, null);
       } else if (
+        !(t.seats[s].me || t.seats[s].gone) &&
         i &&
         !(e.hands[e.lastSeat].length <= 5 || n.length <= o.length + 3)
       )
@@ -4950,12 +4950,7 @@ window.__nS = function (t, r) {
                 r = s.delta[e],
                 i =
                   s.left && s.left[e] && s.left[e].length
-                    ? `<div class="left"><span>剩 ${s.left[e].length} 张</span>${s.left[
-                        e
-                      ]
-                        .slice(0, 17)
-                        .map((t) => wt(t, { sm: 1, w: 20 }))
-                        .join("")}</div>`
+                    ? `<div class="left"><span>剩 ${s.left[e].length} 张</span>${__lefts(s.left[e], (t) => wt(t, { sm: 1, w: 20 }))}</div>`
                     : e &&
                         s.left &&
                         s.left[e] &&
@@ -6763,7 +6758,7 @@ window.__nS = function (t, r) {
       ("bid" === s.ph && 0 === s.turn
         ? e.bid(t, 0, e.botBid(s, 0))
         : "double" !== s.ph || s.dblDone[0]
-          ? "play" === s.ph && 0 === s.turn && e.timeoutPlay(t, 0)
+          ? "play" === s.ph && 0 === s.turn && e.autoPlay(t, 0)
           : e.dbl(t, 0, !1)),
       "dle" === t.game && 0 === s.turn && e.autoPlay(t, 0),
       "sss" !== t.game ||
@@ -11205,6 +11200,32 @@ window.__mjo = function (s, e, a, l) {
     true,
   );
 })();
+
+/* 本局结算里没出完的牌：一排最多 17 张（步进按可用宽度收紧），再多平分成两排；每张牌占一个可收缩的槽，牌本身不变形 */
+window.__lefts = function (a, f) {
+  var n = a.length,
+    per = n > 17 ? Math.ceil(n / 2) : n,
+    rows = [],
+    i;
+  for (i = 0; i < n; i += per) rows.push(a.slice(i, i + per));
+  return (
+    '<div class="lfs">' +
+    rows
+      .map(function (r) {
+        return (
+          '<div class="lfr">' +
+          r
+            .map(function (c) {
+              return '<i class="lfc">' + f(c) + "</i>";
+            })
+            .join("") +
+          "</div>"
+        );
+      })
+      .join("") +
+    "</div>"
+  );
+};
 /*rs-ddz*/ (function () {
   // 斗地主：智能滑选（72C）、点空白放下（19）、癞子打法按钮文案（17）、压不过提示（55）
   var RN = ["3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A", "2"],
