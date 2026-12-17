@@ -10256,23 +10256,6 @@ body {
 .sheet ~ .dialog {
   z-index: 23;
 }
-.river .mj.lastd::before {
-  content: "刚出";
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 8px);
-  width: 34px;
-  height: 19px;
-  margin-left: -17px;
-  border-radius: 6px;
-  background: #ffd25e;
-  color: #522908;
-  font:
-    700 12px/19px "Noto Sans SC",
-    sans-serif;
-  text-align: center;
-  pointer-events: none;
-}
 .page.g-ddz .autot,
 .page.g-dle .autot {
   top: 494px !important;
