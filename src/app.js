@@ -850,7 +850,7 @@ window.__nS = function (t, r) {
         a = t.seats[s.turn].me && !t.auto;
       (Dt(),
         a
-          ? Ht(20, () => this.autoPlay(t, s.turn))
+          ? Ht(20, () => this.timeoutPlay(t, s.turn))
           : d(
               () => this.autoPlay(t, s.turn),
               t.seats[s.turn].me ? 700 : 1200 + e(1000),
@@ -876,6 +876,22 @@ window.__nS = function (t, r) {
       }
       return null;
     },
+    timeoutPlay(t, s) {
+      const e = t.g;
+      if ("play" !== e.ph || e.turn !== s) return;
+      const h = e.hands[s],
+        f = t.rules.flush,
+        l = Math.max(...h);
+      if (!e.last)
+        return this.play(t, s, [
+          e.first ? e.must : this.nextOne(t, s) ? l : Math.min(...h),
+        ]);
+      if (1 === e.last.n && this.nextOne(t, s)) {
+        const o = C(h, e.last, f).filter((t) => t[0] === l);
+        if (o.length) return this.play(t, s, o[0]);
+      }
+      return this.play(t, s, null);
+    },
     autoPlay(t, s) {
       const e = t.g;
       if ("play" !== e.ph || e.turn !== s) return;
@@ -883,6 +899,7 @@ window.__nS = function (t, r) {
         n = t.rules.flush,
         l = Math.max(...a);
       if (!e.last) {
+        if (t.seats[s].me || t.seats[s].gone) return this.timeoutPlay(t, s);
         if (U(a, n) && (!e.first || a.includes(e.must)))
           return this.play(t, s, a.slice());
         const o = e.first ? e.must : Math.min(...a),
@@ -1806,7 +1823,14 @@ window.__nS = function (t, r) {
           ? a
             ? Ht(10, () => Jt.bid({ v: 0 }))
             : d(
-                () => this.bid(t, s.turn, this.botBid(s, s.turn)),
+                () =>
+                  this.bid(
+                    t,
+                    s.turn,
+                    t.seats[s.turn].me || t.seats[s.turn].gone
+                      ? 0
+                      : this.botBid(s, s.turn),
+                  ),
                 1100 + e(700),
               )
           : "play" === s.ph &&
@@ -1901,6 +1925,7 @@ window.__nS = function (t, r) {
       const a = e.hands[s],
         n = { lz: e.lz, dk: e.dk, wild: !1 };
       if (!e.last) {
+        if (t.seats[s].me || t.seats[s].gone) return this.timeoutPlay(t, s);
         const l = et(a, n);
         return this.play(
           t,
@@ -6769,7 +6794,7 @@ window.__nS = function (t, r) {
     const e = x[t.game];
     ("ddz" === t.game &&
       ("bid" === s.ph && 0 === s.turn
-        ? e.bid(t, 0, e.botBid(s, 0))
+        ? e.bid(t, 0, 0)
         : "double" !== s.ph || s.dblDone[0]
           ? "play" === s.ph && 0 === s.turn && e.autoPlay(t, 0)
           : e.dbl(t, 0, !1)),
